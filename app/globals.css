@@ -692,7 +692,40 @@ main:focus-visible {
   }
 
   .frame-ui {
-    padding: 1rem 1.15rem 0.9rem;
+    padding: 0.5rem 0.85rem 0.4rem;
+  }
+
+  .titleblock h1 {
+    font-size: 1.12rem;
+    line-height: 1.12;
+  }
+
+  .scope {
+    margin-top: 0.18rem;
+    max-width: none;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .sheet-line {
+    margin-top: 0.32rem;
+    padding-top: 0.28rem;
+  }
+
+  .sheet-title {
+    font-size: 0.8rem;
+  }
+
+  .sheet-caption {
+    margin-top: 0.06rem;
+    max-width: none;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .sheet-meta {
+    margin-top: 0.18rem;
+    font-size: 0.75rem;
   }
 
   .marquee-group {
@@ -706,10 +739,6 @@ main:focus-visible {
 
   .marquee-group li.word img {
     height: 1.05rem;
-  }
-
-  .titleblock h1 {
-    font-size: 1.55rem;
   }
 
   .field {
