@@ -32,7 +32,7 @@ export const slides: Slide[] = [
     image: null,
     video: "/process/enclosure.mp4",
     poster: "/process/enclosure-poster.jpg",
-    imageAlt: "Blue board on a black field, parts seating and lifting off as the board turns.",
+    imageAlt: "Green circuit board on a dark field, through-hole parts seating and lifting off.",
   },
   {
     id: "dfm",
