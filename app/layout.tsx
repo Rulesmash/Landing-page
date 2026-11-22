@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/hanken-grotesk/latin-400.css";
-import "@fontsource/hanken-grotesk/latin-500.css";
-import "@fontsource/hanken-grotesk/latin-600.css";
-import "@fontsource/hanken-grotesk/latin-700.css";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Intro } from "@/components/intro";
 import { SiteHeader } from "@/components/header";
+
+const hanken = localFont({
+  src: [
+    { path: "./fonts/hanken-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/hanken-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/hanken-600.woff2", weight: "600", style: "normal" },
+  ],
+  display: "swap",
+  preload: true,
+});
 
 export const metadata: Metadata = {
   title: "Nodewise",
@@ -30,7 +37,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={hanken.className}>
+      <head>
+        <link rel="preload" as="image" href="/process/pcb-poster.jpg" fetchPriority="high" />
+      </head>
       <body>
         <template dangerouslySetInnerHTML={{ __html: contract }} />
         <noscript>

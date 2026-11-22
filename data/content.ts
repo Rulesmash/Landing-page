@@ -21,7 +21,7 @@ export const slides: Slide[] = [
     image: null,
     video: "/process/pcb.mp4",
     poster: "/process/pcb-poster.jpg",
-    imageAlt: "Exploded view of a blue circuit board on a dark studio field, parts lifting off the PCB.",
+    imageAlt: "Green circuit board on a black studio field, through-hole parts seating and lifting off.",
   },
   {
     id: "enclosure",
@@ -30,9 +30,9 @@ export const slides: Slide[] = [
     caption:
       "The mechanical envelope. Fits, fasteners, and how the board sits inside the housing.",
     image: null,
-    video: "/process/enclosure.mp4",
-    poster: "/process/enclosure-poster.jpg",
-    imageAlt: "Green circuit board on a dark field, through-hole parts seating and lifting off.",
+    video: null,
+    poster: null,
+    imageAlt: "The mechanical envelope around the board.",
   },
   {
     id: "dfm",
@@ -130,13 +130,13 @@ export const deliverables = [
 ];
 
 export const tools = [
-  { name: "Arduino IDE", src: "/tools/arduino.png", fit: "mark" },
-  { name: "PlatformIO", src: "/tools/platformio.png", fit: "mark" },
-  { name: "MATLAB", src: "/tools/matlab.png", fit: "mark" },
-  { name: "LTspice", src: "/tools/ltspice.png", fit: "mark" },
-  { name: "FreeRTOS", src: "/tools/freertos.png", fit: "word" },
-  { name: "ROS", src: "/tools/ros.png", fit: "word" },
-  { name: "Espressif", src: "/tools/espressif.png", fit: "word" },
+  { name: "Arduino IDE", src: "/tools/arduino.webp", fit: "mark" },
+  { name: "PlatformIO", src: "/tools/platformio.webp", fit: "mark" },
+  { name: "MATLAB", src: "/tools/matlab.webp", fit: "mark" },
+  { name: "LTspice", src: "/tools/ltspice.webp", fit: "mark" },
+  { name: "FreeRTOS", src: "/tools/freertos.webp", fit: "word" },
+  { name: "ROS", src: "/tools/ros.webp", fit: "word" },
+  { name: "Espressif", src: "/tools/espressif.webp", fit: "word" },
 ];
 
 /** Visible until a real email or phone is supplied. Not a link. */

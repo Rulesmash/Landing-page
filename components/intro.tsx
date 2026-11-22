@@ -84,9 +84,9 @@ export function Intro() {
       [0, 4],
       [4, 3],
     ];
-    const phase1End = 900;
-    const phase2End = 2000;
-    const phase3End = 3200;
+    const phase1End = 420;
+    const phase2End = 960;
+    const phase3End = 1500;
     const start = performance.now();
 
     const draw = (now: number) => {
@@ -163,14 +163,15 @@ export function Intro() {
         ctx.stroke();
       }
 
-      if (elapsed < phase3End + 420) raf = requestAnimationFrame(draw);
-      else fly(780);
+      if (elapsed < phase3End + 80) raf = requestAnimationFrame(draw);
+      else fly(520);
     };
 
     const fly = (duration: number) => {
       if (aborted || startedFlight) return;
       startedFlight = true;
       cancelAnimationFrame(raf);
+      root.classList.add("intro-flight");
       const mark = document.getElementById("brand-mark");
       const flyer = flyerRef.current;
       const backdrop = backdropRef.current;
@@ -214,18 +215,22 @@ export function Intro() {
       motion.onfinish = () => finish();
     };
 
-    flyRef.current = () => fly(420);
+    flyRef.current = () => fly(280);
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") fly(420);
+      if (event.key === "Escape") fly(280);
     };
     window.addEventListener("keydown", onKey);
     raf = requestAnimationFrame(draw);
-    safety = window.setTimeout(finish, 8000);
+    const arm = window.setTimeout(() => {
+      if (!aborted) root.classList.add("intro-flight");
+    }, 400);
+    safety = window.setTimeout(finish, 3200);
 
     return () => {
       aborted = true;
       cancelAnimationFrame(raf);
       window.clearTimeout(safety);
+      window.clearTimeout(arm);
       window.removeEventListener("keydown", onKey);
     };
   }, []);

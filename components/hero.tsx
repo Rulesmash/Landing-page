@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { slides, type Slide } from "@/data/content";
+import { useIntroGate } from "./intro-gate";
 import { PlateMark } from "./plate-mark";
 
 const kinds = {
@@ -29,6 +30,7 @@ export function Hero() {
   const count = slides.length;
   const logical = position % count;
   const slide = slides[logical];
+  const intro = useIntroGate();
 
   useEffect(() => {
     const onVis = () => setHidden(document.hidden);
@@ -44,7 +46,7 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
-    const activeId = reduce || position >= count ? null : slides[logical].id;
+    const activeId = !intro.play || reduce || position >= count ? null : slides[logical].id;
     videoNodes.current.forEach((node, id) => {
       if (id === activeId) {
         node.play().catch(() => {});
@@ -53,7 +55,7 @@ export function Hero() {
       node.pause();
       node.currentTime = 0;
     });
-  }, [position, reduce, logical, count]);
+  }, [position, reduce, logical, count, intro.play]);
 
   useEffect(() => {
     if (motion) return;
@@ -72,7 +74,7 @@ export function Hero() {
     return () => window.clearTimeout(id);
   }, [position, count]);
 
-  const playing = !reduce && !userPaused && !hidden && !drag;
+  const playing = intro.play && !reduce && !userPaused && !hidden && !drag;
 
   useEffect(() => {
     if (!playing) return;
@@ -152,12 +154,19 @@ export function Hero() {
                   key={`${item.id}-${plateIndex}`}
                   slide={item}
                   posterOnly={plateIndex === count}
+                  loadVideo={
+                    intro.load &&
+                    !reduce &&
+                    plateIndex !== count &&
+                    item.id === slides[logical].id
+                  }
+                  shouldPlay={intro.play && !reduce}
+                  isLcp={plateIndex === 0}
                   bindVideo={(node) => {
                     if (!item.video) return;
                     if (node) videoNodes.current.set(item.id, node);
                     else videoNodes.current.delete(item.id);
                   }}
-                  autoPlay={!reduce && plateIndex === 0}
                   broken={Boolean(broken[item.id])}
                   onBroken={() => setBroken((current) => ({ ...current, [item.id]: true }))}
                 />
@@ -221,51 +230,75 @@ export function Hero() {
 function SlidePlate({
   slide,
   posterOnly,
+  loadVideo,
+  shouldPlay,
+  isLcp,
   bindVideo,
-  autoPlay,
   broken,
   onBroken,
 }: {
   slide: Slide;
   posterOnly: boolean;
+  loadVideo: boolean;
+  shouldPlay: boolean;
+  isLcp: boolean;
   bindVideo: (node: HTMLVideoElement | null) => void;
-  autoPlay: boolean;
   broken: boolean;
   onBroken: () => void;
 }) {
-  const showVideo = Boolean(slide.video) && !posterOnly && !broken;
-  const showPoster = Boolean(slide.poster) && posterOnly && !broken;
-  const showImage = Boolean(slide.image) && !broken;
+  const showVideo = Boolean(slide.video) && loadVideo && !posterOnly && !broken;
+  const showPoster = Boolean(slide.poster) && !broken;
+  const showImage = Boolean(slide.image) && !showPoster && !broken;
+  const pending = !showVideo && !showPoster && !showImage;
 
   return (
     <div className="plate">
+      {showPoster ? (
+        <img
+          className="plate-photo"
+          src={slide.poster ?? ""}
+          alt={showVideo ? "" : slide.imageAlt}
+          fetchPriority={isLcp ? "high" : undefined}
+          loading={isLcp ? "eager" : "lazy"}
+          decoding="async"
+          aria-hidden={showVideo || undefined}
+          onError={onBroken}
+        />
+      ) : null}
       {showVideo ? (
         <video
           ref={bindVideo}
-          className="plate-photo"
+          className="plate-photo plate-motion"
           src={slide.video ?? ""}
           poster={slide.poster ?? undefined}
           muted
           playsInline
           loop
-          autoPlay={autoPlay}
+          preload="auto"
           aria-label={slide.imageAlt}
+          onLoadedData={(event) => {
+            if (shouldPlay) event.currentTarget.play().catch(() => {});
+          }}
           onError={onBroken}
         />
-      ) : showPoster || showImage ? (
+      ) : null}
+      {showImage ? (
         <img
           className="plate-photo"
-          src={showPoster ? slide.poster ?? "" : slide.image ?? ""}
+          src={slide.image ?? ""}
           alt={slide.imageAlt}
+          loading="lazy"
+          decoding="async"
           onError={onBroken}
         />
-      ) : (
+      ) : null}
+      {pending ? (
         <>
           <div className="plate-grid" />
           <PlateMark kind={kinds[slide.id as keyof typeof kinds]} />
           <p className="pending">Photograph pending</p>
         </>
-      )}
+      ) : null}
     </div>
   );
 }

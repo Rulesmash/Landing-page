@@ -5,7 +5,7 @@ function Group({ hidden = false }: { hidden?: boolean }) {
     <ul className="marquee-group" aria-hidden={hidden || undefined}>
       {tools.map((tool) => (
         <li className={tool.fit} key={`${tool.name}-${hidden ? "b" : "a"}`}>
-          <img src={tool.src} alt={hidden ? "" : tool.name} />
+          <img src={tool.src} alt={hidden ? "" : tool.name} decoding="async" loading="lazy" />
         </li>
       ))}
     </ul>
