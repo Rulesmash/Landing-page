@@ -5,6 +5,8 @@ export type Slide = {
   caption: string;
   /** Set to a public path such as "/process/enclosure.jpg" when the photograph exists. */
   image: string | null;
+  /** Smoothly pan across a high-detail CAD/PCB plate instead of static cover cropping. */
+  pan?: boolean;
   /** Optional motion plate, such as the PCB explode. */
   video: string | null;
   poster: string | null;
@@ -30,9 +32,10 @@ export const slides: Slide[] = [
     caption:
       "The mechanical envelope. Fits, fasteners, and how the board sits inside the housing.",
     image: null,
-    video: null,
-    poster: null,
-    imageAlt: "The mechanical envelope around the board.",
+    video: "/process/enclosure.mp4",
+    poster: "/process/enclosure-poster.jpg",
+    imageAlt:
+      "Blue circuit board assembling into a two-part white enclosure with fasteners on a black studio field.",
   },
   {
     id: "dfm",
@@ -40,10 +43,12 @@ export const slides: Slide[] = [
     title: "DFM detail",
     caption:
       "Clearances, fiducials, keep-outs, and the notes a manufacturer uses to build the part.",
-    image: null,
+    image: "/process/dfm.webp",
+    pan: true,
     video: null,
     poster: null,
-    imageAlt: "Design-for-manufacture detail on a board or drawing.",
+    imageAlt:
+      "Red and blue two-layer PCB layout showing traces, clearances, ESP32-WROOM antenna keep-out crosshatch, and silkscreen markings.",
   },
   {
     id: "prototype",
@@ -52,9 +57,10 @@ export const slides: Slide[] = [
     caption:
       "The built unit on the bench, and the revisions that followed bring-up.",
     image: null,
-    video: null,
-    poster: null,
-    imageAlt: "Prototype hardware under test.",
+    video: "/process/prototype.mp4",
+    poster: "/process/prototype-poster.jpg",
+    imageAlt:
+      "Automated pick-and-place machine populating surface-mount components onto a black PCB panel from tape feeders.",
   },
 ];
 

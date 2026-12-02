@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { slides, type Slide } from "@/data/content";
 import { useIntroGate } from "./intro-gate";
 import { PlateMark } from "./plate-mark";
@@ -25,12 +25,24 @@ export function Hero() {
   const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
   const [reduce, setReduce] = useState(false);
   const [epoch, setEpoch] = useState(0);
+  const [settledPosition, setSettledPosition] = useState(0);
   const positionRef = useRef(0);
-  const videoNodes = useRef<Map<string, HTMLVideoElement>>(new Map());
+  const prevPositionRef = useRef(0);
+  const videoNodes = useRef<Map<number, HTMLVideoElement>>(new Map());
+  const resetTimerRef = useRef<number | null>(null);
   const count = slides.length;
   const logical = position % count;
   const slide = slides[logical];
   const intro = useIntroGate();
+
+  const registerVideo = useCallback((plateIndex: number, node: HTMLVideoElement | null) => {
+    if (node) videoNodes.current.set(plateIndex, node);
+    else videoNodes.current.delete(plateIndex);
+  }, []);
+
+  const markBroken = useCallback((id: string) => {
+    setBroken((current) => (current[id] ? current : { ...current, [id]: true }));
+  }, []);
 
   useEffect(() => {
     const onVis = () => setHidden(document.hidden);
@@ -46,21 +58,72 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
-    const activeId = !intro.play || reduce || position >= count ? null : slides[logical].id;
-    videoNodes.current.forEach((node, id) => {
-      if (id === activeId) {
+    const prev = prevPositionRef.current;
+    prevPositionRef.current = position;
+
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+
+    if (!intro.play || reduce || hidden) {
+      videoNodes.current.forEach((node) => {
+        node.pause();
+      });
+      return;
+    }
+
+    const activePlates =
+      position === count ? new Set([0, count]) : new Set([position]);
+
+    videoNodes.current.forEach((node, plateIndex) => {
+      if (activePlates.has(plateIndex) && node.paused) {
         node.play().catch(() => {});
-        return;
       }
-      node.pause();
-      node.currentTime = 0;
     });
-  }, [position, reduce, logical, count, intro.play]);
+
+    const resetInactive = () => {
+      setSettledPosition(position);
+      videoNodes.current.forEach((node, plateIndex) => {
+        if (activePlates.has(plateIndex)) return;
+        node.pause();
+        if (node.currentTime !== 0) node.currentTime = 0;
+      });
+    };
+
+    // Instant wrap jumps (4 -> 0 or 0 -> 3) move the previous plate offscreen right away.
+    // Animated slides wait until the 700ms transition finishes so outgoing video doesn't freeze mid-slide.
+    const wasInstantWrap =
+      (prev === count && position !== count) ||
+      (prev === 0 && position === count - 1);
+    if (wasInstantWrap) {
+      resetInactive();
+      return;
+    }
+
+    resetTimerRef.current = window.setTimeout(() => {
+      resetTimerRef.current = null;
+      resetInactive();
+    }, SLIDE_MS + 60);
+
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+        resetTimerRef.current = null;
+      }
+    };
+  }, [position, reduce, count, intro.play, hidden]);
 
   useEffect(() => {
     if (motion) return;
-    const id = window.requestAnimationFrame(() => setMotion(true));
-    return () => window.cancelAnimationFrame(id);
+    let inner = 0;
+    const outer = window.requestAnimationFrame(() => {
+      inner = window.requestAnimationFrame(() => setMotion(true));
+    });
+    return () => {
+      window.cancelAnimationFrame(outer);
+      if (inner) window.cancelAnimationFrame(inner);
+    };
   }, [motion]);
 
   useEffect(() => {
@@ -149,28 +212,38 @@ export function Hero() {
               style={{ transform: `translateX(-${position * 100}%)` }}
               onTransitionEnd={onTrackTransitionEnd}
             >
-              {[...slides, slides[0]].map((item, plateIndex) => (
-                <SlidePlate
-                  key={`${item.id}-${plateIndex}`}
-                  slide={item}
-                  posterOnly={plateIndex === count}
-                  loadVideo={
-                    intro.load &&
-                    !reduce &&
-                    plateIndex !== count &&
-                    item.id === slides[logical].id
-                  }
-                  shouldPlay={intro.play && !reduce}
-                  isLcp={plateIndex === 0}
-                  bindVideo={(node) => {
-                    if (!item.video) return;
-                    if (node) videoNodes.current.set(item.id, node);
-                    else videoNodes.current.delete(item.id);
-                  }}
-                  broken={Boolean(broken[item.id])}
-                  onBroken={() => setBroken((current) => ({ ...current, [item.id]: true }))}
-                />
-              ))}
+              {[...slides, slides[0]].map((item, plateIndex) => {
+                const isLcp = plateIndex === 0;
+                const isClone = plateIndex === count;
+                const loadPlateVideo =
+                  !reduce && (isLcp ? intro.load : intro.play);
+                const isActive =
+                  intro.play &&
+                  !reduce &&
+                  !hidden &&
+                  (position === count ? isLcp || isClone : plateIndex === position);
+                const panRunning =
+                  intro.play &&
+                  !reduce &&
+                  !hidden &&
+                  (plateIndex === position || plateIndex === settledPosition);
+
+                return (
+                  <SlidePlate
+                    key={`${item.id}-${plateIndex}`}
+                    slide={item}
+                    plateIndex={plateIndex}
+                    loadVideo={loadPlateVideo}
+                    eagerPoster={isLcp || intro.play}
+                    isLcp={isLcp}
+                    isActive={isActive}
+                    panRunning={panRunning}
+                    registerVideo={registerVideo}
+                    broken={Boolean(broken[item.id])}
+                    onBroken={markBroken}
+                  />
+                );
+              })}
             </div>
           </div>
           <button type="button" className="swipe swipe-prev" aria-label="Previous sheet" onClick={() => step(-1, true)}>
@@ -229,27 +302,37 @@ export function Hero() {
 
 function SlidePlate({
   slide,
-  posterOnly,
+  plateIndex,
   loadVideo,
-  shouldPlay,
+  eagerPoster,
   isLcp,
-  bindVideo,
+  isActive,
+  panRunning,
+  registerVideo,
   broken,
   onBroken,
 }: {
   slide: Slide;
-  posterOnly: boolean;
+  plateIndex: number;
   loadVideo: boolean;
-  shouldPlay: boolean;
+  eagerPoster: boolean;
   isLcp: boolean;
-  bindVideo: (node: HTMLVideoElement | null) => void;
+  isActive: boolean;
+  panRunning: boolean;
+  registerVideo: (plateIndex: number, node: HTMLVideoElement | null) => void;
   broken: boolean;
-  onBroken: () => void;
+  onBroken: (id: string) => void;
 }) {
-  const showVideo = Boolean(slide.video) && loadVideo && !posterOnly && !broken;
+  const showVideo = Boolean(slide.video) && loadVideo && !broken;
   const showPoster = Boolean(slide.poster) && !broken;
   const showImage = Boolean(slide.image) && !showPoster && !broken;
   const pending = !showVideo && !showPoster && !showImage;
+
+  const videoRef = useCallback(
+    (node: HTMLVideoElement | null) => registerVideo(plateIndex, node),
+    [registerVideo, plateIndex],
+  );
+  const handleError = useCallback(() => onBroken(slide.id), [onBroken, slide.id]);
 
   return (
     <div className="plate">
@@ -259,15 +342,15 @@ function SlidePlate({
           src={slide.poster ?? ""}
           alt={showVideo ? "" : slide.imageAlt}
           fetchPriority={isLcp ? "high" : undefined}
-          loading={isLcp ? "eager" : "lazy"}
+          loading={eagerPoster ? "eager" : "lazy"}
           decoding="async"
           aria-hidden={showVideo || undefined}
-          onError={onBroken}
+          onError={handleError}
         />
       ) : null}
       {showVideo ? (
         <video
-          ref={bindVideo}
+          ref={videoRef}
           className="plate-photo plate-motion"
           src={slide.video ?? ""}
           poster={slide.poster ?? undefined}
@@ -276,21 +359,40 @@ function SlidePlate({
           loop
           preload="auto"
           aria-label={slide.imageAlt}
-          onLoadedData={(event) => {
-            if (shouldPlay) event.currentTarget.play().catch(() => {});
+          onCanPlay={(event) => {
+            if (isActive && event.currentTarget.paused) {
+              event.currentTarget.play().catch(() => {});
+            }
           }}
-          onError={onBroken}
+          onError={handleError}
         />
       ) : null}
       {showImage ? (
-        <img
-          className="plate-photo"
-          src={slide.image ?? ""}
-          alt={slide.imageAlt}
-          loading="lazy"
-          decoding="async"
-          onError={onBroken}
-        />
+        slide.pan ? (
+          <div className={panRunning ? "plate-pan is-running" : "plate-pan"}>
+            <div className="plate-pan-x">
+              <div className="plate-pan-y">
+                <img
+                  className="plate-pan-img"
+                  src={slide.image ?? ""}
+                  alt={slide.imageAlt}
+                  loading={eagerPoster ? "eager" : "lazy"}
+                  decoding="async"
+                  onError={handleError}
+                />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <img
+            className="plate-photo"
+            src={slide.image ?? ""}
+            alt={slide.imageAlt}
+            loading={eagerPoster ? "eager" : "lazy"}
+            decoding="async"
+            onError={handleError}
+          />
+        )
       ) : null}
       {pending ? (
         <>
