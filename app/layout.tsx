@@ -15,29 +15,32 @@ const hanken = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nodewise",
+  title: {
+    default: "Nodewise",
+    template: "%s — Nodewise",
+  },
   description:
-    "Hardware R&D, mechatronics, IoT, and product design carried through to a production-ready package.",
+    "The Nodewise hardware studio. Custom hardware engineered so a manufacturer can build it in quantity.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#141618",
+  themeColor: "#1a1d22",
   width: "device-width",
   initialScale: 1,
 };
 
 const contract = `<!--
-THESIS: A design record, not a slogan hero: process frame, work sequence, and the package a client leaves with. No metrics and no project-start button.
-OWN-WORLD: Studio charcoal that deepens toward black as the page goes down. Off-white type, one board-blue accent for the active index and focus. Tool marks sit on light plates. Hanken Grotesk. The mark gradient stays on the logo.
-STORY: The mark draws and docks in the header. The visitor learns Nodewise takes electronics, mechanics, firmware, and DFM through to a buildable package, sees the tools, the six stages, and the files each stage leaves. Contact stays an unpublished slot.
-FIRST VIEWPORT: Full-bleed bands. Logo left, name centered. Hero copy sits up on a translucent panel over the plate. Previous and Next are quiet chevrons on the left and right edges. Tools, quality, and what clients receive follow, each step darker. Open field, then a centered footer.
-FORM: Brief-pinned lab record from the wireframe and the written constraints. Seed 1460af72 does not override them.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+THESIS: The hero is the hardware. Under the tool strip, a paper floor names the engagement, the practice, and one project. No metrics and no project-start button.
+OWN-WORLD: Charcoal header, hero, project bar, and footer. Cool paper for the work. Ink type, one deep blue for the stage index and paper focus. Tool marks stay on the light strip. Hanken Grotesk. The mark gradient stays on the logo.
+STORY: Nodewise is a hardware studio. Custom hardware is engineered so a manufacturer can build the next unit. Practice names circuits, schematics, boards, enclosures, and firmware, and how revisions, support, and price work. Projects publishes ESP32 firmware for Surya. Contact stays unpublished.
+FIRST VIEWPORT: Logo and name at the left, page links at the right. Hero plates fill the frame. Copy sits on the plate. Previous and Next stay on the edges. The tool strip follows.
+FORM: Redesign of every surface except the hero plates and the tools marquee.
+FINISH: Markdown design files were removed. Do not recreate them.
 -->`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={hanken.className}>
+    <html lang="en" className={hanken.className} data-scroll-behavior="smooth">
       <head>
         <link rel="preload" as="image" href="/process/pcb-poster.jpg" fetchPriority="high" />
       </head>

@@ -13,6 +13,7 @@ const kinds = {
 } as const;
 
 const DWELL_MS = 8000;
+const FIRST_DWELL_MS = DWELL_MS - 1000;
 const SLIDE_MS = 700;
 
 export function Hero() {
@@ -141,15 +142,17 @@ export function Hero() {
 
   useEffect(() => {
     if (!playing) return;
-    const id = window.setInterval(() => {
-      const current = positionRef.current >= count ? 0 : positionRef.current;
-      const next = current + 1;
+    if (positionRef.current === count) return;
+    const dwell = positionRef.current === 0 ? FIRST_DWELL_MS : DWELL_MS;
+    const id = window.setTimeout(() => {
+      const now = positionRef.current >= count ? 0 : positionRef.current;
+      const next = now + 1;
       positionRef.current = next;
       setMotion(true);
       setPosition(next);
-    }, DWELL_MS);
-    return () => window.clearInterval(id);
-  }, [playing, epoch, count]);
+    }, dwell);
+    return () => window.clearTimeout(id);
+  }, [playing, epoch, count, position]);
 
   function step(delta: number, announce: boolean) {
     const onClone = positionRef.current === count;
@@ -258,10 +261,9 @@ export function Hero() {
           </button>
           <div className="frame-ui">
             <figcaption className="titleblock">
-              <h1>Hardware designed to be built.</h1>
+              <h1>Engineered for manufacture.</h1>
               <p className="scope">
-                Mechatronics, IoT, electronics, and mechanical design, taken through DFM to a
-                package a factory can build.
+                Circuits, boards, enclosures, and firmware, released for a factory build.
               </p>
               <div className="sheet-line">
                 <p className="sheet-title">{slide.title}</p>

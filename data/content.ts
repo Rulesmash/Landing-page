@@ -65,74 +65,12 @@ export const slides: Slide[] = [
 ];
 
 export const stages = [
-  {
-    sheet: "01",
-    title: "Define",
-    settled:
-      "The environment, the interfaces that stay fixed, the conditions the product has to withstand, and the volume the design is for.",
-    record: "The record is a written list of requirements and constraints.",
-  },
-  {
-    sheet: "02",
-    title: "Architect",
-    settled:
-      "How electronics, mechanisms, and firmware divide the job, and the signals and fits where they meet.",
-    record: "The record is a block diagram and an interface list.",
-  },
-  {
-    sheet: "03",
-    title: "Prove",
-    settled:
-      "The circuits and calculations that have to hold before a board is ordered or a tool is cut.",
-    record: "The record is the schematic, the simulation notes, and the assumptions behind them.",
-  },
-  {
-    sheet: "04",
-    title: "Design the parts",
-    settled: "Board geometry, the enclosure, the fasteners, and the fit between them.",
-    record: "The record is the PCB layout and the mechanical model.",
-  },
-  {
-    sheet: "05",
-    title: "Design for manufacture",
-    settled:
-      "How the parts are fabricated, assembled, and inspected, and which tolerances those processes can hold.",
-    record: "The record is fabrication notes, the bill of materials, and the changes that make a repeat build possible.",
-  },
-  {
-    sheet: "06",
-    title: "Build and hand off",
-    settled:
-      "What the prototype did, what was revised, and what another engineer needs in order to build the next unit.",
-    record: "The record is bring-up notes, a test procedure, and the production package.",
-  },
-];
-
-export const deliverables = [
-  {
-    title: "Board fabrication and assembly data",
-    detail: "Outputs a fabricator and an assembler can run for the released revision.",
-  },
-  {
-    title: "Bill of materials",
-    detail: "Manufacturer part numbers, quantities, and alternates where they were selected.",
-  },
-  {
-    title: "Mechanical design",
-    detail: "The model and drawings for the enclosure and the parts that mate to the board.",
-  },
-  {
-    title: "Firmware",
-    detail: "Source, a pin map, and the notes written during bring-up.",
-  },
-  {
-    title: "Test procedure",
-    detail: "What to measure on a prototype, and what a pass looks like.",
-  },
-  {
-    title: "Manufacturing notes",
-    detail: "Stackup, tolerances, process limits, and the DFM decisions behind them.",
-  },
+  { sheet: "01", title: "Define", record: "Requirements and constraints" },
+  { sheet: "02", title: "Architect", record: "Block diagram and interfaces" },
+  { sheet: "03", title: "Prove", record: "Schematic and assumptions" },
+  { sheet: "04", title: "Design the parts", record: "PCB layout and mechanical model" },
+  { sheet: "05", title: "Manufacture", record: "Fabrication notes and bill of materials" },
+  { sheet: "06", title: "Hand off", record: "Test procedure and production package" },
 ];
 
 export const tools = [
@@ -147,3 +85,54 @@ export const tools = [
 
 /** Visible until a real email or phone is supplied. Not a link. */
 export const CONTACT_LINE = "Contact — to be published";
+
+export const studioLead =
+  "Custom hardware, engineered so a manufacturer can build the next unit the same way.";
+
+export const projectPointer = {
+  href: "/projects",
+  label: "ESP32 firmware — Surya",
+};
+
+export const footerLine =
+  "The Nodewise hardware studio. Custom hardware engineered for manufacture.";
+
+export const services = [
+  {
+    title: "Circuit research",
+    detail: "Topology, parts, and what the circuit must survive.",
+  },
+  {
+    title: "Schematic design",
+    detail: "Values, interfaces, and the assumptions beside them.",
+  },
+  {
+    title: "PCB design",
+    detail: "Stackup, clearances, and the revision sent to fabrication.",
+  },
+  {
+    title: "Enclosure prototypes",
+    detail: "Housing, fasteners, and the fit around the board.",
+  },
+  {
+    title: "Firmware",
+    detail: "Written to the pin map. The first engagement was an ESP32.",
+  },
+];
+
+export const practiceLead = "From the circuit to a package a manufacturer can build.";
+
+export const practiceFacts = [
+  { title: "Revisions", detail: "Continue the released design" },
+  { title: "Support", detail: "Scoped with the engagement" },
+  { title: "Price", detail: "Effort and research. No published rate" },
+];
+
+export const projectFacts = [
+  { title: "Work", detail: "Firmware for his work as a magician." },
+  { title: "Handover", detail: "Written and delivered without meeting." },
+  { title: "Account", detail: "Quality, delivery, and trust at a distance." },
+];
+
+export const projectLater =
+  "Further records are added when the work can be described in public.";
