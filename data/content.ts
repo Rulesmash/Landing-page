@@ -65,12 +65,60 @@ export const slides: Slide[] = [
 ];
 
 export const stages = [
-  { sheet: "01", title: "Define", record: "Requirements and constraints" },
-  { sheet: "02", title: "Architect", record: "Block diagram and interfaces" },
-  { sheet: "03", title: "Prove", record: "Schematic and assumptions" },
-  { sheet: "04", title: "Design the parts", record: "PCB layout and mechanical model" },
-  { sheet: "05", title: "Manufacture", record: "Fabrication notes and bill of materials" },
-  { sheet: "06", title: "Hand off", record: "Test procedure and production package" },
+  {
+    sheet: "01",
+    title: "Define",
+    record: "Requirements and constraints",
+    essay: [
+      "The unit is named as a set of requirements and constraints: what it must do, for whom, under what conditions, and what it must survive. Each requirement is written so a later change can be traced.",
+      "Power, heat, size, and cost are set as budgets. A design that closes the electrical brief but ignores heat or the enclosure fails here, before a schematic exists.",
+    ],
+  },
+  {
+    sheet: "02",
+    title: "Architect",
+    record: "Block diagram and interfaces",
+    essay: [
+      "The product is split into blocks — power, computation, sensing, interface, communication, actuation — and the interfaces between them are named. Each block has a responsibility and a way to exchange power and data.",
+      "The architecture is locked so schematic and layout proceed from a stable baseline. An unbuildable concept is cheaper to stop here than after a board has been cut.",
+    ],
+  },
+  {
+    sheet: "03",
+    title: "Prove",
+    record: "Schematic and assumptions",
+    essay: [
+      "The schematic records values, interfaces, and the assumptions beside them. Power is drawn first, because every other block depends on it. Parts are chosen against the budgets and against whether they will still be available when the board is built.",
+      "Critical values are computed from the requirement or the datasheet, then reviewed. The cheapest correction the product will receive is the one that never leaves the sheet.",
+    ],
+  },
+  {
+    sheet: "04",
+    title: "Design the parts",
+    record: "PCB layout and mechanical model",
+    essay: [
+      "The PCB is laid out for stackup, current, clearances, return paths, and the notes a fabricator uses to build the part. Placement respects heat, assembly, and the connectors that must meet the enclosure.",
+      "The mechanical model is built around that board: housing, fasteners, and fit. Design-for-manufacture sits with the layout so the first panel is not the first time the shop sees the design.",
+    ],
+  },
+  {
+    sheet: "05",
+    title: "Manufacture",
+    record: "Fabrication notes and bill of materials",
+    essay: [
+      "Fabrication notes and the bill of materials travel with the files. The first boards are brought up from the rails outward, so an assembly fault is separated from a design fault before firmware is in the picture.",
+      "The production intent is the same as the prototype intent: the next unit should be buildable the same way.",
+    ],
+  },
+  {
+    sheet: "06",
+    title: "Hand off",
+    record: "Test procedure and production package",
+    essay: [
+      "Firmware, when the electronics depend on it, is written to the pin map and recorded against the hardware revision. A test procedure walks the original requirements on the real unit.",
+      "The production package leaves with the client. Revisions continue the released design. Support is scoped with the engagement.",
+    ],
+  },
 ];
 
 export const tools = [
@@ -83,9 +131,6 @@ export const tools = [
   { name: "Espressif", src: "/tools/espressif.webp", fit: "word" },
 ];
 
-/** Visible until a real email or phone is supplied. Not a link. */
-export const CONTACT_LINE = "Contact — to be published";
-
 export const studioLead =
   "Custom hardware, engineered so a manufacturer can build the next unit the same way.";
 
@@ -94,8 +139,15 @@ export const projectPointer = {
   label: "ESP32 firmware — Surya",
 };
 
-export const footerLine =
-  "The Nodewise hardware studio. Custom hardware engineered for manufacture.";
+export const testimonials = [
+  {
+    quote:
+      "We never met in person. What stayed with me was the quality of the work, the way it was delivered, and trust in a team I had never met.",
+    name: "Surya",
+    role: "Exotic Innovations and Exotic Magic",
+    href: "/projects",
+  },
+];
 
 export const services = [
   {

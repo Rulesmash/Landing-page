@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { stages, studioLead } from "@/data/content";
+import { stages, studioLead, testimonials } from "@/data/content";
+import { StageIcon } from "./stage-icon";
 
 export function Studio() {
   return (
@@ -7,27 +8,44 @@ export function Studio() {
       <section className="work" aria-labelledby="work-heading">
         <div className="shell work-grid">
           <div>
-            <h2 id="work-heading">A hardware studio.</h2>
+            <h1 id="work-heading">A hardware studio.</h1>
             <p className="work-lead">{studioLead}</p>
+            <Link className="text-link" href="/blog/engineering-workflow">
+              Engineering workflow
+            </Link>
           </div>
           <ol className="steps">
             {stages.map((stage) => (
               <li key={stage.sheet}>
-                <h3>
-                  <span className="step-num">{stage.sheet}</span>
-                  {stage.title}
-                </h3>
-                <p>{stage.record}</p>
+                <span className="step-icon">
+                  <StageIcon sheet={stage.sheet} title={stage.title} />
+                </span>
+                <div>
+                  <h2>
+                    <span className="step-num">{stage.sheet}</span>
+                    {stage.title}
+                  </h2>
+                  <p>{stage.record}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
-      <section className="case" aria-label="First engagement">
-        <Link href="/projects" className="case-link">
-          <span className="case-title">ESP32 firmware</span>
-          <span className="case-client">Surya, Exotic Innovations and Exotic Magic</span>
-        </Link>
+      <section className="voices" aria-label="From the first engagement">
+        <div className="shell">
+          {testimonials.map((item) => (
+            <Link key={item.name} href={item.href} className="voice" aria-label={`${item.name}, ${item.role}`}>
+              <blockquote>
+                <p>“{item.quote}”</p>
+                <footer>
+                  <cite>{item.name}</cite>
+                  <span>{item.role}</span>
+                </footer>
+              </blockquote>
+            </Link>
+          ))}
+        </div>
       </section>
     </>
   );

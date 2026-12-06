@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Projects",
   description:
     "ESP32 firmware for Surya, of Exotic Innovations and Exotic Magic. Written and delivered without a meeting in person.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {

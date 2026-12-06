@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Practice",
   description:
     "Circuit research, schematic design, PCB design, enclosure prototypes, and firmware. Price follows the effort and the research.",
+  alternates: { canonical: "/practice" },
 };
 
 export default function PracticePage() {

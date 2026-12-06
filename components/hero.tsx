@@ -261,14 +261,8 @@ export function Hero() {
           </button>
           <div className="frame-ui">
             <figcaption className="titleblock">
-              <h1>Engineered for manufacture.</h1>
-              <p className="scope">
-                Circuits, boards, enclosures, and firmware, released for a factory build.
-              </p>
-              <div className="sheet-line">
-                <p className="sheet-title">{slide.title}</p>
-                <p className="sheet-caption">{slide.caption}</p>
-              </div>
+              <p className="sheet-title">{slide.title}</p>
+              <p className="sheet-caption">{slide.caption}</p>
             </figcaption>
             <div className="sheet-meta">
               <p className="index">

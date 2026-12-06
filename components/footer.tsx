@@ -1,15 +1,24 @@
-import { CONTACT_LINE, footerLine } from "@/data/content";
+import { CONTACT_EMAIL } from "@/data/site";
 import { SiteNav } from "./site-nav";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="shell footer-inner">
-        <p className="footer-name">Nodewise</p>
-        <p className="footer-line">{footerLine}</p>
+      <div className="shell footer-grid">
+        <div className="footer-brand">
+          <p className="footer-name">Nodewise</p>
+          <p className="footer-promo">
+            The hardware studio. Custom hardware engineered so a manufacturer can
+            build the next unit the same way.
+          </p>
+        </div>
         <SiteNav className="footer-nav" label="Footer" />
-        <p className="contact-slot">{CONTACT_LINE}</p>
-        <p className="legal">© {new Date().getFullYear()} Nodewise</p>
+        <div className="footer-contact">
+          <a className="footer-mail" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+          <p className="legal">© {new Date().getFullYear()} Nodewise</p>
+        </div>
       </div>
     </footer>
   );
