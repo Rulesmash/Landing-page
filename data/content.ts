@@ -128,7 +128,7 @@ export const tools = [
   { name: "LTspice", src: "/tools/ltspice.webp", fit: "mark" },
   { name: "FreeRTOS", src: "/tools/freertos.webp", fit: "word" },
   { name: "ROS", src: "/tools/ros.webp", fit: "word" },
-  { name: "Espressif", src: "/tools/espressif.webp", fit: "word" },
+  { name: "Espressif", src: "/tools/espressif-light.svg", fit: "word" },
 ];
 
 export const studioLead =
@@ -139,7 +139,17 @@ export const projectPointer = {
   label: "Exotic Innovations — Surya Suresh",
 };
 
-export const testimonials = [
+export type Testimonial = {
+  quote: string;
+  name: string;
+  role: string;
+  href: string;
+  portrait: string | null;
+  portraitAlt: string;
+  initials: string;
+};
+
+export const testimonials: Testimonial[] = [
   {
     quote:
       "Nodewise has been on retainer with me while Exotic Innovations came together. They took on a big share of the research and development, and that is the part of the company I stopped worrying about.",
@@ -148,6 +158,17 @@ export const testimonials = [
     href: "/projects",
     portrait: "/people/surya-suresh.jpg",
     portraitAlt: "Portrait of Surya Suresh",
+    initials: "SS",
+  },
+  {
+    quote:
+      "We were quoted two weeks, and Nodewise finished everything in half the time. Along with the fast delivery, their quality and service were far better than others we worked with, and the hospitality was great throughout.",
+    name: "Bijudedi",
+    role: "Founder, Inexpert Uniforms",
+    href: "/contact",
+    portrait: null,
+    portraitAlt: "",
+    initials: "B",
   },
 ];
 

@@ -13,7 +13,6 @@ export function Marquee() {
           ariaLabel: tool.name,
           node: (
             <span className="tool-logo">
-              <img className="tool-logo-white" src={`/tools/white/${tool.src.split("/").pop()}`} alt="" />
               <img className="tool-logo-color" src={tool.src} alt={tool.name} />
             </span>
           ),

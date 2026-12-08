@@ -16,7 +16,7 @@ Also served: an engineering lead evaluating process and DFM rigor, and a product
 
 Nodewise is a hardware studio. It engineers custom hardware so a manufacturer can build the next unit the same way.
 
-The public site exists to make the studio intelligible: what the work is, how an engagement runs, and who has used it. Success is that a first-time visitor understands the studio without being pushed to convert. Contact lives on About.
+The public site exists to make the studio intelligible: what the work is, how an engagement runs, and who has used it, with an inquiry path on `/contact`.
 
 ## Positioning
 
@@ -28,9 +28,9 @@ Work covers circuit research, schematic design, PCB design, enclosure prototypes
 
 Public site: https://nodewise.cc. Contact: contact@nodewise.cc.
 
-Routes: `/` (hero, tools marquee, client reading), `/workflow` (six-stage totem), `/practice`, `/services`, `/projects`, `/blog`, `/blog/[slug]`, `/about`.
+Routes: `/` (hero, tools marquee, client reading), `/workflow` (six-stage totem), `/practice`, `/services`, `/projects`, `/blog`, `/blog/[slug]`, `/about`, `/contact` (FormSubmit inquiry form).
 
-Engineering is led by the founders, Induchoodan V S and Aalif Mohammad R S, with LinkedIn on About.
+The team is led by founders Induchoodan V S (CTO and Software Lead) and Aalif Mohammad R S (CEO and Hardware Lead), with LinkedIn on About.
 
 Practice facts: revisions continue the released design; support is scoped with the engagement; price follows effort and research, with no published rate.
 
@@ -42,7 +42,7 @@ Stack in this repo: Next.js App Router, React 19, TypeScript, static public copy
 - Do not name ESP32, a chip, custom Wi-Fi firmware, or other NDA-bound work in public copy.
 - Exotic Innovations products stay unpublished. Public copy may say Surya Suresh keeps the studio on retainer and that Nodewise holds a major research and development role there.
 - Rail monitor, Sealed node, and Line fixture are reserved catalog entries, labeled Reserved, not released work.
-- No start-a-project form and no hard conversion CTA. Mailto exists on About.
+- Direct inquiry form on `/contact` connected to FormSubmit (`contact@nodewise.cc`), offering options linked to provided services plus custom requirements. Direct `mailto:` remains on `/about`, `/contact`, and the footer.
 - Hero plates (media for PCB design, custom enclosure design, design for manufacture, and prototype development) and the tools marquee stay intact as shipped. Every other surface may be redesigned. Public wording on those plates may be tightened; the film and stills stay.
 - Public wording may be tightened for clarity. Facts stay the same.
 
@@ -60,7 +60,7 @@ Rejected and retired: four earlier design variants; a solid caption bar; a left-
 
 - Hero process media in `public/process/` (PCB, enclosure, prototype video; DFM still).
 - Tools strip: Arduino IDE, PlatformIO, MATLAB, LTspice, FreeRTOS, ROS, Espressif. Color and white pairs in `public/tools/`.
-- One client voice: Surya Suresh, Exotic Innovations, portrait `public/people/surya-suresh.jpg`. Quote in `data/content.ts`. Card links to `/projects`.
+- Client voices: Surya Suresh, Exotic Innovations (portrait `public/people/surya-suresh.jpg`), and Bijudedi, Founder, Inexpert Uniforms. Quotes in `data/content.ts`.
 - One published blog note: Engineering workflow (`/blog/engineering-workflow`), body from the six stages.
 - Projects catalog: Exotic Innovations (real, unpublished products) plus three reserved placeholders.
 - No other press, case studies, or testimonials. Do not fabricate them.

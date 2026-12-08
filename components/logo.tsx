@@ -65,8 +65,8 @@ export function LogoMark({
           y2="0"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0" stopColor="#FF3B30" />
-          <stop offset="1" stopColor="#FF3B30" />
+          <stop offset="0" stopColor="#C62820" />
+          <stop offset="1" stopColor="#C62820" />
         </linearGradient>
       </defs>
       <g fill="none" stroke={`url(#${grad})`} strokeLinecap="round">

@@ -23,13 +23,23 @@ export default function ServicesPage() {
               {offerings.map((item) => (
                 <article className="service-line" id={item.id} key={item.id}>
                   <h2>{item.title}</h2>
-                  <p>{item.detail}</p>
+                  <div className="service-detail">
+                    <p>{item.detail}</p>
+                    <Link className="service-inquire" href={`/contact?service=${item.id}`}>
+                      Request this service
+                    </Link>
+                  </div>
                 </article>
               ))}
             </div>
-            <Link className="text-link" href="/practice">
-              View the practice
-            </Link>
+            <div className="page-actions">
+              <Link className="text-link text-link-primary" href="/contact">
+                Contact the studio
+              </Link>
+              <Link className="text-link" href="/practice">
+                View the practice
+              </Link>
+            </div>
           </div>
         </section>
       </PageFrame>

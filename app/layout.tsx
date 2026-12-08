@@ -33,18 +33,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#f0efec",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
 const contract = `<!--
-THESIS: Below the locked plates, the studio is a field meter. Six stages occupy fixed digit slots; absence is drawn as ghost segments. Refuses consultancy cards and paper editorial.
-OWN-WORLD: Matte black #0A0A0A, LED red #FF3B30, amber #FFB400, scoreboard green #00FF66, ghost #1A1A1A. DSEG14 wordmark, CSS seven-segment digits, Fira Sans body, hairline housings.
-STORY: A founder understands Nodewise engineers custom hardware so a manufacturer can build the next unit the same way. No hard CTA. Contact lives on About.
-FIRST VIEWPORT: Existing hero plates and tools marquee unchanged. Header is a meter bezel with a segment wordmark; desktop uses chip nav with dropdowns, phones use a Menu drawer. After the strip, the Surya reading. The six-stage totem lives on /workflow.
-FORM: Field-Meter Segments, challenger signals-instruments-seven-segment-alarm-clock, seed 8765f3ea reroll 1, Totem composition.
+THESIS: Architectural hardware studio in warm stone light grey (#F0EFEC). Locked hero plates lead into a cohesive light-stone system for process, services, projects, blog, and direct FormSubmit inquiry.
+OWN-WORLD: Warm stone #F0EFEC, elevated stone #F7F6F3, deep ink #17191E, muted slate #4B525D, signal crimson #C62820, deep bronze #9A5B00. DSEG14 wordmark, CSS seven-segment digits, Fira Sans body, borderless header nav.
+STORY: A founder understands Nodewise engineers custom hardware so a manufacturer can build the next unit the same way, explores services, and sends project or custom requirements via /contact.
+FIRST VIEWPORT: Existing hero plates and light-stone tools marquee. Minimal borderless header with dropdowns and Contact link; phones use a Menu drawer.
+FORM: Warm-stone hardware studio with dedicated /contact FormSubmit inquiry page.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 -->`;
 

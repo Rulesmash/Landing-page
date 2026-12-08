@@ -1,10 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { stages, studioLead } from "@/data/content";
-import { CONTACT_EMAIL } from "@/data/site";
 import { SegmentPair } from "./segment-pair";
 
 const LAST = stages.length - 1;
@@ -154,9 +154,9 @@ export function Studio() {
       </section>
       <section className="workflow-cta" aria-label="Contact">
         <div className="shell">
-          <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>
+          <Link className="text-link text-link-primary" href="/contact">
             Contact the studio
-          </a>
+          </Link>
         </div>
       </section>
     </>

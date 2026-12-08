@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteFooter } from "@/components/footer";
 import { PageFrame } from "@/components/site-sidebar";
 import { CONTACT_EMAIL } from "@/data/site";
@@ -10,13 +11,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const engineers = [
+const team = [
   {
     name: "Induchoodan V S",
+    role: "CTO and Software Lead",
     href: "https://www.linkedin.com/in/induchoodan-v-s-027513291",
   },
   {
     name: "Aalif Mohammad R S",
+    role: "CEO and Hardware Lead",
     href: "https://www.linkedin.com/in/aalif-mohammad-r-s",
   },
 ];
@@ -35,7 +38,7 @@ const sections = [
   {
     id: "contact",
     title: "Contact",
-    body: `Write to ${CONTACT_EMAIL}. Surya Suresh keeps the studio on retainer and we hold a major research and development role at Exotic Innovations. The products from that work are not published.`,
+    body: `Write to ${CONTACT_EMAIL}.`,
   },
 ];
 
@@ -50,16 +53,19 @@ export default function AboutPage() {
             A hardware studio for units that have to be built again, the same way.
           </p>
           <div className="service-list">
-            <article className="service-line" id="engineering">
-              <h2>Engineering</h2>
+            <article className="service-line" id="team">
+              <h2>Team</h2>
               <div>
-                <p>Engineering is led by the founders.</p>
+                <p>Led by the founders.</p>
                 <ul className="person-list">
-                  {engineers.map((person) => (
+                  {team.map((person) => (
                     <li key={person.href}>
                       <a className="glare person-link" href={person.href} target="_blank" rel="noreferrer">
-                        {person.name}
-                        <span>LinkedIn</span>
+                        <span className="person-meta">
+                          <span className="person-name">{person.name}</span>
+                          <span className="person-role">{person.role}</span>
+                        </span>
+                        <span className="person-ext">LinkedIn</span>
                       </a>
                     </li>
                   ))}
@@ -73,9 +79,14 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-          <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>
-            Contact the studio
-          </a>
+          <div className="page-actions">
+            <Link className="text-link text-link-primary" href="/contact">
+              Contact the studio
+            </Link>
+            <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>
+              Email {CONTACT_EMAIL}
+            </a>
+          </div>
         </div>
       </section>
       </PageFrame>

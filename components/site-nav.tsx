@@ -3,16 +3,23 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export const footerLinks = [
+export type NavLink = {
+  href: string;
+  label: string;
+  items?: { href: string; label: string }[];
+};
+
+export const footerLinks: NavLink[] = [
   { href: "/practice", label: "Practice" },
   { href: "/services", label: "Services" },
   { href: "/workflow", label: "Workflow" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
-export const headerLinks: { href: string; label: string; items?: { href: string; label: string }[] }[] = [
+export const headerLinks: NavLink[] = [
   {
     href: "/practice",
     label: "Practice",
@@ -44,11 +51,12 @@ export const headerLinks: { href: string; label: string; items?: { href: string;
     label: "About",
     items: [
       { href: "/about#studio", label: "The studio" },
-      { href: "/about#engineering", label: "Engineering" },
+      { href: "/about#team", label: "Team" },
       { href: "/about#engagements", label: "Engagements" },
       { href: "/about#contact", label: "Contact" },
     ],
   },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteNav({
