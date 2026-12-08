@@ -277,7 +277,7 @@ The meter is flat at rest. Depth is filament: a tight red glow on lit bars, a gr
 Two silhouettes, not one:
 
 - **Slots** are hairline rectangles, 1px ghost, radius 0. Totem rows and the Testimonials box use this housing. The portrait inside the box is a 5.5rem circle.
-- **Chips** are capsules (999px): header nav, text-link, footer mail, intro skip, and the locked hero swipe/play controls.
+- **Chips** are capsules (999px): header nav, text-link, footer mail, intro skip, and the hero play control.
 
 Dropdowns use 0.4rem; About person rows use 0.75rem; project media wells still use 1.25rem from the folio island. Do not round the meter slots to match those.
 
@@ -295,7 +295,7 @@ There is no filled primary CTA. The repeating action is a ghost LED capsule.
 - **Text link:** Transparent fill, LED type and 45% LED border. Hover/focus fills LED and inverts type to matte black.
 - **Footer mail:** Same capsule, plate-ink type, LED border; hover fills LED.
 - **Crumb:** Not a capsule. Transparent, LED underline, no fill.
-- **Skip to content:** Solid LED on matte black type. Hero swipe/play remain the locked glass circles.
+- **Skip to content:** Solid LED on matte black type. Hero play remains a glass circle; swipe arrows blend into the background with a soft radial scrim and no border.
 
 ### Chips
 Header nav items are the bezel chips: uppercase Fira label, 1px chip-stroke, 999px, min-height 2.1rem. Hover intended amber (type, border, glow). Current is scoreboard green. Footer nav is the same type without the capsule. Dropdown items are sentence case, well hover, LED type.
