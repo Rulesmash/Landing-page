@@ -18,6 +18,11 @@ export default function PracticePage() {
         <div className="shell">
           <h1 id="practice-heading">Practice</h1>
           <p className="page-note">{practiceLead}</p>
+          <p className="page-note">
+            <Link className="text-link" href="/workflow">
+              Read the engineering workflow
+            </Link>
+          </p>
           <div className="service-list">
             {services.map((item, index) => (
               <article

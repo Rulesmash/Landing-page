@@ -47,7 +47,7 @@ export function SegmentPair({
   return (
     <span className={`seg-pair seg-pair-${size}`} aria-hidden="true">
       {digits.map((digit, index) => (
-        <SegmentDigit key={`${digit}-${index}`} value={digit} lit={lit} />
+        <SegmentDigit key={index} value={digit} lit={lit} />
       ))}
     </span>
   );

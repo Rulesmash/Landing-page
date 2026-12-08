@@ -28,7 +28,7 @@ Work covers circuit research, schematic design, PCB design, enclosure prototypes
 
 Public site: https://nodewise.cc. Contact: contact@nodewise.cc.
 
-Routes: `/` (hero, tools marquee, studio), `/practice`, `/projects`, `/blog`, `/blog/[slug]`, `/about`.
+Routes: `/` (hero, tools marquee, client reading), `/workflow` (six-stage totem), `/practice`, `/projects`, `/blog`, `/blog/[slug]`, `/about`.
 
 Engineering is led by the founders, Induchoodan V S and Aalif Mohammad R S, with LinkedIn on About.
 

@@ -43,7 +43,7 @@ const contract = `<!--
 THESIS: Below the locked plates, the studio is a field meter. Six stages occupy fixed digit slots; absence is drawn as ghost segments. Refuses consultancy cards and paper editorial.
 OWN-WORLD: Matte black #0A0A0A, LED red #FF3B30, amber #FFB400, scoreboard green #00FF66, ghost #1A1A1A. DSEG14 wordmark, CSS seven-segment digits, Fira Sans body, hairline housings.
 STORY: A founder understands Nodewise engineers custom hardware so a manufacturer can build the next unit the same way. No hard CTA. Contact lives on About.
-FIRST VIEWPORT: Existing hero plates and tools marquee unchanged. Header is a meter bezel with a segment wordmark and chip nav. After the strip, a giant 01 with ghost cells, then the studio sentence, then 02-06.
+FIRST VIEWPORT: Existing hero plates and tools marquee unchanged. Header is a meter bezel with a segment wordmark; desktop uses chip nav, phones use a bottom dock. After the strip, the Surya reading. The six-stage totem lives on /workflow.
 FORM: Field-Meter Segments, challenger signals-instruments-seven-segment-alarm-clock, seed 8765f3ea reroll 1, Totem composition.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 -->`;

@@ -173,7 +173,7 @@ components:
 
 Below the locked process plates, the studio is a field meter. Six engagement stages occupy fixed two-digit slots. Lit bars read LED red; unused bars stay in the housing as ghost segments. The site is an instrument face, not a consultancy deck and not a paper magazine.
 
-The chrome is a meter bezel: matte black field, DSEG14 NODEWISE lockup, and capsule nav chips. After the tools strip, a giant `01` sits in ghost cells, then DEFINE in fourteen-segment Latin, then the studio sentence in Fira Sans, then `02`–`06` stacked in hairline rectangles. Inner routes reuse the same housings and digits where a sequence is real (practice services, project index, workflow essay). They do not costume every heading as a readout.
+The chrome is a meter bezel: matte black field, DSEG14 NODEWISE lockup, and capsule nav chips. After the tools strip, a pinned totem face holds the live two-digit counter. Scroll snaps `01` Define through `06` Hand off; the giant pair, DSEG14 stage name, and Fira record update together, and the hairline stack lights the current slot. Inner routes reuse the same housings and digits where a sequence is real (practice services, project index, workflow essay). They do not costume every heading as a readout.
 
 Hero plates and the tools marquee are a locked island. They keep their own media, Newsreader plate titles, and marquee motion. Do not restyle that first viewport into the meter, and do not restore earlier lab-paper, cream-card, or pointer-glare systems.
 
@@ -237,16 +237,18 @@ A dark instrument palette: one lit filament, two signal lamps, and a near-black 
 
 ## Layout
 
-The first viewport is inherited: full-bleed 16:9-capped plates, then the tools marquee. The meter begins after that strip.
+The first viewport is inherited: full-bleed 16:9-capped plates, then the tools marquee. Home then holds the Surya reading. The six-stage totem lives on `/workflow`.
 
-The studio totem is a single column capped at 42rem inside a 76rem shell. Order is invariant: giant `01` (hero-size segment pair), DEFINE, studio sentence, then `02`–`06` as a vertical stack of hairline slots. Digit columns are 3.2rem. Inset is `clamp(1rem, 4vw, 2.5rem)`. Sticky header is 4rem (3.65rem below 760px).
+The studio totem is a single column capped at 42rem inside a 76rem shell. It pins under the header for about 1.4 extra viewports (0.28svh per stage). Default is `01` Define with the studio sentence; each directional snap lights the next stage (`02` Architect through `06` Hand off) with that stage’s record, then releases into “Contact the studio”. Digit columns are 3.2rem. Inset is `clamp(1rem, 4vw, 2.5rem)`. Sticky header is 4rem (3.65rem below 760px). Phones replace the header chips with a four-slot bottom dock and keep a one-row lockup. Reduced motion skips the pin and shows stack records in place.
 
 Inner pages use the same shell: Fira H1, muted note, then hairline list rows (services, posts, about blocks) or a folio of media well + copy. Practice and projects attach row-size segment pairs to real sequences. About and Blog titles are type, not digits.
 
-Below 760px the header lockup wraps and the four nav chips become a four-column grid. Totem, voice, and service rows stack. Safe-area inset feeds `--inset`.
+Below 900px the header is lockup-only and the four destinations sit in a bottom dock. Totem, voice, and service rows stack. Safe-area inset feeds `--inset` and `--dock`.
 
 ### Named Rules
-**The Totem Rule.** After the locked plates and tools strip: giant `01`, DEFINE, the studio sentence, then `02`–`06` in fixed slots. Do not return that block to a two-column consultancy grid.
+**The Totem Rule.** On `/workflow`: a pinned single-column meter. The giant pair is the live counter. Stage name is DSEG14. Copy is the studio sentence on `01` and the stage record on `02`–`06`. The six hairline slots stay on screen and light the current index. After Hand off, the pin releases into the contact chip. Do not return that block to a two-column consultancy grid.
+
+**The Device Chrome Rule.** Desktop keeps lockup plus chip nav with hover menus. Below 900px the chips leave the header; a fixed bottom dock carries Practice, Projects, Blog, and About at 44px targets. Do not wrap four chips under the wordmark.
 
 ## Elevation & Depth
 
@@ -315,7 +317,7 @@ DSEG14 live string over a `~` ghost of the same length. NODEWISE only in chrome.
 ### Do:
 - **Do** treat the hero plates and tools marquee as a locked island, including Newsreader on `.hero .sheet-title`.
 - **Do** keep unused digit cells drawn as ghost eights at ghost housing.
-- **Do** light `01` on the totem face and `02` on the home stack; leave `03`–`06` ghost.
+- **Do** light the live totem index on the giant pair and on its stack slot; leave the other five stack digits as ghost eights.
 - **Do** set NODEWISE and DEFINE in DSEG14; set every other page title in Fira Sans.
 - **Do** house the totem rows and the Surya reading in radius-0 hairline rectangles.
 - **Do** use scoreboard green only for the current nav chip, amber for hover/hold/date.
