@@ -28,7 +28,7 @@ export const slides: Slide[] = [
   {
     id: "enclosure",
     sheet: "02",
-    title: "Custom enclosure design",
+    title: "Enclosure design",
     caption:
       "A housing designed around the electronics — fit, fasteners, and the envelope the board occupies.",
     image: null,
@@ -164,10 +164,10 @@ export const testimonials: Testimonial[] = [
     quote:
       "We were quoted two weeks, and Nodewise finished everything in half the time. Along with the fast delivery, their quality and service were far better than others we worked with, and the hospitality was great throughout.",
     name: "Bijudedi",
-    role: "Founder, Inexpert Uniforms",
+    role: "Inexpert Uniforms",
     href: "/contact",
-    portrait: null,
-    portraitAlt: "",
+    portrait: "/people/bijudedi.jpg",
+    portraitAlt: "Portrait of Bijudedi",
     initials: "B",
   },
 ];

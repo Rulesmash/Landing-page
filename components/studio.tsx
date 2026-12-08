@@ -1,21 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { stages, studioLead } from "@/data/content";
+import { stages } from "@/data/content";
+import { ContactSection } from "./contact-section";
 import { SegmentPair } from "./segment-pair";
 
 const LAST = stages.length - 1;
 const STEP = 0.28;
 
-function stageCopy(index: number) {
-  if (index === 0) return studioLead;
-  return stages[index].record;
-}
-
-export function Studio() {
+export function Studio({ showCta = true }: { showCta?: boolean }) {
   const pinRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
@@ -127,10 +122,15 @@ export function Studio() {
               {stage.title}
             </h1>
             <p className="work-lead" key={`copy-${stage.sheet}`}>
-              {stageCopy(active)}
+              {stage.record}
             </p>
+            <div className="work-essay" key={`essay-${stage.sheet}`}>
+              {stage.essay.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
             <span className="visually-hidden" aria-live="polite">
-              {stage.sheet} {stage.title}. {stageCopy(active)}
+              {stage.sheet} {stage.title}. {stage.record}. {stage.essay.join(" ")}
             </span>
           </div>
           <ol className="meter-stack">
@@ -152,13 +152,7 @@ export function Studio() {
           </ol>
         </div>
       </section>
-      <section className="workflow-cta" aria-label="Contact">
-        <div className="shell">
-          <Link className="text-link text-link-primary" href="/contact">
-            Contact the studio
-          </Link>
-        </div>
-      </section>
+      {showCta && <ContactSection headingAs="h2" />}
     </>
   );
 }

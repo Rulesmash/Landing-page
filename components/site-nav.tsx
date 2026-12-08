@@ -10,7 +10,7 @@ export type NavLink = {
 };
 
 export const footerLinks: NavLink[] = [
-  { href: "/practice", label: "Practice" },
+  { href: "/practice", label: "Our workflow" },
   { href: "/services", label: "Services" },
   { href: "/workflow", label: "Workflow" },
   { href: "/projects", label: "Projects" },
@@ -22,7 +22,7 @@ export const footerLinks: NavLink[] = [
 export const headerLinks: NavLink[] = [
   {
     href: "/practice",
-    label: "Practice",
+    label: "Our workflow",
     items: [
       { href: "/workflow", label: "Engineering workflow" },
       { href: "/practice#circuit-research", label: "Circuit research" },

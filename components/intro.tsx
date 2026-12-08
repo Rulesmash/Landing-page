@@ -102,7 +102,7 @@ export function Intro() {
         const s = easeOutBack(Math.min(t, 1));
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.r * s, 0, Math.PI * 2);
-        ctx.strokeStyle = "#c62820";
+        ctx.strokeStyle = "#366afd";
         ctx.lineWidth = 20;
         ctx.stroke();
       });
@@ -118,7 +118,7 @@ export function Intro() {
           ctx.beginPath();
           ctx.moveTo(from.x, from.y);
           ctx.lineTo(from.x + (end.x - from.x) * prog, from.y + (end.y - from.y) * prog);
-          ctx.strokeStyle = "#c62820";
+          ctx.strokeStyle = "#366afd";
           ctx.lineWidth = 16;
           ctx.stroke();
         });
@@ -127,7 +127,7 @@ export function Intro() {
           const s = easeOutBack(Math.min(centerT, 1));
           ctx.beginPath();
           ctx.arc(center.x, center.y, center.r * s, 0, Math.PI * 2);
-          ctx.strokeStyle = "#c62820";
+          ctx.strokeStyle = "#366afd";
           ctx.lineWidth = 16;
           ctx.stroke();
         }
@@ -136,9 +136,10 @@ export function Intro() {
       if (elapsed > phase2End) {
         const p3 = Math.min((elapsed - phase2End) / (phase3End - phase2End), 1);
         const colorProgress = easeOutCubic(p3);
-        const gradient = ctx.createLinearGradient(50, 0, 360, 0);
-        gradient.addColorStop(0, `rgba(198, 40, 32, ${colorProgress})`);
-        gradient.addColorStop(1, `rgba(154, 91, 0, ${colorProgress})`);
+        const gradient = ctx.createLinearGradient(40, 40, 360, 120);
+        gradient.addColorStop(0, `rgba(107, 86, 252, ${colorProgress})`);
+        gradient.addColorStop(0.48, `rgba(54, 106, 253, ${colorProgress})`);
+        gradient.addColorStop(1, `rgba(21, 173, 250, ${colorProgress})`);
         connections.forEach((conn) => {
           const { start: from, end } = edgePoints(all[conn[0]], all[conn[1]]);
           ctx.beginPath();

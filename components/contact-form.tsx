@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { offerings } from "@/data/content";
@@ -39,6 +39,26 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [honey, setHoney] = useState("");
   const [status, setStatus] = useState<SubmitState>({ kind: "idle" });
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!dropdownRef.current?.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDropdownOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [dropdownOpen]);
 
   useEffect(() => {
     const requested = searchParams.get("service");
@@ -57,6 +77,12 @@ export function ContactForm() {
     selectedTitles.length > 0
       ? `Nodewise Inquiry — ${selectedTitles.join(", ")}`
       : "Nodewise Studio Inquiry";
+  const dropdownLabel =
+    selectedTitles.length === 0
+      ? "Select services needed"
+      : selectedTitles.length <= 2
+        ? selectedTitles.join(", ")
+        : `${selectedTitles.length} services selected`;
 
   function toggleOption(id: string) {
     setSelected((current) =>
@@ -215,6 +241,57 @@ export function ContactForm() {
           <Link className="field-group-link" href="/services">
             Service scope
           </Link>
+        </div>
+        <div className="service-dropdown" ref={dropdownRef}>
+          <button
+            type="button"
+            className="service-dropdown-trigger"
+            aria-expanded={dropdownOpen}
+            onClick={() => setDropdownOpen((open) => !open)}
+          >
+            <span className={selectedTitles.length === 0 ? "is-placeholder" : undefined}>
+              {dropdownLabel}
+            </span>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path
+                d="M5.5 7.5 10 12l4.5-4.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+          {dropdownOpen && (
+            <div className="service-dropdown-panel">
+              {serviceOptions.map((option) => {
+                const checked = selected.includes(option.id);
+                return (
+                  <label
+                    key={option.id}
+                    className={checked ? "service-option is-checked" : "service-option"}
+                  >
+                    <input
+                      type="checkbox"
+                      value={option.title}
+                      checked={checked}
+                      onChange={() => toggleOption(option.id)}
+                    />
+                    <span className="service-check" aria-hidden="true">
+                      <svg viewBox="0 0 12 12">
+                        <path d="M2.2 6.2 4.8 8.8 9.8 3.2" />
+                      </svg>
+                    </span>
+                    <span className="service-option-copy">
+                      <span className="service-option-title">{option.title}</span>
+                      <span className="service-option-detail">{option.detail}</span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          )}
         </div>
         <div className="service-options">
           {serviceOptions.map((option) => {

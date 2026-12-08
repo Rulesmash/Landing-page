@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { testimonials } from "@/data/content";
+import { DepthCarousel } from "./depth-carousel";
 
 export function Voices() {
   return (
@@ -7,9 +10,21 @@ export function Voices() {
       <h2 id="testimonials-heading" className="voices-heading">
         Testimonials
       </h2>
-      <div className="voices-grid">
-        {testimonials.map((item) => (
-          <article className="voice" key={item.name}>
+      <DepthCarousel
+        items={testimonials}
+        tiltAngle={22}
+        tiltDirection="right"
+        perspective={1400}
+        visibleCards={4}
+        blur={2}
+        falloff={0.14}
+        autoplay
+        autoplayInterval={5500}
+        showControls
+        showIndicators
+        ariaLabel="Client testimonials"
+        renderItem={(item) => (
+          <article className="voice">
             {item.portrait ? (
               <img
                 className="voice-portrait"
@@ -31,8 +46,8 @@ export function Voices() {
               </footer>
             </blockquote>
           </article>
-        ))}
-      </div>
+        )}
+      />
       <div className="voices-actions">
         <Link className="text-link text-link-primary" href="/contact">
           Discuss your hardware

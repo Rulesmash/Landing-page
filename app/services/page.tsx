@@ -37,7 +37,7 @@ export default function ServicesPage() {
                 Contact the studio
               </Link>
               <Link className="text-link" href="/practice">
-                View the practice
+                View our workflow
               </Link>
             </div>
           </div>

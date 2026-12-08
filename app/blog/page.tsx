@@ -72,7 +72,7 @@ export default function BlogPage() {
           </p>
           <p className="essay-links">
             <Link className="text-link" href="/practice">
-              View the practice
+              View our workflow
             </Link>
           </p>
         </div>
