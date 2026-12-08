@@ -48,7 +48,7 @@ export const slides: Slide[] = [
     video: null,
     poster: null,
     imageAlt:
-      "Red and blue two-layer PCB layout showing traces, clearances, ESP32-WROOM antenna keep-out crosshatch, and silkscreen markings.",
+      "Red and blue two-layer PCB layout showing traces, clearances, an antenna keep-out crosshatch, and silkscreen markings.",
   },
   {
     id: "prototype",
@@ -136,16 +136,18 @@ export const studioLead =
 
 export const projectPointer = {
   href: "/projects",
-  label: "ESP32 firmware — Surya",
+  label: "Exotic Innovations — Surya Suresh",
 };
 
 export const testimonials = [
   {
     quote:
-      "We never met in person. What stayed with me was the quality of the work, the way it was delivered, and trust in a team I had never met.",
-    name: "Surya",
-    role: "Exotic Innovations and Exotic Magic",
+      "Nodewise has been on retainer with me while Exotic Innovations came together. They took on a big share of the research and development, and that is the part of the company I stopped worrying about.",
+    name: "Surya Suresh",
+    role: "Exotic Innovations",
     href: "/projects",
+    portrait: "/people/surya-suresh.jpg",
+    portraitAlt: "Portrait of Surya Suresh",
   },
 ];
 
@@ -168,7 +170,7 @@ export const services = [
   },
   {
     title: "Firmware",
-    detail: "Written to the pin map. The first engagement was an ESP32.",
+    detail: "Written to the pin map of the board it ships with.",
   },
 ];
 
@@ -181,9 +183,9 @@ export const practiceFacts = [
 ];
 
 export const projectFacts = [
-  { title: "Work", detail: "Firmware for his work as a magician." },
-  { title: "Handover", detail: "Written and delivered without meeting." },
-  { title: "Account", detail: "Quality, delivery, and trust at a distance." },
+  { title: "Work", detail: "Research and development for Exotic Innovations." },
+  { title: "Retainer", detail: "Surya Suresh keeps the studio on retainer." },
+  { title: "Record", detail: "The products stay unpublished." },
 ];
 
 export const projectLater =

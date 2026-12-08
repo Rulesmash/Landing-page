@@ -46,7 +46,7 @@ export const posts: Post[] = [
     lead: "Nodewise engineers custom hardware so a manufacturer can build the next unit the same way. These six stages are the studio sequence, written out.",
     close:
       "Nodewise takes a custom unit through this sequence so the next one can be built the same way. Practice names the work inside each stage.",
-    cta: { href: "/practice", label: "Practice" },
+    cta: { href: "/practice", label: "View the practice" },
     useStages: true,
   },
 ];

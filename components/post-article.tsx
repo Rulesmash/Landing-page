@@ -66,7 +66,7 @@ export function PostArticle({ post }: { post: Post }) {
             {post.cta.label}
           </Link>
           <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>
-            {CONTACT_EMAIL}
+            Contact the studio
           </a>
         </p>
       </div>

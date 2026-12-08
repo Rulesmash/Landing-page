@@ -50,8 +50,8 @@ export default function BlogPage() {
         <div className="shell">
           <h1 id="blog-heading">Blog</h1>
           <p className="page-note">
-            Notes from the Nodewise hardware studio. More writing as the work is
-            ready to describe in public.
+            Studio notes on engineering hardware for manufacture. Further notes are
+            published when the work can be described in public.
           </p>
           <div className="post-list">
             {entries.map((post) => (
@@ -70,10 +70,10 @@ export default function BlogPage() {
           </p>
           <p className="essay-links">
             <Link className="text-link" href="/practice">
-              Practice
+              View the practice
             </Link>
             <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>
-              {CONTACT_EMAIL}
+              Contact the studio
             </a>
           </p>
         </div>

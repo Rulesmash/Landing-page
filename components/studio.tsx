@@ -11,7 +11,7 @@ export function Studio() {
             <h1 id="work-heading">A hardware studio.</h1>
             <p className="work-lead">{studioLead}</p>
             <Link className="text-link" href="/blog/engineering-workflow">
-              Engineering workflow
+              Read the engineering workflow
             </Link>
           </div>
           <ol className="steps">
@@ -32,10 +32,19 @@ export function Studio() {
           </ol>
         </div>
       </section>
-      <section className="voices" aria-label="From the first engagement">
+      <section className="voices" aria-label="Client">
         <div className="shell">
           {testimonials.map((item) => (
             <Link key={item.name} href={item.href} className="voice" aria-label={`${item.name}, ${item.role}`}>
+              <span className="voice-side">
+                <img
+                  className="voice-portrait"
+                  src={item.portrait}
+                  alt=""
+                  width={96}
+                  height={96}
+                />
+              </span>
               <blockquote>
                 <p>“{item.quote}”</p>
                 <footer>

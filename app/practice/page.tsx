@@ -19,7 +19,11 @@ export default function PracticePage() {
           <p className="page-note">{practiceLead}</p>
           <div className="service-list">
             {services.map((item) => (
-              <article className="service-line" key={item.title}>
+              <article
+                className="service-line"
+                id={item.title.toLowerCase().replaceAll(" ", "-")}
+                key={item.title}
+              >
                 <h2>{item.title}</h2>
                 <p>{item.detail}</p>
               </article>
@@ -34,7 +38,7 @@ export default function PracticePage() {
             ))}
           </div>
           <Link className="text-link" href="/projects">
-            ESP32 firmware — Surya
+            Exotic Innovations — Surya Suresh
           </Link>
         </div>
       </section>

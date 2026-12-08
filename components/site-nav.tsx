@@ -3,24 +3,69 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [
-  { href: "/practice", label: "Practice" },
+const links: { href: string; label: string; items?: { href: string; label: string }[] }[] = [
+  {
+    href: "/practice",
+    label: "Practice",
+    items: [
+      { href: "/practice#circuit-research", label: "Circuit research" },
+      { href: "/practice#schematic-design", label: "Schematic design" },
+      { href: "/practice#pcb-design", label: "PCB design" },
+      { href: "/practice#enclosure-prototypes", label: "Enclosure prototypes" },
+      { href: "/practice#firmware", label: "Firmware" },
+    ],
+  },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
+  {
+    href: "/about",
+    label: "About",
+    items: [
+      { href: "/about#studio", label: "The studio" },
+      { href: "/about#engineering", label: "Engineering" },
+      { href: "/about#engagements", label: "Engagements" },
+      { href: "/about#contact", label: "Contact" },
+    ],
+  },
 ];
 
 export function SiteNav({ className, label }: { className?: string; label: string }) {
   const pathname = usePathname();
+  const menus = className === "header-nav";
 
   return (
     <nav className={className} aria-label={label}>
       {links.map((link) => {
         const current =
           pathname === link.href || pathname.startsWith(`${link.href}/`);
-        return (
-          <Link key={link.href} href={link.href} aria-current={current ? "page" : undefined}>
+        const top = (
+          <Link href={link.href} aria-current={current ? "page" : undefined}>
             {link.label}
+            {menus && link.items ? <span className="nav-caret" aria-hidden="true" /> : null}
           </Link>
+        );
+        if (!menus || !link.items) {
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={current ? "page" : undefined}
+            >
+              {link.label}
+            </Link>
+          );
+        }
+        return (
+          <div key={link.href} className="nav-item">
+            {top}
+            <div className="nav-menu" role="group" aria-label={link.label}>
+              {link.items.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
         );
       })}
     </nav>

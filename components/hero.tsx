@@ -193,7 +193,7 @@ export function Hero() {
     <section
       className="hero"
       aria-roledescription="carousel"
-      aria-label="Process evidence"
+      aria-label="Studio work"
       onKeyDown={onKeyDown}
       onPointerDown={(event) => {
         if (event.pointerType === "mouse" || (event.target as HTMLElement).closest("button")) return;
@@ -392,9 +392,8 @@ function SlidePlate({
       ) : null}
       {pending ? (
         <>
-          <div className="plate-grid" />
           <PlateMark kind={kinds[slide.id as keyof typeof kinds]} />
-          <p className="pending">Photograph pending</p>
+          <p className="pending">Photograph to follow</p>
         </>
       ) : null}
     </div>
