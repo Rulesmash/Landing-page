@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/footer";
+import { PageFrame } from "@/components/site-sidebar";
 import { CONTACT_EMAIL } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ const sections = [
 export default function AboutPage() {
   return (
     <main id="content" tabIndex={-1}>
+      <PageFrame>
       <section className="page-block" aria-labelledby="about-heading">
         <div className="shell">
           <h1 id="about-heading">About</h1>
@@ -76,6 +78,7 @@ export default function AboutPage() {
           </a>
         </div>
       </section>
+      </PageFrame>
       <SiteFooter />
     </main>
   );

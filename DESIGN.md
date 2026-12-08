@@ -46,6 +46,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.02
     letterSpacing: "-0.04em"
+  section:
+    fontFamily: "Fira Sans, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4vw, 2.8rem)"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "-0.04em"
   title:
     fontFamily: "Fira Sans, system-ui, sans-serif"
     fontSize: "1.05rem"
@@ -224,7 +230,7 @@ A dark instrument palette: one lit filament, two signal lamps, and a near-black 
 ### Hierarchy
 - **Display** (400, 1.05rem, ghost `~` underlay): NODEWISE in the header and footer. Live and ghost layers stack in one grid cell, both LED red, ghost at 0.14 opacity.
 - **Meter stage** (400, clamp 1.15–1.55rem, 0.12em, uppercase): DEFINE under the giant `01`. The only inner stage title set in DSEG14.
-- **Plate** (600, clamp 2.5–4.4rem, 0.96 line-height): Hero sheet titles (PCB, Enclosure, DFM detail, Prototype). Do not reuse on studio or inner routes.
+- **Plate** (600, clamp 2.5–4.4rem, 0.96 line-height): Hero sheet titles (PCB design, Custom enclosure design, Design for manufacture, Prototype development). Do not reuse on studio or inner routes.
 - **Headline** (600, clamp 2.4–4.6rem): Inner-page and folio H1s — Practice, Projects, Blog, About, post titles — in Fira Sans.
 - **Title** (600, ~1.05–1.9rem): Totem row names, service and post headings, folio copy.
 - **Body** (400, 1.0625rem / 1.55, −0.011em): Default reading. Studio lead and page notes step up to ~1.12–1.22rem on muted. Quote body is Fira 1.08rem, not italic serif.
@@ -237,18 +243,20 @@ A dark instrument palette: one lit filament, two signal lamps, and a near-black 
 
 ## Layout
 
-The first viewport is inherited: full-bleed 16:9-capped plates, then the tools marquee. Home then holds the Surya reading. The six-stage totem lives on `/workflow`.
+The first viewport is inherited: full-bleed 16:9-capped plates, then the tools marquee. Home then opens a centered Testimonials heading over a boxed Surya reading. The six-stage totem lives on `/workflow`.
 
-The studio totem is a single column capped at 42rem inside a 76rem shell. It pins under the header for about 1.4 extra viewports (0.28svh per stage). Default is `01` Define with the studio sentence; each directional snap lights the next stage (`02` Architect through `06` Hand off) with that stage’s record, then releases into “Contact the studio”. Digit columns are 3.2rem. Inset is `clamp(1rem, 4vw, 2.5rem)`. Sticky header is 4rem (3.65rem below 760px). Phones replace the header chips with a four-slot bottom dock and keep a one-row lockup. Reduced motion skips the pin and shows stack records in place.
+The studio totem is a single column capped at 42rem inside a 76rem shell. It pins under the header for about 1.4 extra viewports (0.28svh per stage). Default is `01` Define with the studio sentence; each directional snap lights the next stage (`02` Architect through `06` Hand off) with that stage’s record, then releases into “Contact the studio”. Digit columns are 3.2rem. Inset is `clamp(1rem, 4vw, 2.5rem)`. Sticky header is 4rem (3.65rem below 760px). Desktop keeps chip nav with dropdowns. Phones keep a one-row lockup and open the page list in a left drawer. Reduced motion skips the pin and shows stack records in place.
 
 Inner pages use the same shell: Fira H1, muted note, then hairline list rows (services, posts, about blocks) or a folio of media well + copy. Practice and projects attach row-size segment pairs to real sequences. About and Blog titles are type, not digits.
 
-Below 900px the header is lockup-only and the four destinations sit in a bottom dock. Totem, voice, and service rows stack. Safe-area inset feeds `--inset` and `--dock`.
+Below 900px the header chips hide and a Menu control opens the page sidebar. Totem, voice, and service rows stack. Safe-area inset feeds `--inset`.
 
 ### Named Rules
 **The Totem Rule.** On `/workflow`: a pinned single-column meter. The giant pair is the live counter. Stage name is DSEG14. Copy is the studio sentence on `01` and the stage record on `02`–`06`. The six hairline slots stay on screen and light the current index. After Hand off, the pin releases into the contact chip. Do not return that block to a two-column consultancy grid.
 
-**The Device Chrome Rule.** Desktop keeps lockup plus chip nav with hover menus. Below 900px the chips leave the header; a fixed bottom dock carries Practice, Projects, Blog, and About at 44px targets. Do not wrap four chips under the wordmark.
+**The Device Chrome Rule.** From 901px the header is lockup plus chip nav. Practice, Services, and About open dropdowns. Below 900px the chips hide; a Menu control opens a left page sidebar with the same nested links. Do not wrap chips under the wordmark or restore a bottom dock.
+
+**The Desk Rule.** Below the locked plates, home is a centered Testimonials heading and a hairline box with a circular portrait. The quote is a statement with a byline, not a clickable card.
 
 ## Elevation & Depth
 
@@ -268,7 +276,7 @@ The meter is flat at rest. Depth is filament: a tight red glow on lit bars, a gr
 
 Two silhouettes, not one:
 
-- **Slots** are hairline rectangles, 1px ghost, radius 0. Totem rows and the Surya reading use this housing. The portrait inside the reading is a 4.5rem crop with a slight 0.35rem rounding; the housing stays square.
+- **Slots** are hairline rectangles, 1px ghost, radius 0. Totem rows and the Testimonials box use this housing. The portrait inside the box is a 5.5rem circle.
 - **Chips** are capsules (999px): header nav, text-link, footer mail, intro skip, and the locked hero swipe/play controls.
 
 Dropdowns use 0.4rem; About person rows use 0.75rem; project media wells still use 1.25rem from the folio island. Do not round the meter slots to match those.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/footer";
 import { Portfolio } from "@/components/portfolio";
+import { PageFrame } from "@/components/site-sidebar";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -12,7 +13,9 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="content" tabIndex={-1}>
-      <Portfolio />
+      <PageFrame>
+        <Portfolio />
+      </PageFrame>
       <SiteFooter />
     </main>
   );

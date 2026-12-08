@@ -28,7 +28,7 @@ Work covers circuit research, schematic design, PCB design, enclosure prototypes
 
 Public site: https://nodewise.cc. Contact: contact@nodewise.cc.
 
-Routes: `/` (hero, tools marquee, client reading), `/workflow` (six-stage totem), `/practice`, `/projects`, `/blog`, `/blog/[slug]`, `/about`.
+Routes: `/` (hero, tools marquee, client reading), `/workflow` (six-stage totem), `/practice`, `/services`, `/projects`, `/blog`, `/blog/[slug]`, `/about`.
 
 Engineering is led by the founders, Induchoodan V S and Aalif Mohammad R S, with LinkedIn on About.
 
@@ -43,7 +43,7 @@ Stack in this repo: Next.js App Router, React 19, TypeScript, static public copy
 - Exotic Innovations products stay unpublished. Public copy may say Surya Suresh keeps the studio on retainer and that Nodewise holds a major research and development role there.
 - Rail monitor, Sealed node, and Line fixture are reserved catalog entries, labeled Reserved, not released work.
 - No start-a-project form and no hard conversion CTA. Mailto exists on About.
-- Hero plates (PCB, Enclosure, DFM detail, Prototype) and the tools marquee stay intact as shipped. Every other surface may be redesigned.
+- Hero plates (media for PCB design, custom enclosure design, design for manufacture, and prototype development) and the tools marquee stay intact as shipped. Every other surface may be redesigned. Public wording on those plates may be tightened; the film and stills stay.
 - Public wording may be tightened for clarity. Facts stay the same.
 
 ## Brand Commitments

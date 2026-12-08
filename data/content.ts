@@ -17,9 +17,9 @@ export const slides: Slide[] = [
   {
     id: "pcb",
     sheet: "01",
-    title: "PCB",
+    title: "PCB design",
     caption:
-      "Bare and assembled boards. Copper, soldermask, and the revision released to fabrication.",
+      "The circuit becomes a board: stackup, copper, and a revision a fabricator can build.",
     image: null,
     video: "/process/pcb.mp4",
     poster: "/process/pcb-poster.jpg",
@@ -28,9 +28,9 @@ export const slides: Slide[] = [
   {
     id: "enclosure",
     sheet: "02",
-    title: "Enclosure",
+    title: "Custom enclosure design",
     caption:
-      "The mechanical envelope. Fits, fasteners, and how the board sits inside the housing.",
+      "A housing designed around the electronics — fit, fasteners, and the envelope the board occupies.",
     image: null,
     video: "/process/enclosure.mp4",
     poster: "/process/enclosure-poster.jpg",
@@ -40,9 +40,9 @@ export const slides: Slide[] = [
   {
     id: "dfm",
     sheet: "03",
-    title: "DFM detail",
+    title: "Design for manufacture",
     caption:
-      "Clearances, fiducials, keep-outs, and the notes a manufacturer uses to build the part.",
+      "Keep-outs, clearances, and fabrication notes prepared so the shop can build the part as drawn.",
     image: "/process/dfm.webp",
     pan: true,
     video: null,
@@ -53,9 +53,9 @@ export const slides: Slide[] = [
   {
     id: "prototype",
     sheet: "04",
-    title: "Prototype",
+    title: "Prototype development",
     caption:
-      "The built unit on the bench, and the revisions that followed bring-up.",
+      "First units assembled and brought up, then revised so the next build follows the same design.",
     image: null,
     video: "/process/prototype.mp4",
     poster: "/process/prototype-poster.jpg",
@@ -175,6 +175,42 @@ export const services = [
 ];
 
 export const practiceLead = "From the circuit to a package a manufacturer can build.";
+
+export const offeringsLead =
+  "The studio takes a custom unit through the work a manufacturer needs to build the next one the same way.";
+
+export const offerings = [
+  {
+    id: "pcb-design",
+    title: "PCB design",
+    detail: "Stackup, clearances, and the revision sent to fabrication.",
+  },
+  {
+    id: "schematic-development",
+    title: "Schematic development",
+    detail: "Values, interfaces, and the assumptions beside them.",
+  },
+  {
+    id: "end-to-end-product-design",
+    title: "End to end product design",
+    detail: "The unit is taken from the circuit to a package a manufacturer can build.",
+  },
+  {
+    id: "product-testing",
+    title: "Product testing",
+    detail: "A test procedure walks the original requirements on the real unit.",
+  },
+  {
+    id: "firmware-development",
+    title: "Firmware development",
+    detail: "Written to the pin map of the board it ships with.",
+  },
+  {
+    id: "nda",
+    title: "NDA",
+    detail: "Unpublished work stays unpublished. Engagements can be held under NDA.",
+  },
+];
 
 export const practiceFacts = [
   { title: "Revisions", detail: "Continue the released design" },

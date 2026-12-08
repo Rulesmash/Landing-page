@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/footer";
+import { PageFrame } from "@/components/site-sidebar";
 import { JsonLd } from "@/components/json-ld";
 import { formatPostDate, getPosts } from "@/data/posts";
 import { blogDescription, CONTACT_EMAIL, SITE_URL, STUDIO_NAME } from "@/data/site";
@@ -46,6 +47,7 @@ export default function BlogPage() {
 
   return (
     <main id="content" tabIndex={-1}>
+      <PageFrame>
       <section className="page-block" aria-labelledby="blog-heading">
         <div className="shell">
           <h1 id="blog-heading">Blog</h1>
@@ -75,6 +77,7 @@ export default function BlogPage() {
           </p>
         </div>
       </section>
+      </PageFrame>
       <SiteFooter />
       <JsonLd data={jsonLd} />
     </main>

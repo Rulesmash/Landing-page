@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/footer";
+import { PageFrame } from "@/components/site-sidebar";
 import { SegmentPair } from "@/components/segment-pair";
 import { practiceFacts, practiceLead, services } from "@/data/content";
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function PracticePage() {
   return (
     <main id="content" tabIndex={-1}>
+      <PageFrame>
       <section className="page-block" aria-labelledby="practice-heading">
         <div className="shell">
           <h1 id="practice-heading">Practice</h1>
@@ -51,6 +53,7 @@ export default function PracticePage() {
           </Link>
         </div>
       </section>
+      </PageFrame>
       <SiteFooter />
     </main>
   );

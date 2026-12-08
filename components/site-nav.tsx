@@ -3,22 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export const dockLinks = [
-  { href: "/practice", label: "Practice" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
-];
-
 export const footerLinks = [
   { href: "/practice", label: "Practice" },
+  { href: "/services", label: "Services" },
   { href: "/workflow", label: "Workflow" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
 ];
 
-const headerLinks: { href: string; label: string; items?: { href: string; label: string }[] }[] = [
+export const headerLinks: { href: string; label: string; items?: { href: string; label: string }[] }[] = [
   {
     href: "/practice",
     label: "Practice",
@@ -29,6 +23,18 @@ const headerLinks: { href: string; label: string; items?: { href: string; label:
       { href: "/practice#pcb-design", label: "PCB design" },
       { href: "/practice#enclosure-prototypes", label: "Enclosure prototypes" },
       { href: "/practice#firmware", label: "Firmware" },
+    ],
+  },
+  {
+    href: "/services",
+    label: "Services",
+    items: [
+      { href: "/services#pcb-design", label: "PCB design" },
+      { href: "/services#schematic-development", label: "Schematic development" },
+      { href: "/services#end-to-end-product-design", label: "End to end product design" },
+      { href: "/services#product-testing", label: "Product testing" },
+      { href: "/services#firmware-development", label: "Firmware development" },
+      { href: "/services#nda", label: "NDA" },
     ],
   },
   { href: "/projects", label: "Projects" },
@@ -45,20 +51,52 @@ const headerLinks: { href: string; label: string; items?: { href: string; label:
   },
 ];
 
-export function SiteNav({ className, label }: { className?: string; label: string }) {
+export function SiteNav({
+  className,
+  label,
+  onNavigate,
+}: {
+  className?: string;
+  label: string;
+  onNavigate?: () => void;
+}) {
   const pathname = usePathname();
   const menus = className === "header-nav";
-  const links = menus ? headerLinks : footerLinks;
+  const rail = className === "site-sidebar";
+  const links = menus || rail ? headerLinks : footerLinks;
+
+  function isCurrent(href: string) {
+    return (
+      pathname === href ||
+      pathname.startsWith(`${href}/`) ||
+      (href === "/practice" && pathname === "/workflow")
+    );
+  }
 
   return (
     <nav className={className} aria-label={label}>
       {links.map((link) => {
-        const current =
-          pathname === link.href ||
-          pathname.startsWith(`${link.href}/`) ||
-          (link.href === "/practice" && pathname === "/workflow");
+        const current = isCurrent(link.href);
+        if (rail) {
+          return (
+            <div key={link.href} className="side-block">
+              <Link href={link.href} aria-current={current ? "page" : undefined} onClick={onNavigate}>
+                {link.label}
+              </Link>
+              {link.items ? (
+                <div className="side-sub" role="group" aria-label={link.label}>
+                  {link.items.map((item) => (
+                    <Link key={item.href} href={item.href} onClick={onNavigate}>
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          );
+        }
         const top = (
-          <Link href={link.href} aria-current={current ? "page" : undefined}>
+          <Link href={link.href} aria-current={current ? "page" : undefined} onClick={onNavigate}>
             {link.label}
             {menus && link.items ? <span className="nav-caret" aria-hidden="true" /> : null}
           </Link>
@@ -69,6 +107,7 @@ export function SiteNav({ className, label }: { className?: string; label: strin
               key={link.href}
               href={link.href}
               aria-current={current ? "page" : undefined}
+              onClick={onNavigate}
             >
               {link.label}
             </Link>
@@ -79,7 +118,7 @@ export function SiteNav({ className, label }: { className?: string; label: strin
             {top}
             <div className="nav-menu" role="group" aria-label={link.label}>
               {link.items.map((item) => (
-                <Link key={item.href} href={item.href}>
+                <Link key={item.href} href={item.href} onClick={onNavigate}>
                   {item.label}
                 </Link>
               ))}

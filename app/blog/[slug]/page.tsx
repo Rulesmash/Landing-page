@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/footer";
+import { PageFrame } from "@/components/site-sidebar";
 import { PostArticle } from "@/components/post-article";
 import { getPost, getPosts } from "@/data/posts";
 import { STUDIO_NAME } from "@/data/site";
@@ -49,7 +50,9 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <main id="content" tabIndex={-1}>
-      <PostArticle post={post} />
+      <PageFrame>
+        <PostArticle post={post} />
+      </PageFrame>
       <SiteFooter />
     </main>
   );
