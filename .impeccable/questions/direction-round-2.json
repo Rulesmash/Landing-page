@@ -1,0 +1,73 @@
+{
+  "title": "Choose the Nodewise visual world",
+  "question": "The roll assigned the stainless SMT stencil. Hero plates and the tools marquee stay locked; the new world starts under the strip and covers every other page. Anti-aliased racing was dropped because it invents products. Hand-processed film waits in the re-roll pool.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "SMT Stencil Frame",
+      "kicker": "THE ROLL",
+      "lineage": "Stainless solder-paste stencil on an aluminum stretcher",
+      "thesis": "Below the locked plates, the studio is a steel stencil: six laser-cut stage apertures a manufacturer would actually print, and one occupied pocket for the work that exists.",
+      "palette": ["#6e747c", "#1c1f24", "#d8d3c4", "#1a5c3a", "#e8eaed"],
+      "materials": ["brushed stainless sheet", "laser-cut apertures", "anodized stretcher rails"],
+      "viewport": "After the tool strip, steel fills the width. A hardware studio. is cut as a title aperture. Six stage openings sit as a paste map; Exotic Innovations occupies one FR4-green pocket. Header and footer are the stretcher rails.",
+      "risk": "Can read as a generic metal texture if the apertures stop encoding the six-stage practice.",
+      "sketch": ".impeccable/sketches/assigned.png"
+    },
+    {
+      "id": "challenger-festival-lineup-poster",
+      "label": "Kapton Lineup Sheet",
+      "lineage": "Festival billing poster fused with Kapton polyimide film",
+      "thesis": "One amber Kapton field, one black condensed face: the studio name is the headliner and the six stages are the supporting bill, reserved work packed as the foot block.",
+      "palette": ["#e36c1a", "#140e0a", "#f4e6d4", "#1a5c3a", "#8a3d14"],
+      "materials": ["polyimide film", "single-ink condensed type", "no chrome"],
+      "viewport": "After the marquee, a full-width Kapton field. NODEWISE spans the width. Stages stack by size. Surya is a mid-bill line. Reserved projects justify into a dense foot block.",
+      "case": "Wins identification: a founder can read the offer from across the room with no cards and no cream paper. Clarity stays high if stage names remain billing, not decoration.",
+      "risk": "A saturated amber field can fight the locked cinematic hero if it starts at full chroma immediately under the strip.",
+      "sketch": ".impeccable/sketches/challenger-festival-lineup-poster.png",
+      "hero": "https://impeccable.style/worlds/cards/posters-covers-sleeves-festival-lineup-poster-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/posters-covers-sleeves-festival-lineup-poster.webp"
+    },
+    {
+      "id": "challenger-glazier-colorfield-partition",
+      "label": "Glazing-Bar Practice Wall",
+      "lineage": "Steel-framed glass partition from a glazier's workshop",
+      "thesis": "Black glazing bars divide the studio into panes: one pane, one statement; colored glass is reserved for the live stage and the one real engagement.",
+      "palette": ["#0e0f12", "#eef1f4", "#1a4a8c", "#6e1c22", "#1a5c3a"],
+      "materials": ["matte black mullions", "seeded glass", "one colored pane"],
+      "viewport": "After the marquee, a glazing grid. The large pane holds the studio sentence. Six smaller panes hold the stages. One green pane holds Surya's quote. Footer is a heavy sill.",
+      "case": "Strong product clarity: one idea per pane matches a site that explains rather than converts. Identification is weaker; founders may read architecture before manufacture.",
+      "risk": "Gallery quiet can feel like a design studio if the panes never show process evidence.",
+      "sketch": ".impeccable/sketches/challenger-glazier-colorfield-partition.png",
+      "hero": "https://impeccable.style/worlds/cards/craft-making-glazier-colorfield-partition-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/craft-making-glazier-colorfield-partition.webp"
+    },
+    {
+      "id": "challenger-vu-meter-bridge",
+      "label": "Stage VU Bridge",
+      "lineage": "Recording-desk VU-meter bridge",
+      "thesis": "Six identical meter faces, one per stage, needles at rest until the practice is read, the arc past zero reserved for the handed-off unit.",
+      "palette": ["#e8e0cc", "#1a1714", "#c45c2a", "#5c5346", "#d9d1bf"],
+      "materials": ["ivory meter faces", "glass over needles", "walnut and steel desk"],
+      "viewport": "After the marquee, a row of six VU faces labeled 01-06. Needles sit on the pins. Surya's quote is a channel strip. Practice facts sit as scale markings.",
+      "case": "Fuses poorly because ivory meter faces revive the retired warm-paper world and the instrument belongs to recording desks, not fabrication.",
+      "risk": "Audio-studio identification pulls the founder away from manufacture, and the ivory faces re-open a world already rejected.",
+      "sketch": ".impeccable/sketches/challenger-vu-meter-bridge.png",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-vu-meter-bridge-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-vu-meter-bridge.webp"
+    }
+  ],
+  "reroll": true,
+  "canon": true,
+  "canonCard": {
+    "label": "Hardware consultancy sheet",
+    "lineage": "Established engineering-services landing",
+    "thesis": "Cool gray specification page, service list, testimonial card, and a contact block: the category default, played straight.",
+    "palette": ["#f4f5f6", "#17191e", "#1a43a8", "#ebe7df", "#1a1d22"],
+    "materials": ["cool studio paper", "1px hairline grid", "sand quote panel"],
+    "viewport": "Hero and marquee as they are, then a two-column brief, a service list, a testimonial card, and contact@nodewise.cc.",
+    "risk": "Reads as every other hardware consultancy, which is the failure named for this redesign.",
+    "sketch": ".impeccable/sketches/canon.png"
+  },
+  "steer": true
+}

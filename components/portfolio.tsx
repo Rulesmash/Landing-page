@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { folioLead, folioProjects, type FolioProject } from "@/data/projects";
+import { SegmentPair } from "./segment-pair";
 
 function Stage({ project }: { project: FolioProject }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -133,18 +134,23 @@ export function Portfolio() {
       </header>
       <div className="folio-layout shell">
         <nav className="folio-index" aria-label="Projects">
-          {folioProjects.map((project) => (
+          {folioProjects.map((project, index) => (
             <a
               key={project.slug}
               href={`#${project.slug}`}
               aria-current={active === project.slug ? "true" : undefined}
             >
+              <SegmentPair
+                value={String(index + 1).padStart(2, "0")}
+                size="row"
+                lit={active === project.slug}
+              />
               {project.title}
             </a>
           ))}
         </nav>
         <div className="folio-track">
-          {folioProjects.map((project) => (
+          {folioProjects.map((project, index) => (
             <article
               key={project.slug}
               id={project.slug}
@@ -154,7 +160,14 @@ export function Portfolio() {
             >
               <Stage project={project} />
               <div className="folio-copy">
-                <h2 id={`${project.slug}-title`}>{project.title}</h2>
+                <h2 id={`${project.slug}-title`}>
+                  <SegmentPair
+                    value={String(index + 1).padStart(2, "0")}
+                    size="row"
+                    lit={!project.placeholder}
+                  />
+                  {project.title}
+                </h2>
                 <p className="folio-summary">{project.summary}</p>
                 <p>{project.body}</p>
                 {project.placeholder ? (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/footer";
+import { SegmentPair } from "@/components/segment-pair";
 import { practiceFacts, practiceLead, services } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -18,14 +19,17 @@ export default function PracticePage() {
           <h1 id="practice-heading">Practice</h1>
           <p className="page-note">{practiceLead}</p>
           <div className="service-list">
-            {services.map((item) => (
+            {services.map((item, index) => (
               <article
-                className="service-line"
+                className="service-line service-meter"
                 id={item.title.toLowerCase().replaceAll(" ", "-")}
                 key={item.title}
               >
-                <h2>{item.title}</h2>
-                <p>{item.detail}</p>
+                <SegmentPair value={String(index + 1).padStart(2, "0")} size="row" lit={index === 0} />
+                <div>
+                  <h2>{item.title}</h2>
+                  <p>{item.detail}</p>
+                </div>
               </article>
             ))}
           </div>

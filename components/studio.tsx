@@ -1,32 +1,27 @@
 import Link from "next/link";
 import { stages, studioLead, testimonials } from "@/data/content";
-import { StageIcon } from "./stage-icon";
+import { SegmentPair } from "./segment-pair";
 
 export function Studio() {
+  const lead = stages[0];
+  const rest = stages.slice(1);
+
   return (
     <>
-      <section className="work" aria-labelledby="work-heading">
-        <div className="shell work-grid">
-          <div>
-            <h1 id="work-heading">A hardware studio.</h1>
+      <section className="totem" aria-labelledby="work-heading">
+        <div className="shell totem-grid">
+          <div className="meter-face">
+            <SegmentPair value={lead.sheet} size="hero" lit />
+            <h1 id="work-heading" className="meter-stage">
+              {lead.title}
+            </h1>
             <p className="work-lead">{studioLead}</p>
-            <Link className="text-link" href="/blog/engineering-workflow">
-              Read the engineering workflow
-            </Link>
           </div>
-          <ol className="steps">
-            {stages.map((stage) => (
+          <ol className="meter-stack">
+            {rest.map((stage, index) => (
               <li key={stage.sheet}>
-                <span className="step-icon">
-                  <StageIcon sheet={stage.sheet} title={stage.title} />
-                </span>
-                <div>
-                  <h2>
-                    <span className="step-num">{stage.sheet}</span>
-                    {stage.title}
-                  </h2>
-                  <p>{stage.record}</p>
-                </div>
+                <SegmentPair value={stage.sheet} size="row" lit={index === 0} />
+                <h2>{stage.title}</h2>
               </li>
             ))}
           </ol>

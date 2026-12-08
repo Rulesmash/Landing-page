@@ -3,9 +3,10 @@ import "@fontsource/newsreader/latin-400.css";
 import "@fontsource/newsreader/latin-500.css";
 import "@fontsource/newsreader/latin-600.css";
 import "@fontsource/newsreader/latin-400-italic.css";
-import "@fontsource/source-sans-3/latin-400.css";
-import "@fontsource/source-sans-3/latin-500.css";
-import "@fontsource/source-sans-3/latin-600.css";
+import "@fontsource/fira-sans/latin-400.css";
+import "@fontsource/fira-sans/latin-500.css";
+import "@fontsource/fira-sans/latin-600.css";
+import "@fontsource/dseg14-classic/latin-400.css";
 import "./globals.css";
 import { Intro } from "@/components/intro";
 import { SiteEffects } from "@/components/site-effects";
@@ -32,19 +33,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1c2430",
+  themeColor: "#0a0a0a",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
 const contract = `<!--
-THESIS: The hero is the hardware. Under the tool strip, a paper floor names the engagement, the practice, and one project. No metrics and no project-start button.
-OWN-WORLD: Newsreader for titles, Source Sans 3 for text. Warm paper page, ink type, forest header and footer. One copper accent.
-STORY: Nodewise is a hardware studio. Custom hardware is engineered so a manufacturer can build the next unit. Practice names circuits, schematics, boards, enclosures, and firmware, and how revisions, support, and price work. Projects is the portfolio. Surya Suresh of Exotic Innovations keeps the studio on retainer for research and development. Product details stay unpublished. Blog is a catalog of studio notes with its own titles and article schema. About names the studio, how engagements work, and contact@nodewise.cc.
-FIRST VIEWPORT: Logo and name at the left, page links at the right. Hero plates fill the frame. Copy sits on the plate. Previous and Next stay on the edges. The tool strip follows.
-FORM: Redesign of every surface except the hero plates and the tools marquee.
-FINISH: Markdown design files were removed. Do not recreate them.
+THESIS: Below the locked plates, the studio is a field meter. Six stages occupy fixed digit slots; absence is drawn as ghost segments. Refuses consultancy cards and paper editorial.
+OWN-WORLD: Matte black #0A0A0A, LED red #FF3B30, amber #FFB400, scoreboard green #00FF66, ghost #1A1A1A. DSEG14 wordmark, CSS seven-segment digits, Fira Sans body, hairline housings.
+STORY: A founder understands Nodewise engineers custom hardware so a manufacturer can build the next unit the same way. No hard CTA. Contact lives on About.
+FIRST VIEWPORT: Existing hero plates and tools marquee unchanged. Header is a meter bezel with a segment wordmark and chip nav. After the strip, a giant 01 with ghost cells, then the studio sentence, then 02-06.
+FORM: Field-Meter Segments, challenger signals-instruments-seven-segment-alarm-clock, seed 8765f3ea reroll 1, Totem composition.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 -->`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

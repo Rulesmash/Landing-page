@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL, SITE_URL, STUDIO_NAME } from "@/data/site";
 import { formatPostDate, postUrl, type Post } from "@/data/posts";
 import { stages } from "@/data/content";
-import { StageIcon } from "./stage-icon";
+import { SegmentPair } from "./segment-pair";
 import { JsonLd } from "./json-ld";
 
 export function PostArticle({ post }: { post: Post }) {
@@ -65,9 +65,6 @@ export function PostArticle({ post }: { post: Post }) {
           <Link className="text-link" href={post.cta.href}>
             {post.cta.label}
           </Link>
-          <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>
-            Contact the studio
-          </a>
         </p>
       </div>
       <JsonLd data={jsonLd} />
@@ -83,10 +80,7 @@ function WorkflowBody() {
           {stages.map((stage) => (
             <li key={stage.sheet}>
               <a href={`#stage-${stage.sheet}`}>
-                <span className="step-icon">
-                  <StageIcon sheet={stage.sheet} />
-                </span>
-                <span className="step-num">{stage.sheet}</span>
+                <SegmentPair value={stage.sheet} size="row" lit={stage.sheet === "01"} />
                 {stage.title}
               </a>
             </li>
@@ -102,10 +96,7 @@ function WorkflowBody() {
             aria-labelledby={`stage-heading-${stage.sheet}`}
           >
             <h2 id={`stage-heading-${stage.sheet}`}>
-              <span className="step-icon">
-                <StageIcon sheet={stage.sheet} />
-              </span>
-              <span className="step-num">{stage.sheet}</span>
+              <SegmentPair value={stage.sheet} size="row" lit={stage.sheet === "01"} />
               {stage.title}
             </h2>
             {stage.essay.map((paragraph) => (

@@ -72,9 +72,6 @@ export default function BlogPage() {
             <Link className="text-link" href="/practice">
               View the practice
             </Link>
-            <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>
-              Contact the studio
-            </a>
           </p>
         </div>
       </section>

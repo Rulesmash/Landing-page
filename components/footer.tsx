@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL } from "@/data/site";
+import { MeterWord } from "./segment-pair";
 import { SiteNav } from "./site-nav";
 
 export function SiteFooter() {
@@ -6,7 +7,9 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="shell footer-grid">
         <div className="footer-brand">
-          <p className="footer-name">Nodewise</p>
+          <p className="footer-name">
+            <MeterWord>NODEWISE</MeterWord>
+          </p>
           <p className="footer-promo">
             The hardware studio. Custom hardware engineered so a manufacturer can
             build the next unit the same way.

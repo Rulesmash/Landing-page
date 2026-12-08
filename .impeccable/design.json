@@ -1,312 +1,206 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-18T12:00:00.000Z",
+  "generatedAt": "2026-12-08T12:00:00.000Z",
   "title": "Design System: Nodewise",
   "extensions": {
     "colorMeta": {
-      "probe-blue": {
-        "role": "primary",
-        "displayName": "Probe Blue",
-        "canonical": "#1a43a8",
-        "tonalRamp": ["oklch(15% 0.169 263.8)", "oklch(26.4% 0.169 263.8)", "oklch(37.9% 0.169 263.8)", "oklch(49.3% 0.169 263.8)", "oklch(60.7% 0.169 263.8)", "oklch(72.1% 0.169 263.8)", "oklch(83.6% 0.169 263.8)", "oklch(95% 0.169 263.8)"]
-      },
       "paper": {
         "role": "neutral",
-        "displayName": "Lab Paper",
-        "canonical": "#e6e8ec",
-        "tonalRamp": ["oklch(15% 0.006 264.5)", "oklch(26.4% 0.006 264.5)", "oklch(37.9% 0.006 264.5)", "oklch(49.3% 0.006 264.5)", "oklch(60.7% 0.006 264.5)", "oklch(72.1% 0.006 264.5)", "oklch(83.6% 0.006 264.5)", "oklch(95% 0.006 264.5)"]
-      },
-      "plate": {
-        "role": "neutral",
-        "displayName": "Plate",
-        "canonical": "#d3d7df",
-        "tonalRamp": ["oklch(15% 0.012 264.5)", "oklch(26.4% 0.012 264.5)", "oklch(37.9% 0.012 264.5)", "oklch(49.3% 0.012 264.5)", "oklch(60.7% 0.012 264.5)", "oklch(72.1% 0.012 264.5)", "oklch(83.6% 0.012 264.5)", "oklch(95% 0.012 264.5)"]
+        "displayName": "Matte Black",
+        "canonical": "oklch(14.5% 0 0)",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(26.4% 0 0)", "oklch(37.9% 0 0)", "oklch(49.3% 0 0)", "oklch(60.7% 0 0)", "oklch(72.1% 0 0)", "oklch(83.6% 0 0)", "oklch(95% 0 0)"]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#17191e",
-        "tonalRamp": ["oklch(15% 0.010 268.2)", "oklch(26.4% 0.010 268.2)", "oklch(37.9% 0.010 268.2)", "oklch(49.3% 0.010 268.2)", "oklch(60.7% 0.010 268.2)", "oklch(72.1% 0.010 268.2)", "oklch(83.6% 0.010 268.2)", "oklch(95% 0.010 268.2)"]
-      },
-      "ink-soft": {
-        "role": "neutral",
-        "displayName": "Soft Ink",
-        "canonical": "#2a303a",
-        "tonalRamp": ["oklch(15% 0.020 260.6)", "oklch(26.4% 0.020 260.6)", "oklch(37.9% 0.020 260.6)", "oklch(49.3% 0.020 260.6)", "oklch(60.7% 0.020 260.6)", "oklch(72.1% 0.020 260.6)", "oklch(83.6% 0.020 260.6)", "oklch(95% 0.020 260.6)"]
-      },
-      "hairline": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#c4c8d0",
-        "tonalRamp": ["oklch(15% 0.012 264.5)", "oklch(26.4% 0.012 264.5)", "oklch(37.9% 0.012 264.5)", "oklch(49.3% 0.012 264.5)", "oklch(60.7% 0.012 264.5)", "oklch(72.1% 0.012 264.5)", "oklch(83.6% 0.012 264.5)", "oklch(95% 0.012 264.5)"]
-      },
-      "mark-violet": {
-        "role": "mark",
-        "displayName": "Mark Violet",
-        "canonical": "#8C50FF",
-        "tonalRamp": ["oklch(15% 0.244 293.3)", "oklch(26.4% 0.244 293.3)", "oklch(37.9% 0.244 293.3)", "oklch(49.3% 0.244 293.3)", "oklch(60.7% 0.244 293.3)", "oklch(72.1% 0.244 293.3)", "oklch(83.6% 0.244 293.3)", "oklch(95% 0.244 293.3)"]
-      },
-      "mark-blue": {
-        "role": "mark",
-        "displayName": "Mark Blue",
-        "canonical": "#5078FF",
-        "tonalRamp": ["oklch(15% 0.205 267.6)", "oklch(26.4% 0.205 267.6)", "oklch(37.9% 0.205 267.6)", "oklch(49.3% 0.205 267.6)", "oklch(60.7% 0.205 267.6)", "oklch(72.1% 0.205 267.6)", "oklch(83.6% 0.205 267.6)", "oklch(95% 0.205 267.6)"]
-      },
-      "mark-cyan": {
-        "role": "mark",
-        "displayName": "Mark Cyan",
-        "canonical": "#00C8FF",
-        "tonalRamp": ["oklch(15% 0.149 226.6)", "oklch(26.4% 0.149 226.6)", "oklch(37.9% 0.149 226.6)", "oklch(49.3% 0.149 226.6)", "oklch(60.7% 0.149 226.6)", "oklch(72.1% 0.149 226.6)", "oklch(83.6% 0.149 226.6)", "oklch(95% 0.149 226.6)"]
-      },
-      "selection-text": {
-        "role": "neutral",
-        "displayName": "Selection Text",
-        "canonical": "#f4f6f8",
-        "tonalRamp": ["oklch(15% 0.003 247.9)", "oklch(26.4% 0.003 247.9)", "oklch(37.9% 0.003 247.9)", "oklch(49.3% 0.003 247.9)", "oklch(60.7% 0.003 247.9)", "oklch(72.1% 0.003 247.9)", "oklch(83.6% 0.003 247.9)", "oklch(95% 0.003 247.9)"]
-      },
-      "draw-field": {
-        "role": "neutral",
-        "displayName": "Draw Field",
-        "canonical": "#000",
+        "displayName": "Plate Ink",
+        "canonical": "oklch(96.4% 0 0)",
         "tonalRamp": ["oklch(15% 0 0)", "oklch(26.4% 0 0)", "oklch(37.9% 0 0)", "oklch(49.3% 0 0)", "oklch(60.7% 0 0)", "oklch(72.1% 0 0)", "oklch(83.6% 0 0)", "oklch(95% 0 0)"]
       },
-      "draw-stroke": {
+      "led": {
+        "role": "primary",
+        "displayName": "LED Red",
+        "canonical": "oklch(65.4% 0.232 28.7)",
+        "tonalRamp": ["oklch(15% 0.232 28.7)", "oklch(26.4% 0.232 28.7)", "oklch(37.9% 0.232 28.7)", "oklch(49.3% 0.232 28.7)", "oklch(60.7% 0.232 28.7)", "oklch(72.1% 0.232 28.7)", "oklch(83.6% 0.232 28.7)", "oklch(95% 0.232 28.7)"]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Instrument Amber",
+        "canonical": "oklch(82.0% 0.171 78.5)",
+        "tonalRamp": ["oklch(15% 0.171 78.5)", "oklch(26.4% 0.171 78.5)", "oklch(37.9% 0.171 78.5)", "oklch(49.3% 0.171 78.5)", "oklch(60.7% 0.171 78.5)", "oklch(72.1% 0.171 78.5)", "oklch(83.6% 0.171 78.5)", "oklch(95% 0.171 78.5)"]
+      },
+      "scoreboard": {
+        "role": "tertiary",
+        "displayName": "Scoreboard Green",
+        "canonical": "oklch(87.2% 0.255 147.6)",
+        "tonalRamp": ["oklch(15% 0.255 147.6)", "oklch(26.4% 0.255 147.6)", "oklch(37.9% 0.255 147.6)", "oklch(49.3% 0.255 147.6)", "oklch(60.7% 0.255 147.6)", "oklch(72.1% 0.255 147.6)", "oklch(83.6% 0.255 147.6)", "oklch(95% 0.255 147.6)"]
+      },
+      "ghost": {
         "role": "neutral",
-        "displayName": "Draw Stroke",
-        "canonical": "#fff",
+        "displayName": "Ghost Housing",
+        "canonical": "oklch(21.8% 0 0)",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(26.4% 0 0)", "oklch(37.9% 0 0)", "oklch(49.3% 0 0)", "oklch(60.7% 0 0)", "oklch(72.1% 0 0)", "oklch(83.6% 0 0)", "oklch(95% 0 0)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Warm Readout",
+        "canonical": "oklch(90.5% 0.049 24.3)",
+        "tonalRamp": ["oklch(15% 0.049 24.3)", "oklch(26.4% 0.049 24.3)", "oklch(37.9% 0.049 24.3)", "oklch(49.3% 0.049 24.3)", "oklch(60.7% 0.049 24.3)", "oklch(72.1% 0.049 24.3)", "oklch(83.6% 0.049 24.3)", "oklch(95% 0.049 24.3)"]
+      },
+      "chip-stroke": {
+        "role": "neutral",
+        "displayName": "Chip Stroke",
+        "canonical": "oklch(28.5% 0 0)",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(26.4% 0 0)", "oklch(37.9% 0 0)", "oklch(49.3% 0 0)", "oklch(60.7% 0 0)", "oklch(72.1% 0 0)", "oklch(83.6% 0 0)", "oklch(95% 0 0)"]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Well",
+        "canonical": "oklch(19.1% 0 0)",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(26.4% 0 0)", "oklch(37.9% 0 0)", "oklch(49.3% 0 0)", "oklch(60.7% 0 0)", "oklch(72.1% 0 0)", "oklch(83.6% 0 0)", "oklch(95% 0 0)"]
+      },
+      "hero-fg": {
+        "role": "neutral",
+        "displayName": "Hero Foreground",
+        "canonical": "oklch(97.0% 0.002 247.8)",
+        "tonalRamp": ["oklch(15% 0.002 247.8)", "oklch(26.4% 0.002 247.8)", "oklch(37.9% 0.002 247.8)", "oklch(49.3% 0.002 247.8)", "oklch(60.7% 0.002 247.8)", "oklch(72.1% 0.002 247.8)", "oklch(83.6% 0.002 247.8)", "oklch(95% 0.002 247.8)"]
+      },
+      "marquee": {
+        "role": "neutral",
+        "displayName": "Marquee Black",
+        "canonical": "oklch(0% 0 0)",
         "tonalRamp": ["oklch(15% 0 0)", "oklch(26.4% 0 0)", "oklch(37.9% 0 0)", "oklch(49.3% 0 0)", "oklch(60.7% 0 0)", "oklch(72.1% 0 0)", "oklch(83.6% 0 0)", "oklch(95% 0 0)"]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "The title-block heading. The page's one top-level heading."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Band headings. Slightly larger than display."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Stage and deliverable names."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Reading text. Scope near 38ch, sheet caption near 46ch, band lead near 62ch."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Sheet cells, the tools Pause and Play, and the intro Skip."
-      },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "The header name beside the node mark."
-      }
+      "display": { "displayName": "Display", "purpose": "DSEG14 NODEWISE lockup in header and footer, with a ghost ~ underlay." },
+      "meter-stage": { "displayName": "Meter stage", "purpose": "DEFINE under the giant 01. The only inner stage title in DSEG14." },
+      "plate": { "displayName": "Plate", "purpose": "Hero sheet titles only (.hero .sheet-title). Newsreader." },
+      "headline": { "displayName": "Headline", "purpose": "Inner-page and folio H1s in Fira Sans." },
+      "title": { "displayName": "Title", "purpose": "Totem rows, service/post headings, folio copy." },
+      "body": { "displayName": "Body", "purpose": "Default reading, leads, quotes, and notes." },
+      "label": { "displayName": "Label", "purpose": "Uppercase header and footer nav chips." }
     },
+    "shadows": [
+      { "name": "lit-bar", "value": "0 0 10px rgba(255, 59, 48, 0.45)", "purpose": "Filament glow on CSS segment bars that are on." },
+      { "name": "chip-current", "value": "0 0 18px rgba(0, 255, 102, 0.28)", "purpose": "Scoreboard halo on the current nav chip." },
+      { "name": "chip-hover", "value": "0 0 18px rgba(255, 180, 0, 0.28)", "purpose": "Amber halo on nav chip hover and focus." },
+      { "name": "reading-hover", "value": "0 0 24px rgba(255, 59, 48, 0.18)", "purpose": "Soft red bloom on the Surya housing hover." },
+      { "name": "menu-lift", "value": "0 18px 32px rgba(0, 0, 0, 0.55)", "purpose": "Structural drop on the header dropdown only." }
+    ],
     "motion": [
-      {
-        "name": "ease-dock",
-        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "The mark's flight into the header, and the fade of the draw field."
-      },
-      {
-        "name": "duration-dock",
-        "value": "780ms",
-        "purpose": "Flight after the intro draw finishes."
-      },
-      {
-        "name": "duration-dock-skip",
-        "value": "420ms",
-        "purpose": "Flight when Skip or Escape cuts the intro short."
-      },
-      {
-        "name": "marquee",
-        "value": "75s linear infinite",
-        "purpose": "Tools strip. Pauses on hover and when the pause cell is pressed."
-      },
-      {
-        "name": "sheet-advance",
-        "value": "8000ms",
-        "purpose": "Automatic next sheet, unless paused, hovered with a mouse, focused inside, hidden, or reduced motion."
-      }
+      { "name": "ease-standard", "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Chip, link, swipe, and play-toggle state changes." },
+      { "name": "ease-pan", "value": "cubic-bezier(0.37, 0, 0.63, 1)", "purpose": "Locked PCB plate pan (13s x, 9.5s y, alternate)." },
+      { "name": "marquee", "value": "60s linear infinite", "purpose": "Tools strip translation. Pause on hover; wrap under reduced motion." }
     ],
     "breakpoints": [
-      {
-        "name": "frame",
-        "value": "max-width: 760px"
-      },
-      {
-        "name": "band",
-        "value": "max-width: 860px"
-      },
-      {
-        "name": "sticky-band",
-        "value": "min-width: 861px and min-height: 760px"
-      },
-      {
-        "name": "stage",
-        "value": "min-width: 900px"
-      }
+      { "name": "folio", "value": "900px" },
+      { "name": "stack", "value": "760px" },
+      { "name": "bezel", "value": "420px" }
     ]
   },
   "components": [
     {
-      "name": "Sheet nav",
-      "kind": "custom",
-      "refersTo": "button-sheet",
-      "description": "Previous, Pause, the sheet index, and Next, as square cells on the plate.",
-      "html": "<div class=\"ds-sheet-nav\"><button type=\"button\" class=\"ds-sheet-btn\">Previous</button><button type=\"button\" class=\"ds-sheet-btn\">Pause</button><p class=\"ds-sheet-index\"><span class=\"ds-sheet-now\">01</span><span> / 04</span></p><button type=\"button\" class=\"ds-sheet-btn\">Next</button></div>",
-      "css": ".ds-sheet-nav { display: flex; align-items: stretch; width: max-content; background: var(--paper); border: 1px solid var(--ink); } .ds-sheet-btn, .ds-sheet-index { margin: 0; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--ink); font-family: \"Hanken Grotesk\", sans-serif; font-size: 0.92rem; font-weight: 400; line-height: 1.5; min-height: 2.75rem; padding: 0 0.85rem; display: flex; align-items: center; } .ds-sheet-nav > :last-child { border-right: 0; } .ds-sheet-btn { cursor: pointer; } .ds-sheet-btn:hover { background: var(--ink); color: var(--paper); } .ds-sheet-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-sheet-index { font-variant-numeric: tabular-nums; gap: 0.15rem; } .ds-sheet-now { color: var(--accent); font-weight: 600; }"
-    },
-    {
-      "name": "Tools pause",
-      "kind": "button",
-      "refersTo": "button-marquee",
-      "description": "Pause and Play for the tools strip. An ink-ruled cell at the end of the band.",
-      "html": "<button type=\"button\" class=\"ds-marquee-toggle\">Pause</button>",
-      "css": ".ds-marquee-toggle { height: 2.75rem; min-width: 5.25rem; margin: 0; border: 0; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-family: \"Hanken Grotesk\", sans-serif; font-size: 0.92rem; font-weight: 400; line-height: 1.5; padding: 0 0.95rem; cursor: pointer; } .ds-marquee-toggle:hover { background: var(--ink); color: var(--paper); } .ds-marquee-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
-    },
-    {
-      "name": "Intro skip",
-      "kind": "button",
-      "refersTo": "button-skip",
-      "description": "Skip on the black draw field. Leaves with the intro.",
-      "html": "<div class=\"ds-intro\"><button type=\"button\" class=\"ds-intro-skip\">Skip</button><svg class=\"ds-intro-mark\" viewBox=\"29 19 352 392\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-intro-grad\" x1=\"50\" y1=\"0\" x2=\"360\" y2=\"0\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#8C50FF\"/><stop offset=\"0.45\" stop-color=\"#5078FF\"/><stop offset=\"1\" stop-color=\"#00C8FF\"/></linearGradient></defs><g fill=\"none\" stroke=\"url(#ds-intro-grad)\" stroke-linecap=\"round\"><line x1=\"82\" y1=\"112\" x2=\"82\" y2=\"318\" stroke-width=\"18\"/><line x1=\"328\" y1=\"112\" x2=\"328\" y2=\"318\" stroke-width=\"18\"/><line x1=\"108.4\" y1=\"102\" x2=\"196.1\" y2=\"201.5\" stroke-width=\"18\"/><line x1=\"219.6\" y1=\"228.8\" x2=\"302.3\" y2=\"327.4\" stroke-width=\"18\"/><circle cx=\"82\" cy=\"72\" r=\"40\" stroke-width=\"22\"/><circle cx=\"82\" cy=\"358\" r=\"40\" stroke-width=\"22\"/><circle cx=\"328\" cy=\"72\" r=\"40\" stroke-width=\"22\"/><circle cx=\"328\" cy=\"358\" r=\"40\" stroke-width=\"22\"/><circle cx=\"208\" cy=\"215\" r=\"18\" stroke-width=\"18\"/></g></svg></div>",
-      "css": ".ds-intro { position: relative; background: #000; min-height: 12rem; display: grid; place-items: center; } .ds-intro-mark { width: min(74vw, 160px); height: auto; } .ds-intro-skip { position: absolute; top: 1rem; right: 1rem; min-height: 2.75rem; padding: 0 0.95rem; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); font-family: \"Hanken Grotesk\", sans-serif; font-size: 0.92rem; font-weight: 400; cursor: pointer; } .ds-intro-skip:hover { background: #fff; color: #000; } .ds-intro-skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
-    },
-    {
-      "name": "Skip link",
-      "kind": "button",
-      "refersTo": "link-skip",
-      "description": "Skip to content, shown as it appears once focused. Off-screen until then.",
-      "html": "<a class=\"ds-skip-link\" href=\"#content\">Skip to content</a>",
-      "css": ".ds-skip-link { display: inline-block; background: var(--ink); color: var(--paper); padding: 0.6rem 0.85rem; text-decoration: none; font-family: \"Hanken Grotesk\", sans-serif; font-size: 1.0625rem; font-weight: 400; line-height: 1.5; } .ds-skip-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
-    },
-    {
-      "name": "Header lockup",
+      "name": "Nav chip",
       "kind": "nav",
-      "refersTo": "header-bar",
-      "description": "Sticky paper bar. Node mark and wordmark at the left. No link row.",
-      "html": "<header class=\"ds-header\"><div class=\"ds-lockup\"><svg class=\"ds-lockup-mark\" viewBox=\"29 19 352 392\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-lockup-grad\" x1=\"50\" y1=\"0\" x2=\"360\" y2=\"0\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#8C50FF\"/><stop offset=\"0.45\" stop-color=\"#5078FF\"/><stop offset=\"1\" stop-color=\"#00C8FF\"/></linearGradient></defs><g fill=\"none\" stroke=\"url(#ds-lockup-grad)\" stroke-linecap=\"round\"><line x1=\"82\" y1=\"112\" x2=\"82\" y2=\"318\" stroke-width=\"18\"/><line x1=\"328\" y1=\"112\" x2=\"328\" y2=\"318\" stroke-width=\"18\"/><line x1=\"108.4\" y1=\"102\" x2=\"196.1\" y2=\"201.5\" stroke-width=\"18\"/><line x1=\"219.6\" y1=\"228.8\" x2=\"302.3\" y2=\"327.4\" stroke-width=\"18\"/><circle cx=\"82\" cy=\"72\" r=\"40\" stroke-width=\"22\"/><circle cx=\"82\" cy=\"358\" r=\"40\" stroke-width=\"22\"/><circle cx=\"328\" cy=\"72\" r=\"40\" stroke-width=\"22\"/><circle cx=\"328\" cy=\"358\" r=\"40\" stroke-width=\"22\"/><circle cx=\"208\" cy=\"215\" r=\"18\" stroke-width=\"18\"/></g></svg><span class=\"ds-wordmark\">Nodewise</span></div></header>",
-      "css": ".ds-header { height: 4.25rem; display: flex; align-items: center; background: var(--paper); border-bottom: 1px solid var(--line); padding-inline: 1.15rem; } .ds-lockup { display: flex; align-items: center; gap: 0.7rem; } .ds-lockup-mark { display: block; height: 2.15rem; width: auto; } .ds-wordmark { font-family: \"Hanken Grotesk\", sans-serif; font-weight: 600; font-size: 1.125rem; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }"
+      "refersTo": "nav-chip",
+      "description": "Bezel capsule. Resting hairline, amber hover, scoreboard current.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a href=\"#\" class=\"ds-nav-chip\">Practice</a><a href=\"#\" class=\"ds-nav-chip is-current\" aria-current=\"page\">Projects</a><a href=\"#\" class=\"ds-nav-chip\">Blog</a><a href=\"#\" class=\"ds-nav-chip\">About</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.15rem; align-items: center; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-nav-chip { display: inline-flex; align-items: center; min-height: 2.1rem; padding: 0.35rem 0.7rem; border: 1px solid var(--chip-stroke, #2a2a2a); border-radius: 999px; color: var(--ink, #f3f3f3); background: var(--paper, #0a0a0a); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; line-height: 1.2; text-transform: uppercase; text-decoration: none; } .ds-nav-chip:hover, .ds-nav-chip:focus-visible { border-color: var(--led-amber, #ffb400); color: var(--led-amber, #ffb400); box-shadow: 0 0 18px rgba(255, 180, 0, 0.28); outline: none; } .ds-nav-chip.is-current, .ds-nav-chip[aria-current=\"page\"] { border-color: var(--led-green, #00ff66); color: var(--led-green, #00ff66); box-shadow: 0 0 18px rgba(0, 255, 102, 0.28); }"
     },
     {
-      "name": "Node mark",
+      "name": "Text link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Ghost LED capsule. The repeating action; there is no filled primary CTA.",
+      "html": "<a class=\"ds-text-link\" href=\"#\">Contact the studio</a>",
+      "css": ".ds-text-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.15rem; background: transparent; color: var(--led, #ff3b30); border: 1px solid rgba(255, 59, 48, 0.45); border-radius: 999px; font-family: \"Fira Sans\", system-ui, sans-serif; font-size: 0.95rem; font-weight: 500; letter-spacing: -0.011em; text-decoration: none; transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-text-link:hover, .ds-text-link:focus-visible { background: var(--led, #ff3b30); color: var(--paper, #0a0a0a); border-color: var(--led, #ff3b30); outline: none; }"
+    },
+    {
+      "name": "Footer mail",
+      "kind": "button",
+      "refersTo": "footer-mail",
+      "description": "Mailto capsule on the bezel. Ink type at rest, LED fill on hover.",
+      "html": "<a class=\"ds-footer-mail\" href=\"mailto:contact@nodewise.cc\">contact@nodewise.cc</a>",
+      "css": ".ds-footer-mail { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 0.95rem; color: var(--ink, #f3f3f3); background: transparent; font-family: \"Fira Sans\", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.011em; text-decoration: none; border: 1px solid rgba(255, 59, 48, 0.45); border-radius: 999px; transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-footer-mail:hover, .ds-footer-mail:focus-visible { background: var(--led, #ff3b30); color: var(--paper, #0a0a0a); outline: none; }"
+    },
+    {
+      "name": "Meter word",
       "kind": "custom",
-      "description": "The settled identity mark. Violet to cyan is its stroke, and only its stroke.",
-      "html": "<svg class=\"ds-mark\" viewBox=\"29 19 352 392\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-mark-grad\" x1=\"50\" y1=\"0\" x2=\"360\" y2=\"0\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#8C50FF\"/><stop offset=\"0.45\" stop-color=\"#5078FF\"/><stop offset=\"1\" stop-color=\"#00C8FF\"/></linearGradient></defs><g fill=\"none\" stroke=\"url(#ds-mark-grad)\" stroke-linecap=\"round\"><line x1=\"82\" y1=\"112\" x2=\"82\" y2=\"318\" stroke-width=\"18\"/><line x1=\"328\" y1=\"112\" x2=\"328\" y2=\"318\" stroke-width=\"18\"/><line x1=\"108.4\" y1=\"102\" x2=\"196.1\" y2=\"201.5\" stroke-width=\"18\"/><line x1=\"219.6\" y1=\"228.8\" x2=\"302.3\" y2=\"327.4\" stroke-width=\"18\"/><circle cx=\"82\" cy=\"72\" r=\"40\" stroke-width=\"22\"/><circle cx=\"82\" cy=\"358\" r=\"40\" stroke-width=\"22\"/><circle cx=\"328\" cy=\"72\" r=\"40\" stroke-width=\"22\"/><circle cx=\"328\" cy=\"358\" r=\"40\" stroke-width=\"22\"/><circle cx=\"208\" cy=\"215\" r=\"18\" stroke-width=\"18\"/></g></svg>",
-      "css": ".ds-mark { display: block; height: 8rem; width: auto; }"
+      "refersTo": "display",
+      "description": "DSEG14 NODEWISE lockup with a ghost ~ underlay in the same cell.",
+      "html": "<span class=\"ds-meter-word\"><span class=\"ds-meter-word-ghost\" aria-hidden=\"true\">~~~~~~~~</span><span class=\"ds-meter-word-live\">NODEWISE</span></span>",
+      "css": ".ds-meter-word { position: relative; display: inline-grid; font-family: \"DSEG14 Classic\", ui-monospace, monospace; font-weight: 400; font-size: 1.05rem; letter-spacing: 0.04em; line-height: 1; } .ds-meter-word-ghost, .ds-meter-word-live { grid-area: 1 / 1; } .ds-meter-word-ghost { color: var(--led, #ff3b30); opacity: 0.14; } .ds-meter-word-live { color: var(--led, #ff3b30); }"
     },
     {
-      "name": "Title block",
+      "name": "Segment pair",
+      "kind": "custom",
+      "refersTo": "meter-slot",
+      "description": "CSS seven-segment pair. Lit bars LED; idle bars ghost. Hero size shown.",
+      "html": "<span class=\"ds-seg-pair\" aria-hidden=\"true\"><span class=\"ds-seg\"><span class=\"ds-bar ds-a is-on\"></span><span class=\"ds-bar ds-b is-on\"></span><span class=\"ds-bar ds-c is-on\"></span><span class=\"ds-bar ds-d\"></span><span class=\"ds-bar ds-e\"></span><span class=\"ds-bar ds-f\"></span><span class=\"ds-bar ds-g\"></span></span><span class=\"ds-seg\"><span class=\"ds-bar ds-a is-on\"></span><span class=\"ds-bar ds-b is-on\"></span><span class=\"ds-bar ds-c is-on\"></span><span class=\"ds-bar ds-d is-on\"></span><span class=\"ds-bar ds-e is-on\"></span><span class=\"ds-bar ds-f is-on\"></span><span class=\"ds-bar ds-g\"></span></span></span>",
+      "css": ".ds-seg-pair { display: inline-flex; gap: 0.18em; } .ds-seg { position: relative; display: block; width: 3.4rem; height: 5.7rem; } .ds-bar { position: absolute; background: var(--ghost, #1a1a1a); } .ds-bar.is-on { background: var(--led, #ff3b30); box-shadow: 0 0 10px rgba(255, 59, 48, 0.45); } .ds-a, .ds-d, .ds-g { left: 18%; right: 18%; height: 12%; clip-path: polygon(8% 50%, 18% 0, 82% 0, 92% 50%, 82% 100%, 18% 100%); } .ds-a { top: 2%; } .ds-g { top: 44%; } .ds-d { bottom: 2%; } .ds-b, .ds-c, .ds-e, .ds-f { width: 14%; clip-path: polygon(50% 6%, 100% 16%, 100% 84%, 50% 94%, 0 84%, 0 16%); } .ds-b, .ds-c { right: 4%; } .ds-e, .ds-f { left: 4%; } .ds-b, .ds-f { top: 10%; height: 38%; } .ds-c, .ds-e { bottom: 10%; height: 38%; }"
+    },
+    {
+      "name": "Meter slot",
       "kind": "card",
-      "refersTo": "title-block",
-      "description": "Square paper record on the lower left of the plate. Heading, scope, hairline, sheet name.",
-      "html": "<div class=\"ds-titleblock\"><h1 class=\"ds-titleblock-heading\">Hardware designed to be built.</h1><p class=\"ds-scope\">Mechatronics, IoT, electronics, and mechanical design, taken through DFM to a package a factory can build.</p><div class=\"ds-sheet-line\"><p class=\"ds-sheet-title\">PCB</p><p class=\"ds-sheet-caption\">Bare and assembled boards. Copper, soldermask, and the revision released to fabrication.</p></div></div>",
-      "css": ".ds-titleblock { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 1.15rem 1.25rem 1.05rem; max-width: 34rem; font-family: \"Hanken Grotesk\", sans-serif; } .ds-titleblock-heading { margin: 0; font-size: clamp(1.9rem, 3.5vw, 3.2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; } .ds-scope { margin: 0.8rem 0 0; max-width: 38ch; line-height: 1.45; font-size: 1.0625rem; font-weight: 400; } .ds-sheet-line { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--line); } .ds-sheet-title { margin: 0; font-weight: 600; letter-spacing: -0.02em; font-size: 1.0625rem; } .ds-sheet-caption { margin: 0.3rem 0 0; max-width: 46ch; line-height: 1.45; font-size: 1.0625rem; font-weight: 400; }"
+      "refersTo": "meter-slot",
+      "description": "Hairline rectangular totem row. Radius 0. Digit column 3.2rem.",
+      "html": "<div class=\"ds-meter-slot\"><span class=\"ds-slot-digits\" aria-hidden=\"true\"><span class=\"ds-mini is-on\"></span><span class=\"ds-mini is-on\"></span></span><h2>Architect</h2></div>",
+      "css": ".ds-meter-slot { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.9rem; align-items: center; padding: 0.7rem 0.85rem; border: 1px solid var(--ghost, #1a1a1a); border-radius: 0; background: var(--paper, #0a0a0a); color: var(--ink, #f3f3f3); font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-meter-slot h2 { margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; } .ds-slot-digits { display: inline-flex; gap: 0.18em; } .ds-mini { width: 0.55rem; height: 0.95rem; background: var(--led, #ff3b30); box-shadow: 0 0 10px rgba(255, 59, 48, 0.45); } .ds-mini:not(.is-on) { background: var(--ghost, #1a1a1a); box-shadow: none; }"
     },
     {
-      "name": "Pending plate",
-      "kind": "custom",
-      "refersTo": "process-plate",
-      "description": "Blueprint stand-in used only while the process photograph is missing.",
-      "html": "<div class=\"ds-plate\"><div class=\"ds-plate-grid\"></div><span class=\"ds-crop ds-crop-tl\"></span><span class=\"ds-crop ds-crop-tr\"></span><span class=\"ds-crop ds-crop-bl\"></span><span class=\"ds-crop ds-crop-br\"></span><svg class=\"ds-schematic\" viewBox=\"0 0 240 160\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"46\" y=\"26\" width=\"148\" height=\"108\"/><circle cx=\"76\" cy=\"56\" r=\"7\"/><circle cx=\"164\" cy=\"56\" r=\"7\"/><circle cx=\"76\" cy=\"104\" r=\"7\"/><circle cx=\"164\" cy=\"104\" r=\"7\"/><path d=\"M83 56h28M129 56h28M76 63v34M164 63v34\"/></g></svg><p class=\"ds-pending\">Photograph pending</p></div>",
-      "css": ".ds-plate { position: relative; min-height: 22rem; background: var(--plate); color: var(--ink); overflow: hidden; } .ds-plate-grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(23, 25, 30, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(23, 25, 30, 0.07) 1px, transparent 1px); background-size: 28px 28px; } .ds-crop { position: absolute; width: 0.85rem; height: 0.85rem; border: 0 solid var(--ink); } .ds-crop-tl { top: 0.75rem; left: 0.75rem; border-top-width: 1px; border-left-width: 1px; } .ds-crop-tr { top: 0.75rem; right: 0.75rem; border-top-width: 1px; border-right-width: 1px; } .ds-crop-bl { bottom: 0.75rem; left: 0.75rem; border-bottom-width: 1px; border-left-width: 1px; } .ds-crop-br { bottom: 0.75rem; right: 0.75rem; border-bottom-width: 1px; border-right-width: 1px; } .ds-schematic { position: absolute; width: min(15rem, 42%); left: 50%; top: 32%; transform: translate(-50%, -50%); opacity: 0.78; } .ds-pending { position: absolute; left: 1rem; right: 1rem; top: calc(32% + 4.5rem); margin: 0; text-align: center; font-family: \"Hanken Grotesk\", sans-serif; font-size: 0.98rem; font-weight: 500; }"
+      "name": "Voice housing",
+      "kind": "card",
+      "refersTo": "voice-housing",
+      "description": "Surya reading: radius-0 hairline slot, square portrait, Fira quote.",
+      "html": "<a class=\"ds-voice\" href=\"#\"><span class=\"ds-voice-side\"><span class=\"ds-voice-portrait\"></span></span><blockquote><p>They stay with the unit until a manufacturer can build the next one the same way.</p><footer><cite>Surya Suresh</cite><span>Exotic Innovations</span></footer></blockquote></a>",
+      "css": ".ds-voice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem 1.4rem; padding: 1.1rem 1.2rem; border: 1px solid var(--ghost, #1a1a1a); border-radius: 0; background: var(--paper, #0a0a0a); color: var(--ink, #f3f3f3); text-decoration: none; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-voice:hover, .ds-voice:focus-visible { border-color: var(--led, #ff3b30); box-shadow: 0 0 24px rgba(255, 59, 48, 0.18); outline: none; } .ds-voice-portrait { display: block; width: 4.5rem; height: 4.5rem; border-radius: 0.35rem; background: var(--well, #141414); } .ds-voice p { margin: 0; font-size: 1.08rem; font-style: normal; letter-spacing: -0.011em; line-height: 1.5; } .ds-voice footer { display: flex; flex-wrap: wrap; gap: 0.35rem 0.85rem; margin-top: 0.75rem; } .ds-voice cite { font-style: normal; font-weight: 600; } .ds-voice footer span { color: var(--led, #ff3b30); }"
     },
     {
-      "name": "Stage row",
-      "kind": "custom",
-      "description": "A ruled stage. Tabular index, name, what is settled, and the record it leaves.",
-      "html": "<ol class=\"ds-stages\"><li class=\"ds-stage\"><span class=\"ds-num\">01</span><div><h3 class=\"ds-stage-title\">Define</h3><p>The environment, the interfaces that stay fixed, the conditions the product has to withstand, and the volume the design is for.</p></div><p class=\"ds-record\">The record is a written list of requirements and constraints.</p></li></ol>",
-      "css": ".ds-stages { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); color: var(--ink); font-family: \"Hanken Grotesk\", sans-serif; font-size: 1.0625rem; line-height: 1.5; } .ds-stage { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.55rem; padding: 1.55rem 0 1.65rem; border-top: 1px solid var(--line); align-items: start; } .ds-num { font-weight: 600; font-variant-numeric: tabular-nums; padding-top: 0.28rem; } .ds-stage-title { margin: 0 0 0.35rem; font-size: 1.28rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; } .ds-stage p { margin: 0; line-height: 1.5; } .ds-record { grid-column: 2; } @media (min-width: 900px) { .ds-stage { grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 1.75rem; } .ds-record { grid-column: auto; padding-top: 0.15rem; } }"
+      "name": "Person link",
+      "kind": "chip",
+      "refersTo": "text-link",
+      "description": "About engineer row. Hairline LED stroke, 0.75rem rounding, LED LinkedIn label.",
+      "html": "<a class=\"ds-person-link\" href=\"#\">Induchoodan V S<span>LinkedIn</span></a>",
+      "css": ".ds-person-link { display: flex; justify-content: space-between; gap: 1rem; max-width: 24rem; padding: 0.75rem 0.9rem; color: var(--ink, #f3f3f3); text-decoration: none; border: 1px solid rgba(255, 59, 48, 0.35); border-radius: 0.75rem; background: transparent; font-family: \"Fira Sans\", system-ui, sans-serif; font-weight: 500; } .ds-person-link span { color: var(--led, #ff3b30); } .ds-person-link:hover, .ds-person-link:focus-visible { border-color: var(--led, #ff3b30); outline: 2px solid var(--led, #ff3b30); outline-offset: 3px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Lab Sheet",
-    "overview": "Nodewise is a lab sheet, not a campaign page. The field is cool paper. One geometric sans does every job: tight and semibold where it names something, regular where it explains. Structure is square blocks and hairline rules. Depth is a slightly darker plate set into the paper, not a shadow. Probe blue is the only interface accent, and it stays scarce: the active sheet index, keyboard focus, and text selection.\n\nThe node mark is the identity exception. Its stroke runs violet to cyan, draws on a black field, and docks into the header beside the wordmark. That gradient belongs to the mark. It does not color type, controls, or sections. The plate is where process photography sits. Until a photograph exists, the empty plate carries a measurement grid, crop marks, and a schematic stamp. That blueprint stands in for the missing photo. It is not a background for the page.\n\nControls are cells on the sheet. They read Previous, Pause, Next, an index, a tools-band Pause, an intro Skip, and a skip-to-content link. There is no primary marketing button and no text field. Hover inverts a cell to ink. Motion is the mark's draw and dock, an eight-second sheet advance, and a slow tools strip that rests when hovered or paused.",
+    "northStar": "Field-Meter Segments",
+    "overview": "Below the locked process plates, the studio is a field meter. Six engagement stages occupy fixed two-digit slots. Lit bars read LED red; unused bars stay in the housing as ghost segments. The site is an instrument face, not a consultancy deck and not a paper magazine.\n\nThe chrome is a meter bezel: matte black field, DSEG14 NODEWISE lockup, and capsule nav chips. After the tools strip, a giant 01 sits in ghost cells, then DEFINE in fourteen-segment Latin, then the studio sentence in Fira Sans, then 02–06 stacked in hairline rectangles. Inner routes reuse the same housings and digits where a sequence is real (practice services, project index, workflow essay). They do not costume every heading as a readout.\n\nHero plates and the tools marquee are a locked island. They keep their own media, Newsreader plate titles, and marquee motion. Do not restyle that first viewport into the meter, and do not restore earlier lab-paper, cream-card, or pointer-glare systems.",
     "keyCharacteristics": [
-      "Square blocks and hairline rules on lab paper, with corner radius at zero",
-      "One face, Hanken Grotesk, from the wordmark through body and controls",
-      "Probe blue only for the active index, focus, and selection",
-      "One gradient, on the node-mark stroke, never on type",
-      "Flat sheet: plate tone and ink frames instead of shadow",
-      "A pending photograph stays inside its plate as a blueprint, not as page wallpaper",
-      "Controls are labeled cells that invert on hover"
+      "Matte black field with LED red filament, amber hover/hold, and scoreboard-green current-only.",
+      "CSS seven-segment digits with idle bars drawn at ghost; DSEG14 only on NODEWISE and DEFINE.",
+      "Fira Sans for inner-page H1s, titles, quotes, and body.",
+      "Hairline rectangular slots (radius 0) on the totem and the Surya reading.",
+      "Capsule chips for header nav and mail/text links.",
+      "Locked hero plates + tools marquee above the meter."
     ],
     "rules": [
-      {
-        "name": "The Probe Blue Rule",
-        "body": "Probe blue is the active sheet index, the focus ring, and the selection fill. It is not a button fill, a heading color, or a section wash.",
-        "section": "colors"
-      },
-      {
-        "name": "The Mark Gradient Rule",
-        "body": "Violet, blue, and cyan exist only as the node mark's stroke. The pending plate's measurement grid is hairline ink, not a second gradient, and it stays on that plate. Never put the mark gradient on type.",
-        "section": "colors"
-      },
-      {
-        "name": "The One Face Rule",
-        "body": "Hanken Grotesk carries the wordmark, headings, body, and controls. No second family and no display cut.",
-        "section": "typography"
-      },
-      {
-        "name": "The Tight Title Rule",
-        "body": "Names and headings use weight 600 and slight negative tracking. Body stays weight 400 at the reading size. Do not set headings in uppercase or in a light display weight.",
-        "section": "typography"
-      },
-      {
-        "name": "The Shell Rule",
-        "body": "Reading content sits in the centered shell, capped at 76rem, with the page inset on either side. The plate is a frame inside that shell, not a full-bleed poster.",
-        "section": "layout"
-      },
-      {
-        "name": "The Ruled Row Rule",
-        "body": "Stages and deliverables stack as ruled rows. Separate them with a hairline, not with cards or shadows.",
-        "section": "layout"
-      },
-      {
-        "name": "The Flat Sheet Rule",
-        "body": "Surfaces are flat. A change of tone, from paper to plate, or a 1px ink frame is the depth. Nothing lifts on hover.",
-        "section": "elevation"
-      },
-      {
-        "name": "The Square Block Rule",
-        "body": "Title blocks, sheet nav, and controls are square. Corner radius stays 0.",
-        "section": "shapes"
-      },
-      {
-        "name": "The Hairline and Ink Rule",
-        "body": "The hairline divides content. Ink frames a record: the title block, the sheet nav, and the tools pause cell.",
-        "section": "shapes"
-      },
-      {
-        "name": "The Cell Rule",
-        "body": "Actions are labeled cells, not a primary button. The cells are Previous, Pause, Next, the tools Pause and Play, the intro Skip, and the skip link.",
-        "section": "components"
-      },
-      {
-        "name": "The Pending Plate Rule",
-        "body": "The measurement grid, crop marks, and schematic stamp appear only on a plate whose photograph is missing. They are not wallpaper and not a motif for later sections.",
-        "section": "components"
-      }
+      { "name": "The Lit-Instrument Rule", "body": "LED red is the filament. Amber is hover, hold, and dates. Scoreboard green is only the current nav chip. Do not light a screen with all three at once.", "section": "colors" },
+      { "name": "The Ghost Cell Rule", "body": "Empty digit matter is drawn at ghost. Absence occupies the slot; it is never collapsed or replaced with a blank gap.", "section": "colors" },
+      { "name": "The Latin-Readable Rule", "body": "DSEG14 is NODEWISE and DEFINE. Inner-page H1s and body are Fira Sans. Fourteen-segment ABOUT/BLOG was unreadable and is not the system.", "section": "typography" },
+      { "name": "The Plate Exception Rule", "body": "Newsreader exists only on `.hero .sheet-title`. A new headline on a non-hero surface is Fira.", "section": "typography" },
+      { "name": "The Totem Rule", "body": "After the locked plates and tools strip: giant `01`, DEFINE, the studio sentence, then `02`–`06` in fixed slots. Do not return that block to a two-column consultancy grid.", "section": "layout" },
+      { "name": "The Filament Rule", "body": "Surfaces do not lift. Live parts glow. If a new control needs emphasis, light it; do not drop-shadow the page.", "section": "elevation" },
+      { "name": "The Hairline Slot Rule", "body": "Totem rows and the Surya reading are radius 0. Capsules are for chips and mail, not for stage housings.", "section": "shapes" }
     ],
     "dos": [
-      "**Do** keep the page on lab paper (#e6e8ec) and set photographs into the plate (#d3d7df).",
-      "**Do** frame the title block and the sheet nav with a 1px ink border, and divide rows, bands, and the header with the hairline (#c4c8d0).",
-      "**Do** use probe blue (#1a43a8) for the active index numeral, a 2px focus outline offset 3px, and the selection fill.",
-      "**Do** stroke the node mark with the only gradient: violet (#8C50FF) at 0, blue (#5078FF) at 0.45, cyan (#00C8FF) at 1.",
-      "**Do** leave every corner square (0) and set every role in Hanken Grotesk.",
-      "**Do** invert sheet and tools cells to ink with paper text on hover.",
-      "**Do** honor reduced motion: no intro draw, the header mark visible, the tools strip still."
+      "Do treat the hero plates and tools marquee as a locked island, including Newsreader on `.hero .sheet-title`.",
+      "Do keep unused digit cells drawn as ghost eights at ghost housing.",
+      "Do light `01` on the totem face and `02` on the home stack; leave `03`–`06` ghost.",
+      "Do set NODEWISE and DEFINE in DSEG14; set every other page title in Fira Sans.",
+      "Do house the totem rows and the Surya reading in radius-0 hairline rectangles.",
+      "Do use scoreboard green only for the current nav chip, amber for hover/hold/date.",
+      "Do leave contact on About as mailto; do not add a hard CTA."
     ],
     "donts": [
-      "**Don't** add a primary marketing button, a project-start control, or a text input.",
-      "**Don't** use probe blue as a button fill, a heading color, or a large surface.",
-      "**Don't** put the mark gradient on type, rules, or backgrounds.",
-      "**Don't** add drop shadows, lifted cards, or hard offset shadows.",
-      "**Don't** round corners, add a second typeface, or set headings as uppercase kickers.",
-      "**Don't** reuse the pending plate's measurement grid, crop marks, or schematic stamp outside a plate that is waiting on a photograph.",
-      "**Don't** treat the black intro field as a page theme. It exists for the draw, then leaves."
+      "Don't restyle the locked plates or marquee into the meter, or restore lab-paper, cream voice cards, or pointer-glare systems.",
+      "Don't build consultancy card grids or paper-editorial layouts below the marquee.",
+      "Don't set About/Blog (or other long Latin titles) in DSEG14.",
+      "Don't round meter slots or replace ghost cells with empty space.",
+      "Don't use scoreboard green as a general accent.",
+      "Don't promote leftover probe-blue hovers (`#1A43A8` still sitting on some inner-link `:hover` rules) into tokens; new work uses LED/amber.",
+      "Don't invent clients, rates, metrics, or a start-a-project control."
     ]
   }
 }

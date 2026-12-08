@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "./logo";
+import { MeterWord } from "./segment-pair";
 import { SiteNav } from "./site-nav";
 
 export function SiteHeader() {
@@ -8,7 +9,9 @@ export function SiteHeader() {
       <div className="header-bar shell">
         <Link href="/" className="lockup">
           <LogoMark id="brand-mark" className="brand-mark" />
-          <span className="wordmark">Nodewise</span>
+          <span className="wordmark">
+            <MeterWord>NODEWISE</MeterWord>
+          </span>
         </Link>
         <SiteNav className="header-nav" label="Primary" />
       </div>
