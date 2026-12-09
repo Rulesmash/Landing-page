@@ -30,7 +30,7 @@ export const slides: Slide[] = [
     sheet: "02",
     title: "Enclosure design",
     caption:
-      "Custom mechanical housings engineered around your electronics—with exact mounting, connector cutouts, and thermal clearances.",
+      "Custom mechanical housings engineered around your electronics, with exact mounting, connector cutouts, and thermal clearances.",
     image: null,
     video: "/process/enclosure.mp4",
     poster: "/process/enclosure-poster.jpg",
@@ -55,7 +55,7 @@ export const slides: Slide[] = [
     sheet: "04",
     title: "Prototype development",
     caption:
-      "First-article boards assembled, powered up, and validated on the bench—catching hardware issues before volume production.",
+      "First-article boards assembled, powered up, and validated on the bench to catch hardware issues before volume production.",
     image: null,
     video: "/process/prototype.mp4",
     poster: "/process/prototype-poster.jpg",
@@ -79,7 +79,7 @@ export const stages = [
     title: "Architect",
     record: "Block diagram and interfaces",
     essay: [
-      "The product is split into blocks — power, computation, sensing, interface, communication, actuation — and the interfaces between them are named. Each block has a responsibility and a way to exchange power and data.",
+      "The product is split into blocks (power, computation, sensing, interface, communication, actuation) and the interfaces between them are named. Each block has a responsibility and a way to exchange power and data.",
       "The architecture is locked so schematic and layout proceed from a stable baseline. An unbuildable concept is cheaper to stop here than after a board has been cut.",
     ],
   },
@@ -136,7 +136,7 @@ export const studioLead =
 
 export const projectPointer = {
   href: "/projects",
-  label: "Exotic Innovations — Surya Suresh",
+  label: "Exotic Innovations: Surya Suresh",
 };
 
 export type Testimonial = {
@@ -327,7 +327,7 @@ export const practiceFacts = [
   {
     title: "Pricing",
     detail:
-      "Scoped to the engineering effort, research depth, and deliverables each unit requires—no flat or published rate card. Quotes are shared clearly after reviewing your requirements.",
+      "Scoped to the engineering effort, research depth, and deliverables each unit requires, with no flat or published rate card. Quotes are shared clearly after reviewing your requirements.",
   },
 ];
 
@@ -349,7 +349,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What does Nodewise engineer?",
     answer:
-      "We engineer custom hardware end to end—covering circuit research, schematic capture, multi-layer PCB layout, enclosure design, embedded firmware, and manufacturing handoff packages.",
+      "We engineer custom hardware end to end, covering circuit research, schematic capture, multi-layer PCB layout, enclosure design, embedded firmware, and manufacturing handoff packages.",
   },
   {
     question: "Do you handle prototype fabrication and manufacturing?",
@@ -364,7 +364,7 @@ export const faqs: FaqItem[] = [
   {
     question: "How does pricing work?",
     answer:
-      "Pricing is scoped to the engineering effort, research depth, and deliverables each unit requires—we do not use a flat published rate card. A clear quote is shared after reviewing your requirements.",
+      "Pricing is scoped to the engineering effort, research depth, and deliverables each unit requires; we do not use a flat published rate card. A clear quote is shared after reviewing your requirements.",
   },
   {
     question: "How are revisions handled?",
@@ -384,6 +384,6 @@ export const faqs: FaqItem[] = [
   {
     question: "How do we start a project?",
     answer:
-      "Submit your requirements through the Contact page—selecting the services you need or specifying custom requirements—or write directly to contact@nodewise.cc.",
+      "Submit your requirements through the Contact page by selecting the services you need or specifying custom requirements, or write directly to contact@nodewise.cc.",
   },
 ];

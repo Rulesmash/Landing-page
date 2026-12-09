@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "PCB design, schematic development, end to end product design, product testing, firmware development, and NDA-held work.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "Services — Nodewise",
+    title: "Services | Nodewise",
     description: offeringsLead,
     url: `${SITE_URL}/services`,
     type: "website",

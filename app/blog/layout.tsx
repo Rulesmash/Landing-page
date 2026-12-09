@@ -3,8 +3,8 @@ import { blogDescription } from "@/data/site";
 
 export const metadata: Metadata = {
   title: {
-    default: "Blog — Nodewise",
-    template: "%s — Nodewise Blog",
+    default: "Blog | Nodewise",
+    template: "%s | Nodewise Blog",
   },
   description: blogDescription,
   robots: { index: true, follow: true },

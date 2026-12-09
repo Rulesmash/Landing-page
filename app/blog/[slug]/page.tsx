@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary",
-      title: `${post.title} — Nodewise Blog`,
+      title: `${post.title} | Nodewise Blog`,
       description: post.description,
     },
   };

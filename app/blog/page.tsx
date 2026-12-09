@@ -8,7 +8,7 @@ import { formatPostDate, getPosts } from "@/data/posts";
 import { blogDescription, CONTACT_EMAIL, SITE_URL, STUDIO_NAME } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Blog — Nodewise Blog" },
+  title: { absolute: "Blog | Nodewise Blog" },
   description: blogDescription,
   alternates: { canonical: "/blog" },
   keywords: [

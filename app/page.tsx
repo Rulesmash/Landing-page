@@ -15,7 +15,7 @@ import { faqs, services } from "@/data/content";
 import { STUDIO_NAME, studioDescription } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: `${STUDIO_NAME} — Custom Hardware Engineering & PCB Design Studio`,
+  title: `${STUDIO_NAME} | Custom Hardware Engineering & PCB Design Studio`,
   description: studioDescription,
   keywords: [
     "custom hardware engineering",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "Nodewise",
   ],
   openGraph: {
-    title: `${STUDIO_NAME} — Custom Hardware Engineering & PCB Design Studio`,
+    title: `${STUDIO_NAME} | Custom Hardware Engineering & PCB Design Studio`,
     description: studioDescription,
     type: "website",
   },

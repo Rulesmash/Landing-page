@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Projects — Nodewise",
+    title: "Projects | Nodewise",
     description:
       "Hardware and firmware projects including Solar BMS Smart IoT Tracker, Mini SCADA React Native App, and Industrial Dryer Controller Board.",
     url: `${SITE_URL}/projects`,
@@ -41,7 +41,7 @@ export default function ProjectsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: `Projects — ${STUDIO_NAME}`,
+          name: `Projects | ${STUDIO_NAME}`,
           url: `${SITE_URL}/projects`,
           mainEntity: {
             "@type": "ItemList",

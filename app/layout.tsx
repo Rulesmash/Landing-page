@@ -23,8 +23,8 @@ import { CONTACT_EMAIL, LINKEDIN_URL, SITE_URL, STUDIO_NAME, studioDescription }
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Nodewise — Custom Hardware Engineering & PCB Design Studio",
-    template: "%s — Nodewise",
+    default: "Nodewise | Custom Hardware Engineering & PCB Design Studio",
+    template: "%s | Nodewise",
   },
   description: studioDescription,
   applicationName: STUDIO_NAME,
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: STUDIO_NAME,
-    title: "Nodewise — Custom Hardware Engineering & PCB Design Studio",
+    title: "Nodewise | Custom Hardware Engineering & PCB Design Studio",
     description: studioDescription,
     images: [
       {
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nodewise — Custom Hardware Engineering & PCB Design Studio",
+    title: "Nodewise | Custom Hardware Engineering & PCB Design Studio",
     description: studioDescription,
     images: ["/process/pcb-poster.jpg"],
   },
