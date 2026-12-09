@@ -232,10 +232,16 @@ export function GlbViewer({ src, title, compact = false }: GlbViewerProps) {
               className={`glb-btn ${autoRotate ? "is-on" : ""}`}
               onClick={() => setAutoRotate((v) => !v)}
               aria-pressed={autoRotate}
+              data-cursor-label={autoRotate ? "Pause 3D rotation" : "Spin 3D model"}
             >
               {autoRotate ? "Pause" : "Spin"}
             </button>
-            <button type="button" className="glb-btn" onClick={handleReset}>
+            <button
+              type="button"
+              className="glb-btn"
+              onClick={handleReset}
+              data-cursor-label="Reset 3D view"
+            >
               Reset
             </button>
           </div>

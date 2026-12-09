@@ -23,11 +23,11 @@ export type DepthCarouselProps<T> = {
 export function DepthCarousel<T>({
   items,
   renderItem,
-  tiltAngle = 22,
+  tiltAngle = 16,
   tiltDirection = "right",
   perspective = 1400,
   visibleCards = 4,
-  blur = 2.5,
+  blur = 2,
   falloff = 0.14,
   autoplay = true,
   autoplayInterval = 5200,
@@ -41,6 +41,7 @@ export function DepthCarousel<T>({
   const [paused, setPaused] = useState(false);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const pointerStartX = useRef<number | null>(null);
+  const hasMounted = useRef(false);
   const reducedMotion = useRef(false);
 
   useEffect(() => {
@@ -69,29 +70,37 @@ export function DepthCarousel<T>({
   useEffect(() => {
     if (count === 0) return;
     const dir = tiltDirection === "right" ? 1 : -1;
-    const duration = reducedMotion.current ? 0 : 0.72;
+    const isInitial = !hasMounted.current;
+    hasMounted.current = true;
+    const duration = isInitial || reducedMotion.current ? 0 : 0.65;
 
     cardRefs.current.forEach((el, index) => {
       if (!el) return;
       const offset = (index - activeIndex + count) % count;
       const isVisible = offset < visibleCards;
 
-      const xShift = offset === 0 ? 0 : dir * (44 + (offset - 1) * 34);
-      const zShift = -offset * 120;
-      const rotateY = offset === 0 ? 0 : -dir * Math.min(tiltAngle, 12 + offset * 8);
-      const scale = Math.max(0.72, 1 - offset * 0.08);
-      const blurPx = offset === 0 ? 0 : Math.min(blur, offset * (blur / Math.max(1, visibleCards - 1)));
-      const brightness = Math.max(0.6, 1 - offset * falloff);
-      const opacity = isVisible ? Math.max(0.35, 1 - offset * 0.18) : 0;
+      const xShift = offset === 0 ? 0 : dir * (48 + (offset - 1) * 34);
+      const yShift = offset === 0 ? 0 : offset * 4;
+      const zShift = -offset * 90;
+      const rotateY = offset === 0 ? 0 : -dir * Math.min(tiltAngle, 8 + offset * 6);
+      const scale = Math.max(0.76, 1 - offset * 0.08);
+      const blurPx =
+        offset === 0 ? 0 : Math.min(blur, offset * (blur / Math.max(1, visibleCards - 1)));
+      const brightness = Math.max(0.65, 1 - offset * falloff);
+      const opacity = isVisible ? Math.max(0.45, 1 - offset * 0.22) : 0;
+
+      // Apply zIndex and pointerEvents immediately so cards never clip mid-tween
+      el.style.zIndex = String(count - offset);
+      el.style.pointerEvents = isVisible ? "auto" : "none";
 
       gsap.to(el, {
         x: xShift,
+        y: yShift,
         z: zShift,
         rotateY,
         scale,
         opacity,
         filter: `blur(${blurPx.toFixed(2)}px) brightness(${brightness.toFixed(2)})`,
-        zIndex: count - offset,
         duration,
         ease: "power3.out",
         overwrite: "auto",

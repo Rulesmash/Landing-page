@@ -200,6 +200,7 @@ export function Portfolio() {
                   className="folio-row-btn"
                   onClick={() => openProject(project.slug)}
                   aria-label={`Open ${project.title} details`}
+                  data-cursor-label={`${actionLabel} — ${project.title}`}
                 >
                   <div className="folio-row-index">
                     <SegmentPair value={num} size="row" lit={!project.placeholder} />
@@ -284,6 +285,7 @@ export function Portfolio() {
                   className="folio-modal-step"
                   onClick={() => stepProject(-1)}
                   aria-label="Previous project"
+                  data-cursor-label="Previous project"
                 >
                   ←
                 </button>
@@ -292,6 +294,7 @@ export function Portfolio() {
                   className="folio-modal-step"
                   onClick={() => stepProject(1)}
                   aria-label="Next project"
+                  data-cursor-label="Next project"
                 >
                   →
                 </button>
@@ -300,6 +303,7 @@ export function Portfolio() {
                   className="folio-modal-close"
                   onClick={() => setSelectedSlug(null)}
                   aria-label="Close project brief"
+                  data-cursor-label="Close brief"
                 >
                   Close ✕
                 </button>

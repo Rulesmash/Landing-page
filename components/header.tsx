@@ -8,7 +8,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-bar shell">
-        <Link href="/" className="lockup">
+        <Link href="/" className="lockup" data-cursor-label="Home">
           <LogoMark id="brand-mark" className="brand-mark" />
           <span id="brand-wordmark" className="wordmark">
             <MeterWord>NODEWISE</MeterWord>

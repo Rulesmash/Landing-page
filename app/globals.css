@@ -2765,7 +2765,6 @@ main, .work, .voices, .page-block {
   place-items: center;
   min-height: 22rem;
   width: 100%;
-  transform-style: preserve-3d;
   padding: 0.75rem 2.5rem;
 }
 
@@ -2773,7 +2772,6 @@ main, .work, .voices, .page-block {
   grid-area: 1 / 1;
   width: 100%;
   max-width: 34rem;
-  transform-style: preserve-3d;
   will-change: transform, opacity, filter;
   cursor: pointer;
 }
@@ -3459,6 +3457,80 @@ main, .work, .voices, .page-block {
 .gradual-blur-btn:focus-visible .gradual-blur-btn-fx {
   opacity: 0;
   transform: translateY(4px);
+}
+
+/* ── Star Border (React Bits style) ── */
+
+.star-border-container {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: 0.32rem;
+  background: rgba(23, 25, 30, 0.22);
+  text-decoration: none;
+}
+
+.star-border-glow {
+  position: absolute;
+  width: 300%;
+  height: 55%;
+  opacity: 0.85;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star-border-glow-bottom {
+  bottom: -12px;
+  right: -250%;
+  animation: star-movement-bottom linear infinite alternate;
+}
+
+.star-border-glow-top {
+  top: -12px;
+  left: -250%;
+  animation: star-movement-top linear infinite alternate;
+}
+
+.star-border-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 0.25rem;
+}
+
+.star-border-container:hover .star-border-inner.text-link-primary,
+.star-border-container:focus-visible .star-border-inner.text-link-primary {
+  background: var(--led);
+  color: #ffffff;
+  border-color: var(--led);
+}
+
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0.25;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-border-glow {
+    animation: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -5081,4 +5153,128 @@ h1, h2, h3, .folio-open h1, .folio-copy h2, .page-block h1,
   .folio-row-cta {
     grid-column: auto;
   }
+}
+
+/* ── Global Target Cursor (React Bits style) ── */
+
+html.has-target-cursor,
+html.has-target-cursor * {
+  cursor: none !important;
+}
+
+.target-cursor-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+.target-cursor-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--led-hero);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(23, 25, 30, 0.45);
+}
+
+.target-cursor-crosshair {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.target-cursor-tick {
+  position: absolute;
+  background: var(--led-hero);
+  opacity: 0.75;
+}
+
+.target-cursor-tick.tick-top {
+  left: -0.75px;
+  top: -12px;
+  width: 1.5px;
+  height: 6px;
+}
+
+.target-cursor-tick.tick-bottom {
+  left: -0.75px;
+  top: 6px;
+  width: 1.5px;
+  height: 6px;
+}
+
+.target-cursor-tick.tick-left {
+  left: -12px;
+  top: -0.75px;
+  width: 6px;
+  height: 1.5px;
+}
+
+.target-cursor-tick.tick-right {
+  left: 6px;
+  top: -0.75px;
+  width: 6px;
+  height: 1.5px;
+}
+
+.target-cursor-corner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--led-hero);
+  will-change: transform;
+  box-shadow: 0 0 1px rgba(23, 25, 30, 0.35);
+}
+
+.target-cursor-corner.corner-tl {
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.target-cursor-corner.corner-tr {
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.target-cursor-corner.corner-br {
+  border-left: 0;
+  border-top: 0;
+}
+
+.target-cursor-corner.corner-bl {
+  border-right: 0;
+  border-top: 0;
+}
+
+.target-cursor-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  padding: 0.18rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--ink);
+  color: #f4f5f6;
+  border: 1px solid rgba(255, 77, 66, 0.55);
+  font-family: "Fira Sans", system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
 }

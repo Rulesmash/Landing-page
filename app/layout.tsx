@@ -10,6 +10,7 @@ import "@fontsource/dseg14-classic/latin-400.css";
 import "./globals.css";
 import { Intro } from "@/components/intro";
 import { SiteEffects } from "@/components/site-effects";
+import { TargetCursor } from "@/components/target-cursor";
 import { CursorGrid } from "@/components/cursor-grid";
 import { GradualBlur } from "@/components/gradual-blur";
 import { JsonLd } from "@/components/json-ld";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Intro />
         <CursorGrid />
         <SiteEffects />
+        <TargetCursor hideDefaultCursor hoverDuration={0.2} parallaxOn />
         <div id="page-root">
           <a className="skip" href="#content">
             Skip to content

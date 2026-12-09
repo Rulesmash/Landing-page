@@ -9,6 +9,7 @@ import { Marquee } from "@/components/marquee";
 import { OrbitImages } from "@/components/orbit-images";
 import { SiteFooter } from "@/components/footer";
 import { PageFrame } from "@/components/site-sidebar";
+import { StarBorder } from "@/components/star-border";
 import { Voices } from "@/components/voices";
 import { faqs, services } from "@/data/content";
 import { STUDIO_NAME, studioDescription } from "@/data/site";
@@ -53,7 +54,14 @@ export default function Page() {
                 factory-ready production files.
               </p>
               <div className="home-overview-actions">
-                <Link className="text-link text-link-primary gradual-blur-btn" href="/projects">
+                <StarBorder
+                  as={Link}
+                  href="/projects"
+                  color="#FF4D42"
+                  speed="4.5s"
+                  thickness={1.5}
+                  innerClassName="text-link text-link-primary gradual-blur-btn"
+                >
                   <span className="gradual-blur-btn-label">View our works</span>
                   <GradualBlur
                     target="parent"
@@ -66,7 +74,7 @@ export default function Page() {
                     zIndex={1}
                     className="gradual-blur-btn-fx"
                   />
-                </Link>
+                </StarBorder>
                 <Link className="text-link" href="/workflow">
                   Explore our workflow
                 </Link>
