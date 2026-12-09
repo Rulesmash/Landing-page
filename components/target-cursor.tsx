@@ -7,7 +7,6 @@ export type TargetCursorProps = {
   targetSelector?: string;
   hideDefaultCursor?: boolean;
   hoverDuration?: number;
-  parallaxOn?: boolean;
 };
 
 const DEFAULT_SELECTOR =
@@ -15,50 +14,42 @@ const DEFAULT_SELECTOR =
 
 const CORNER_SIZE = 12;
 const TARGET_PAD = 5;
+const SPIN_DEG_PER_SEC = 150;
 
-function resolveTargetLabel(el: HTMLElement): string {
-  const explicit = el.getAttribute("data-cursor-label");
-  if (explicit && explicit.trim()) return explicit.trim();
+const REST_OFFSETS = [
+  { x: -18, y: -18 },
+  { x: 18 - CORNER_SIZE, y: -18 },
+  { x: 18 - CORNER_SIZE, y: 18 - CORNER_SIZE },
+  { x: -18, y: 18 - CORNER_SIZE },
+];
 
-  const aria = el.getAttribute("aria-label");
-  if (aria && aria.trim()) return aria.trim();
-
-  const title = el.getAttribute("title");
-  if (title && title.trim()) return title.trim();
-
-  const rawText = (el.innerText || el.textContent || "")
-    .replace(/[→←✕×]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  if (rawText) {
-    return rawText.length > 34 ? `${rawText.slice(0, 32).trim()}…` : rawText;
-  }
-
-  return el.tagName === "A" ? "Open link" : "Action";
+function parseRadius(raw: string, halfMinDim: number): number {
+  const n = parseFloat(raw);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  const effective = Math.min(n, halfMinDim);
+  return Math.min(CORNER_SIZE, Math.round(effective + (effective > 2 ? 2 : 0)));
 }
 
 export function TargetCursor({
   targetSelector = DEFAULT_SELECTOR,
   hideDefaultCursor = true,
-  hoverDuration = 0.2,
-  parallaxOn = true,
+  hoverDuration = 0.18,
 }: TargetCursorProps) {
   const cursorRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
-  const crosshairRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLDivElement>(null);
   const activeTargetRef = useRef<HTMLElement | null>(null);
   const mousePos = useRef({ x: 0, y: 0 });
-  const isHoveredRef = useRef(false);
+  const visibleRef = useRef(false);
+  const blendState = useRef({ t: 0 });
+  const spinAngleRef = useRef(45);
+  const lastTouchRef = useRef(0);
 
   const [enabled, setEnabled] = useState(false);
-  const [labelText, setLabelText] = useState("");
 
   useEffect(() => {
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const desktopHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!finePointer || reduceMotion) {
+    if (!desktopHover || reduceMotion) {
       setEnabled(false);
       return;
     }
@@ -79,208 +70,213 @@ export function TargetCursor({
       cursor.querySelectorAll<HTMLDivElement>(".target-cursor-corner"),
     );
 
-    const restOffsets = [
-      { x: -18, y: -18 },
-      { x: 18 - CORNER_SIZE, y: -18 },
-      { x: 18 - CORNER_SIZE, y: 18 - CORNER_SIZE },
-      { x: -18, y: 18 - CORNER_SIZE },
-    ];
-
     mousePos.current = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    blendState.current.t = 0;
+
     gsap.set(cursor, {
       x: mousePos.current.x,
       y: mousePos.current.y,
-      rotation: 0,
+      rotation: spinAngleRef.current,
       opacity: 0,
     });
     corners.forEach((corner, i) => {
-      gsap.set(corner, { x: restOffsets[i].x, y: restOffsets[i].y });
+      gsap.set(corner, {
+        x: REST_OFFSETS[i].x,
+        y: REST_OFFSETS[i].y,
+        borderRadius: 0,
+      });
     });
 
-    const snapCornersToTarget = (rect: DOMRect, mx: number, my: number, animate: boolean) => {
-      let px = 0;
-      let py = 0;
-      if (parallaxOn) {
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        px = (mx - cx) * 0.03;
-        py = (my - cy) * 0.03;
+    const renderFrame = (_time?: number, deltaTime?: number) => {
+      const { x: mx, y: my } = mousePos.current;
+      const t = blendState.current.t;
+      const target = activeTargetRef.current;
+
+      if (t < 0.999 && typeof deltaTime === "number") {
+        spinAngleRef.current = (spinAngleRef.current + (deltaTime / 1000) * SPIN_DEG_PER_SEC) % 360;
       }
 
-      const left = rect.left - TARGET_PAD - mx + px;
-      const top = rect.top - TARGET_PAD - my + py;
-      const right = rect.right + TARGET_PAD - CORNER_SIZE - mx + px;
-      const bottom = rect.bottom + TARGET_PAD - CORNER_SIZE - my + py;
+      const normAngle = ((spinAngleRef.current % 360) + 360) % 360;
+      const shortest = normAngle > 180 ? normAngle - 360 : normAngle;
 
-      const targets = [
-        { x: left, y: top },
-        { x: right, y: top },
-        { x: right, y: bottom },
-        { x: left, y: bottom },
-      ];
-
-      corners.forEach((corner, i) => {
-        if (animate) {
-          gsap.to(corner, {
-            x: targets[i].x,
-            y: targets[i].y,
-            duration: hoverDuration,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        } else {
-          gsap.set(corner, { x: targets[i].x, y: targets[i].y });
-        }
+      gsap.set(cursor, {
+        x: mx,
+        y: my,
+        rotation: shortest * (1 - t),
+        opacity: visibleRef.current ? 1 : 0,
       });
 
-      if (crosshairRef.current) {
-        gsap.to(crosshairRef.current, {
-          opacity: 0,
-          scale: 0.6,
-          duration: 0.14,
-          overwrite: "auto",
-        });
-      }
+      if (target && document.contains(target) && t > 0.001) {
+        const rect = target.getBoundingClientRect();
+        const left = rect.left - TARGET_PAD - mx;
+        const top = rect.top - TARGET_PAD - my;
+        const right = rect.right + TARGET_PAD - CORNER_SIZE - mx;
+        const bottom = rect.bottom + TARGET_PAD - CORNER_SIZE - my;
 
-      if (labelRef.current) {
-        const labelX = rect.left + rect.width / 2 - mx + px;
-        const labelY = rect.top > 48 ? top - 8 : bottom + CORNER_SIZE + 26;
-        gsap.to(labelRef.current, {
-          x: labelX,
-          y: labelY,
-          opacity: 1,
-          scale: 1,
-          duration: hoverDuration,
-          ease: "power2.out",
-          overwrite: "auto",
+        const targetCoords = [
+          { x: left, y: top },
+          { x: right, y: top },
+          { x: right, y: bottom },
+          { x: left, y: bottom },
+        ];
+
+        const cs = getComputedStyle(target);
+        const halfMin = Math.min(rect.width, rect.height) / 2;
+        const rTL = parseRadius(cs.borderTopLeftRadius, halfMin) * t;
+        const rTR = parseRadius(cs.borderTopRightRadius, halfMin) * t;
+        const rBR = parseRadius(cs.borderBottomRightRadius, halfMin) * t;
+        const rBL = parseRadius(cs.borderBottomLeftRadius, halfMin) * t;
+
+        const radii = [
+          { borderTopLeftRadius: rTL },
+          { borderTopRightRadius: rTR },
+          { borderBottomRightRadius: rBR },
+          { borderBottomLeftRadius: rBL },
+        ];
+
+        corners.forEach((corner, i) => {
+          const rx = REST_OFFSETS[i].x + (targetCoords[i].x - REST_OFFSETS[i].x) * t;
+          const ry = REST_OFFSETS[i].y + (targetCoords[i].y - REST_OFFSETS[i].y) * t;
+          gsap.set(corner, { x: rx, y: ry, ...radii[i] });
+        });
+      } else {
+        corners.forEach((corner, i) => {
+          gsap.set(corner, {
+            x: REST_OFFSETS[i].x,
+            y: REST_OFFSETS[i].y,
+            borderTopLeftRadius: 0,
+            borderTopRightRadius: 0,
+            borderBottomRightRadius: 0,
+            borderBottomLeftRadius: 0,
+          });
         });
       }
     };
 
-    const resetToCrosshair = () => {
-      isHoveredRef.current = false;
-      activeTargetRef.current = null;
+    gsap.ticker.add(renderFrame);
 
-      corners.forEach((corner, i) => {
-        gsap.to(corner, {
-          x: restOffsets[i].x,
-          y: restOffsets[i].y,
-          duration: 0.22,
-          ease: "power3.out",
-          overwrite: "auto",
-        });
+    const enterTarget = (el: HTMLElement) => {
+      activeTargetRef.current = el;
+      gsap.to(blendState.current, {
+        t: 1,
+        duration: hoverDuration,
+        ease: "power3.out",
+        overwrite: true,
       });
+    };
 
-      if (crosshairRef.current) {
-        gsap.to(crosshairRef.current, {
-          opacity: 1,
-          scale: 1,
-          duration: 0.2,
-          ease: "power2.out",
-          overwrite: "auto",
-        });
-      }
+    const leaveTarget = () => {
+      gsap.to(blendState.current, {
+        t: 0,
+        duration: hoverDuration,
+        ease: "power3.out",
+        overwrite: true,
+        onComplete: () => {
+          if (blendState.current.t === 0) {
+            activeTargetRef.current = null;
+          }
+        },
+      });
+    };
 
-      if (labelRef.current) {
-        gsap.to(labelRef.current, {
-          opacity: 0,
-          scale: 0.92,
-          duration: 0.14,
-          ease: "power2.out",
-          overwrite: "auto",
-        });
+    const handleMove = (mx: number, my: number, targetNode: EventTarget | null) => {
+      mousePos.current = { x: mx, y: my };
+      visibleRef.current = true;
+
+      const el = (targetNode as HTMLElement | null)?.closest?.(targetSelector) as HTMLElement | null;
+
+      if (el) {
+        if (activeTargetRef.current !== el) {
+          enterTarget(el);
+        }
+      } else if (activeTargetRef.current) {
+        leaveTarget();
       }
+      renderFrame();
+    };
+
+    const hideOnTouch = () => {
+      lastTouchRef.current = performance.now();
+      visibleRef.current = false;
+      activeTargetRef.current = null;
+      blendState.current.t = 0;
+      rootEl.classList.remove("has-target-cursor");
+      renderFrame();
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const mx = e.clientX;
-      const my = e.clientY;
-      mousePos.current = { x: mx, y: my };
-
-      gsap.set(cursor, { x: mx, y: my, opacity: 1 });
-
-      const el = (e.target as HTMLElement | null)?.closest?.(targetSelector) as HTMLElement | null;
-
-      if (el) {
-        const isNew = activeTargetRef.current !== el;
-        if (isNew) {
-          activeTargetRef.current = el;
-          isHoveredRef.current = true;
-          setLabelText(resolveTargetLabel(el));
-        }
-        const rect = el.getBoundingClientRect();
-        snapCornersToTarget(rect, mx, my, isNew);
-      } else if (isHoveredRef.current) {
-        resetToCrosshair();
+      if (e.pointerType !== "mouse") {
+        hideOnTouch();
+        return;
       }
+      if (performance.now() - lastTouchRef.current < 800) return;
+      if (hideDefaultCursor) rootEl.classList.add("has-target-cursor");
+      handleMove(e.clientX, e.clientY, e.target);
     };
 
-    const onPointerDown = () => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") {
+        hideOnTouch();
+        return;
+      }
       if (!dotRef.current) return;
       gsap.to(dotRef.current, { scale: 0.6, duration: 0.1 });
     };
 
-    const onPointerUp = () => {
+    const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       if (!dotRef.current) return;
       gsap.to(dotRef.current, { scale: 1, duration: 0.16 });
     };
 
     const onDocumentLeave = () => {
-      gsap.set(cursor, { opacity: 0 });
-      if (isHoveredRef.current) resetToCrosshair();
+      visibleRef.current = false;
+      if (activeTargetRef.current) leaveTarget();
     };
 
     const onScroll = () => {
       const target = activeTargetRef.current;
       if (!target) return;
       if (!document.contains(target)) {
-        resetToCrosshair();
+        activeTargetRef.current = null;
+        blendState.current.t = 0;
         return;
       }
       const rect = target.getBoundingClientRect();
       const { x: mx, y: my } = mousePos.current;
       if (mx < rect.left || mx > rect.right || my < rect.top || my > rect.bottom) {
-        resetToCrosshair();
-      } else {
-        snapCornersToTarget(rect, mx, my, false);
+        leaveTarget();
       }
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("touchstart", hideOnTouch, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("mouseleave", onDocumentLeave);
 
     return () => {
+      gsap.ticker.remove(renderFrame);
       rootEl.classList.remove("has-target-cursor");
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("touchstart", hideOnTouch);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("mouseleave", onDocumentLeave);
     };
-  }, [enabled, hideDefaultCursor, hoverDuration, parallaxOn, targetSelector]);
+  }, [enabled, hideDefaultCursor, hoverDuration, targetSelector]);
 
   if (!enabled) return null;
 
   return (
     <div ref={cursorRef} className="target-cursor-wrapper" aria-hidden="true">
       <div ref={dotRef} className="target-cursor-dot" />
-      <div ref={crosshairRef} className="target-cursor-crosshair">
-        <span className="target-cursor-tick tick-top" />
-        <span className="target-cursor-tick tick-right" />
-        <span className="target-cursor-tick tick-bottom" />
-        <span className="target-cursor-tick tick-left" />
-      </div>
       <div className="target-cursor-corner corner-tl" />
       <div className="target-cursor-corner corner-tr" />
       <div className="target-cursor-corner corner-br" />
       <div className="target-cursor-corner corner-bl" />
-      <div ref={labelRef} className="target-cursor-label">
-        {labelText}
-      </div>
     </div>
   );
 }

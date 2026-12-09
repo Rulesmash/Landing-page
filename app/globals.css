@@ -5157,9 +5157,17 @@ h1, h2, h3, .folio-open h1, .folio-copy h2, .page-block h1,
 
 /* ── Global Target Cursor (React Bits style) ── */
 
-html.has-target-cursor,
-html.has-target-cursor * {
-  cursor: none !important;
+@media (hover: hover) and (pointer: fine) {
+  html.has-target-cursor,
+  html.has-target-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .target-cursor-wrapper {
+    display: none !important;
+  }
 }
 
 .target-cursor-wrapper {
@@ -5170,6 +5178,7 @@ html.has-target-cursor * {
   height: 0;
   pointer-events: none;
   z-index: 9999;
+  mix-blend-mode: difference;
   will-change: transform;
 }
 
@@ -5180,63 +5189,19 @@ html.has-target-cursor * {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--led-hero);
+  background: #ffffff;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 1px rgba(23, 25, 30, 0.45);
-}
-
-.target-cursor-crosshair {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-.target-cursor-tick {
-  position: absolute;
-  background: var(--led-hero);
-  opacity: 0.75;
-}
-
-.target-cursor-tick.tick-top {
-  left: -0.75px;
-  top: -12px;
-  width: 1.5px;
-  height: 6px;
-}
-
-.target-cursor-tick.tick-bottom {
-  left: -0.75px;
-  top: 6px;
-  width: 1.5px;
-  height: 6px;
-}
-
-.target-cursor-tick.tick-left {
-  left: -12px;
-  top: -0.75px;
-  width: 6px;
-  height: 1.5px;
-}
-
-.target-cursor-tick.tick-right {
-  left: 6px;
-  top: -0.75px;
-  width: 6px;
-  height: 1.5px;
 }
 
 .target-cursor-corner {
+  box-sizing: border-box;
   position: absolute;
   left: 0;
   top: 0;
   width: 12px;
   height: 12px;
-  border: 3px solid var(--led-hero);
-  will-change: transform;
-  box-shadow: 0 0 1px rgba(23, 25, 30, 0.35);
+  border: 2.5px solid #ffffff;
+  will-change: transform, border-radius;
 }
 
 .target-cursor-corner.corner-tl {
@@ -5257,24 +5222,4 @@ html.has-target-cursor * {
 .target-cursor-corner.corner-bl {
   border-right: 0;
   border-top: 0;
-}
-
-.target-cursor-label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform: translate(-50%, -100%);
-  padding: 0.18rem 0.5rem;
-  border-radius: 0.25rem;
-  background: var(--ink);
-  color: #f4f5f6;
-  border: 1px solid rgba(255, 77, 66, 0.55);
-  font-family: "Fira Sans", system-ui, sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  opacity: 0;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
 }

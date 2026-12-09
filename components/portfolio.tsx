@@ -200,7 +200,7 @@ export function Portfolio() {
                   className="folio-row-btn"
                   onClick={() => openProject(project.slug)}
                   aria-label={`Open ${project.title} details`}
-                  data-cursor-label={`${actionLabel} — ${project.title}`}
+                  data-cursor-label={`${actionLabel}: ${project.title}`}
                 >
                   <div className="folio-row-index">
                     <SegmentPair value={num} size="row" lit={!project.placeholder} />
@@ -324,7 +324,7 @@ export function Portfolio() {
 
               <div className="folio-modal-copy">
                 <div className="folio-modal-pitch">
-                  <span className="folio-kicker">Engineering Strength</span>
+                  <span className="folio-kicker">Summary</span>
                   <p>{selectedProject.pitch}</p>
                 </div>
 
@@ -353,7 +353,7 @@ export function Portfolio() {
 
                 <div className="folio-modal-footer">
                   <Link href="/contact" className="text-link text-link-primary">
-                    Discuss a similar build →
+                    Discuss a project →
                   </Link>
                 </div>
               </div>

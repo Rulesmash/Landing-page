@@ -22,16 +22,47 @@ import { CONTACT_EMAIL, LINKEDIN_URL, SITE_URL, STUDIO_NAME, studioDescription }
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Nodewise",
+    default: "Nodewise — Custom Hardware Engineering & PCB Design Studio",
     template: "%s — Nodewise",
   },
   description: studioDescription,
+  applicationName: STUDIO_NAME,
+  authors: [{ name: "Aalif Mohammad R S" }, { name: "Induchoodan V S" }],
+  creator: STUDIO_NAME,
+  publisher: STUDIO_NAME,
   alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
+    locale: "en_US",
+    url: SITE_URL,
     siteName: STUDIO_NAME,
-    title: STUDIO_NAME,
+    title: "Nodewise — Custom Hardware Engineering & PCB Design Studio",
     description: studioDescription,
+    images: [
+      {
+        url: "/process/pcb-poster.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Nodewise custom PCB design and hardware engineering",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nodewise — Custom Hardware Engineering & PCB Design Studio",
+    description: studioDescription,
+    images: ["/process/pcb-poster.jpg"],
   },
 };
 
@@ -65,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Intro />
         <CursorGrid />
         <SiteEffects />
-        <TargetCursor hideDefaultCursor hoverDuration={0.2} parallaxOn />
+        <TargetCursor hideDefaultCursor hoverDuration={0.18} />
         <div id="page-root">
           <a className="skip" href="#content">
             Skip to content
@@ -85,15 +116,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           zIndex={35}
         />
         <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: STUDIO_NAME,
-            url: SITE_URL,
-            email: CONTACT_EMAIL,
-            sameAs: [LINKEDIN_URL],
-            description: studioDescription,
-          }}
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: STUDIO_NAME,
+              url: SITE_URL,
+              email: CONTACT_EMAIL,
+              logo: `${SITE_URL}/icon.png`,
+              sameAs: [LINKEDIN_URL],
+              description: studioDescription,
+              contactPoint: {
+                "@type": "ContactPoint",
+                email: CONTACT_EMAIL,
+                contactType: "sales",
+              },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: STUDIO_NAME,
+              url: SITE_URL,
+              description: studioDescription,
+            },
+          ]}
         />
       </body>
     </html>
