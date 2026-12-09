@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { FoldText } from "./fold-text";
 import { LogoMark, MARK } from "./logo";
+import { MeterWord } from "./segment-pair";
 
 function easeOutCubic(t: number) {
   return 1 - Math.pow(1 - t, 3);
@@ -34,10 +36,13 @@ function edgePoints(a: Point, b: Point) {
  */
 export function Intro() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wordRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const flyerRef = useRef<HTMLDivElement>(null);
+  const wordFlyerRef = useRef<HTMLDivElement>(null);
   const flyRef = useRef<() => void>(() => {});
   const [gone, setGone] = useState(false);
+  const [showText, setShowText] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -87,7 +92,9 @@ export function Intro() {
     const phase1End = 420;
     const phase2End = 960;
     const phase3End = 1500;
+    const textHoldEnd = phase3End + 900;
     const start = performance.now();
+    let textShown = false;
 
     const draw = (now: number) => {
       if (aborted || startedFlight) return;
@@ -163,7 +170,12 @@ export function Intro() {
         ctx.stroke();
       }
 
-      if (elapsed < phase3End + 80) raf = requestAnimationFrame(draw);
+      if (elapsed >= phase3End && !textShown) {
+        textShown = true;
+        setShowText(true);
+      }
+
+      if (elapsed < textHoldEnd) raf = requestAnimationFrame(draw);
       else fly(520);
     };
 
@@ -173,7 +185,10 @@ export function Intro() {
       cancelAnimationFrame(raf);
       root.classList.add("intro-flight");
       const mark = document.getElementById("brand-mark");
+      const brandWord = document.getElementById("brand-wordmark");
       const flyer = flyerRef.current;
+      const wordEl = wordRef.current;
+      const wordFlyer = wordFlyerRef.current;
       const backdrop = backdropRef.current;
       if (!mark || !flyer) {
         finish();
@@ -206,6 +221,27 @@ export function Intro() {
         ],
         { duration, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
       );
+
+      if (brandWord && wordEl && wordFlyer) {
+        const wRect = wordEl.getBoundingClientRect();
+        const wTarget = brandWord.getBoundingClientRect();
+        wordFlyer.style.left = `${wRect.left}px`;
+        wordFlyer.style.top = `${wRect.top}px`;
+        wordFlyer.style.width = `${wRect.width}px`;
+        wordFlyer.style.height = `${wRect.height}px`;
+        wordFlyer.style.visibility = "visible";
+        wordEl.style.visibility = "hidden";
+        const wDx = wTarget.left - wRect.left;
+        const wDy = wTarget.top - wRect.top;
+        const wScale = wTarget.width > 0 && wRect.width > 0 ? wTarget.width / wRect.width : 1;
+        wordFlyer.animate(
+          [
+            { transform: "translate(0px, 0px) scale(1)" },
+            { transform: `translate(${wDx}px, ${wDy}px) scale(${wScale})` },
+          ],
+          { duration, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+        );
+      }
       backdrop?.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: Math.max(380, duration - 60),
         delay: Math.min(160, duration * 0.22),
@@ -224,7 +260,7 @@ export function Intro() {
     const arm = window.setTimeout(() => {
       if (!aborted) root.classList.add("intro-flight");
     }, 400);
-    safety = window.setTimeout(finish, 3200);
+    safety = window.setTimeout(finish, 4200);
 
     return () => {
       aborted = true;
@@ -243,10 +279,24 @@ export function Intro() {
         <button type="button" className="skip-intro" onClick={() => flyRef.current()}>
           Skip introduction
         </button>
-        <canvas ref={canvasRef} aria-hidden="true" />
+        <div className="intro-stage">
+          <canvas ref={canvasRef} aria-hidden="true" />
+          <div ref={wordRef} className="intro-wordmark" aria-hidden="true">
+            {showText ? (
+              <FoldText trigger="mount" split="chars" duration={0.42} stagger={0.025}>
+                NODEWISE HARDWARE
+              </FoldText>
+            ) : (
+              <span className="intro-wordmark-placeholder">NODEWISE HARDWARE</span>
+            )}
+          </div>
+        </div>
       </div>
       <div className="flyer" ref={flyerRef} aria-hidden="true">
         <LogoMark className="flyer-mark" />
+      </div>
+      <div className="flyer flyer-wordmark" ref={wordFlyerRef} aria-hidden="true">
+        <MeterWord>NODEWISE HARDWARE</MeterWord>
       </div>
     </div>
   );

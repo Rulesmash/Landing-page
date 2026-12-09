@@ -10,7 +10,7 @@ export function SiteHeader() {
       <div className="header-bar shell">
         <Link href="/" className="lockup">
           <LogoMark id="brand-mark" className="brand-mark" />
-          <span className="wordmark">
+          <span id="brand-wordmark" className="wordmark">
             <MeterWord>NODEWISE</MeterWord>
           </span>
         </Link>

@@ -19,7 +19,7 @@ export const slides: Slide[] = [
     sheet: "01",
     title: "PCB design",
     caption:
-      "The circuit becomes a board: stackup, copper, and a revision a fabricator can build.",
+      "Schematic capture and multi-layer circuit board layout engineered for signal integrity, thermal reliability, and clean assembly.",
     image: null,
     video: "/process/pcb.mp4",
     poster: "/process/pcb-poster.jpg",
@@ -30,7 +30,7 @@ export const slides: Slide[] = [
     sheet: "02",
     title: "Enclosure design",
     caption:
-      "A housing designed around the electronics — fit, fasteners, and the envelope the board occupies.",
+      "Custom mechanical housings engineered around your electronics—with exact mounting, connector cutouts, and thermal clearances.",
     image: null,
     video: "/process/enclosure.mp4",
     poster: "/process/enclosure-poster.jpg",
@@ -42,7 +42,7 @@ export const slides: Slide[] = [
     sheet: "03",
     title: "Design for manufacture",
     caption:
-      "Keep-outs, clearances, and fabrication notes prepared so the shop can build the part as drawn.",
+      "Complete Gerber files, BOM, pick-and-place data, and tolerance checks so any contract manufacturer can build it without guesswork.",
     image: "/process/dfm.webp",
     pan: true,
     video: null,
@@ -55,7 +55,7 @@ export const slides: Slide[] = [
     sheet: "04",
     title: "Prototype development",
     caption:
-      "First units assembled and brought up, then revised so the next build follows the same design.",
+      "First-article boards assembled, powered up, and validated on the bench—catching hardware issues before volume production.",
     image: null,
     video: "/process/prototype.mp4",
     poster: "/process/prototype-poster.jpg",
@@ -132,7 +132,7 @@ export const tools = [
 ];
 
 export const studioLead =
-  "Custom hardware, engineered so a manufacturer can build the next unit the same way.";
+  "Custom hardware engineered from prototype to production, so any manufacturer can build every unit the same way.";
 
 export const projectPointer = {
   href: "/projects",
@@ -174,69 +174,96 @@ export const testimonials: Testimonial[] = [
 
 export const services = [
   {
+    id: "circuit-research",
     title: "Circuit research",
-    detail: "Topology, parts, and what the circuit must survive.",
+    detail: "Component selection, architecture trade-offs, and electrical validation before layout begins.",
+    image: "/capabilities/circuit-research.jpg",
+    imageAlt: "Microcontroller IC, precision SMD components, and oscilloscope probe for circuit research",
   },
   {
+    id: "schematic-design",
     title: "Schematic design",
-    detail: "Values, interfaces, and the assumptions beside them.",
+    detail: "Complete circuit schematics with verified part values, power budgets, and clear interface documentation.",
+    image: "/capabilities/schematic-design.jpg",
+    imageAlt: "Clean electronic schematic diagram with IC pinouts and routing traces",
   },
   {
+    id: "pcb-design",
     title: "PCB design",
-    detail: "Stackup, clearances, and the revision sent to fabrication.",
+    detail: "Multi-layer board layout optimized for signal integrity, thermal performance, and clean fabrication.",
+    image: "/capabilities/pcb-design.jpg",
+    imageAlt: "Isometric multi-layer printed circuit board with royal blue solder mask and copper planes",
   },
   {
+    id: "enclosure-prototypes",
     title: "Enclosure prototypes",
-    detail: "Housing, fasteners, and the fit around the board.",
+    detail: "3D-printed and CNC-ready enclosures designed for exact PCB fit, fasteners, and real-world durability.",
+    image: "/capabilities/enclosure-prototypes.jpg",
+    imageAlt: "Exploded two-part machined hardware enclosure prototype with fasteners",
   },
   {
+    id: "firmware",
     title: "Firmware",
-    detail: "Written to the pin map of the board it ships with.",
+    detail: "Embedded software written for your exact hardware pinout, peripherals, and production test needs.",
+    image: "/capabilities/firmware.jpg",
+    imageAlt: "Microcontroller chip with glowing royal-blue and cyan data lines",
   },
 ];
 
-export const practiceLead = "From the circuit to a package a manufacturer can build.";
+export const practiceLead = "From initial circuit research to a complete, factory-ready production package.";
 
 export const offeringsLead =
-  "The studio takes a custom unit through the work a manufacturer needs to build the next one the same way.";
+  "We take your hardware product from early concept through every engineering file a manufacturer needs to build it at scale.";
 
 export const offerings = [
   {
     id: "pcb-design",
     title: "PCB design",
-    detail: "Stackup, clearances, and the revision sent to fabrication.",
+    detail: "Multi-layer board layout, stackup, and fabrication files ready for assembly.",
   },
   {
     id: "schematic-development",
     title: "Schematic development",
-    detail: "Values, interfaces, and the assumptions beside them.",
+    detail: "Verified circuit schematics, component selection, and power architecture.",
   },
   {
     id: "end-to-end-product-design",
     title: "End to end product design",
-    detail: "The unit is taken from the circuit to a package a manufacturer can build.",
+    detail: "Complete hardware development from initial circuit concept to a factory-ready product.",
   },
   {
     id: "product-testing",
     title: "Product testing",
-    detail: "A test procedure walks the original requirements on the real unit.",
+    detail: "Bench validation, power-on bring-up, and functional test procedures against your requirements.",
   },
   {
     id: "firmware-development",
     title: "Firmware development",
-    detail: "Written to the pin map of the board it ships with.",
+    detail: "Reliable embedded firmware tailored to your microcontroller, sensors, and interfaces.",
   },
   {
     id: "nda",
     title: "NDA",
-    detail: "Unpublished work stays unpublished. Engagements can be held under NDA.",
+    detail: "Strict confidentiality from day one—all projects and IP can be protected under a mutual NDA.",
   },
 ];
 
 export const practiceFacts = [
-  { title: "Revisions", detail: "Continue the released design" },
-  { title: "Support", detail: "Scoped with the engagement" },
-  { title: "Price", detail: "Effort and research. No published rate" },
+  {
+    title: "Revisions",
+    detail:
+      "Depends on the project scope. Each revision continues the released design package, with schematic, layout, and BOM updates tracked against the hardware baseline.",
+  },
+  {
+    title: "Support",
+    detail:
+      "24/7 urgent availability for critical production or field issues, with standard enquiry and engineering support during IST work hours (Mon–Sat, 9:30 AM – 6:30 PM IST).",
+  },
+  {
+    title: "Pricing",
+    detail:
+      "Scoped to the engineering effort, research depth, and deliverables each unit requires—no flat or published rate card. Quotes are shared clearly after reviewing your requirements.",
+  },
 ];
 
 export const projectFacts = [
@@ -247,3 +274,51 @@ export const projectFacts = [
 
 export const projectLater =
   "Further records are added when the work can be described in public.";
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export const faqs: FaqItem[] = [
+  {
+    question: "What does Nodewise engineer?",
+    answer:
+      "We engineer custom hardware end to end—covering circuit research, schematic capture, multi-layer PCB layout, enclosure design, embedded firmware, and manufacturing handoff packages.",
+  },
+  {
+    question: "Do you handle prototype fabrication and manufacturing?",
+    answer:
+      "We engineer the hardware and can coordinate prototype builds and board bring-up, or hand off a complete production package (fabrication notes, Gerbers, BOM, CAD, and test procedures) directly to your manufacturer.",
+  },
+  {
+    question: "Who owns the IP and design files?",
+    answer:
+      "IP and design file ownership depend on the engagement and NDA terms. Unpublished client work stays unpublished, and projects can be held under NDA from the start.",
+  },
+  {
+    question: "How does pricing work?",
+    answer:
+      "Pricing is scoped to the engineering effort, research depth, and deliverables each unit requires—we do not use a flat published rate card. A clear quote is shared after reviewing your requirements.",
+  },
+  {
+    question: "How are revisions handled?",
+    answer:
+      "Revisions depend on the project scope. Each revision continues the released design package, with schematic, layout, and BOM updates tracked against the hardware baseline.",
+  },
+  {
+    question: "What support and availability do you offer?",
+    answer:
+      "We offer 24/7 urgent availability for critical production or field issues, with standard enquiry and engineering support during IST work hours (Mon–Sat, 9:30 AM – 6:30 PM IST).",
+  },
+  {
+    question: "Do you work with international clients?",
+    answer:
+      "Yes. We work with clients globally, and on-site support is available locally when needed.",
+  },
+  {
+    question: "How do we start a project?",
+    answer:
+      "Submit your requirements through the Contact page—selecting the services you need or specifying custom requirements—or write directly to contact@nodewise.cc.",
+  },
+];

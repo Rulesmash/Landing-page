@@ -1,4 +1,5 @@
-import { CONTACT_EMAIL } from "@/data/site";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "@/data/site";
+import { LinkedInIcon, MailIcon } from "./icons";
 import { MeterWord } from "./segment-pair";
 import { SiteNav } from "./site-nav";
 
@@ -17,9 +18,22 @@ export function SiteFooter() {
         </div>
         <SiteNav className="footer-nav" label="Footer" />
         <div className="footer-contact">
-          <a className="footer-mail" href={`mailto:${CONTACT_EMAIL}`}>
-            {CONTACT_EMAIL}
-          </a>
+          <div className="footer-links">
+            <a className="footer-mail" href={`mailto:${CONTACT_EMAIL}`}>
+              <MailIcon size={15} />
+              <span>{CONTACT_EMAIL}</span>
+            </a>
+            <a
+              className="footer-social"
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Nodewise on LinkedIn"
+            >
+              <LinkedInIcon size={16} />
+              <span>LinkedIn</span>
+            </a>
+          </div>
           <p className="legal">© {new Date().getFullYear()} Nodewise</p>
         </div>
       </div>

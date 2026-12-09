@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/footer";
+import { FoldText } from "@/components/fold-text";
+import { LinkedInIcon, MailIcon } from "@/components/icons";
 import { PageFrame } from "@/components/site-sidebar";
-import { CONTACT_EMAIL } from "@/data/site";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -48,7 +50,9 @@ export default function AboutPage() {
       <PageFrame>
       <section className="page-block" aria-labelledby="about-heading">
         <div className="shell">
-          <h1 id="about-heading">About</h1>
+          <h1 id="about-heading">
+            <FoldText trigger="mount">About</FoldText>
+          </h1>
           <p className="page-note">
             A hardware studio for units that have to be built again, the same way.
           </p>
@@ -83,8 +87,18 @@ export default function AboutPage() {
             <Link className="text-link text-link-primary" href="/contact">
               Contact the studio
             </Link>
-            <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>
-              Email {CONTACT_EMAIL}
+            <a className="text-link icon-link" href={`mailto:${CONTACT_EMAIL}`}>
+              <MailIcon size={16} />
+              <span>{CONTACT_EMAIL}</span>
+            </a>
+            <a
+              className="text-link icon-link"
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <LinkedInIcon size={16} />
+              <span>LinkedIn</span>
             </a>
           </div>
         </div>

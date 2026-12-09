@@ -1,14 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { testimonials } from "@/data/content";
 import { DepthCarousel } from "./depth-carousel";
+import { FoldText } from "./fold-text";
 
 export function Voices() {
   return (
     <section className="voices" aria-labelledby="testimonials-heading">
       <h2 id="testimonials-heading" className="voices-heading">
-        Testimonials
+        <FoldText>Testimonials</FoldText>
       </h2>
       <DepthCarousel
         items={testimonials}
@@ -48,14 +48,6 @@ export function Voices() {
           </article>
         )}
       />
-      <div className="voices-actions">
-        <Link className="text-link text-link-primary" href="/contact">
-          Discuss your hardware
-        </Link>
-        <Link className="text-link" href="/workflow">
-          Read the engineering workflow
-        </Link>
-      </div>
     </section>
   );
 }

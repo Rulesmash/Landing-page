@@ -44,7 +44,7 @@ export function SiteEffects() {
         const y1 = spark.y + Math.sin(spark.angle) * distance;
         const x2 = spark.x + Math.cos(spark.angle) * (distance + length);
         const y2 = spark.y + Math.sin(spark.angle) * (distance + length);
-        ctx.strokeStyle = `rgba(198, 40, 32, ${1 - t})`;
+        ctx.strokeStyle = `rgba(54, 106, 253, ${1 - t})`;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(x1, y1);

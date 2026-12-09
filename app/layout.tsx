@@ -10,9 +10,11 @@ import "@fontsource/dseg14-classic/latin-400.css";
 import "./globals.css";
 import { Intro } from "@/components/intro";
 import { SiteEffects } from "@/components/site-effects";
+import { CursorGrid } from "@/components/cursor-grid";
+import { GradualBlur } from "@/components/gradual-blur";
 import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/header";
-import { CONTACT_EMAIL, SITE_URL, STUDIO_NAME, studioDescription } from "@/data/site";
+import { CONTACT_EMAIL, LINKEDIN_URL, SITE_URL, STUDIO_NAME, studioDescription } from "@/data/site";
 
 
 
@@ -57,9 +59,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <template dangerouslySetInnerHTML={{ __html: contract }} />
         <noscript>
-          <style>{`.intro{display:none!important}.brand-mark{opacity:1!important}html{overflow:auto!important}`}</style>
+          <style>{`.intro{display:none!important}.brand-mark,.wordmark{opacity:1!important}html{overflow:auto!important}`}</style>
         </noscript>
         <Intro />
+        <CursorGrid />
         <SiteEffects />
         <div id="page-root">
           <a className="skip" href="#content">
@@ -68,6 +71,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteHeader />
           {children}
         </div>
+        <GradualBlur
+          target="page"
+          position="bottom"
+          height="5rem"
+          strength={2}
+          divCount={6}
+          curve="bezier"
+          exponential
+          hideAtBottom
+          zIndex={35}
+        />
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -75,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             name: STUDIO_NAME,
             url: SITE_URL,
             email: CONTACT_EMAIL,
+            sameAs: [LINKEDIN_URL],
             description: studioDescription,
           }}
         />

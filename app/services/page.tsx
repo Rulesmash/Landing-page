@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/footer";
+import { FoldText } from "@/components/fold-text";
 import { PageFrame } from "@/components/site-sidebar";
 import { offerings, offeringsLead } from "@/data/content";
 
@@ -17,7 +18,9 @@ export default function ServicesPage() {
       <PageFrame>
         <section className="page-block" aria-labelledby="services-heading">
           <div className="shell">
-            <h1 id="services-heading">Services</h1>
+            <h1 id="services-heading">
+              <FoldText trigger="mount">Services</FoldText>
+            </h1>
             <p className="page-note">{offeringsLead}</p>
             <div className="service-list">
               {offerings.map((item) => (
@@ -36,7 +39,7 @@ export default function ServicesPage() {
               <Link className="text-link text-link-primary" href="/contact">
                 Contact the studio
               </Link>
-              <Link className="text-link" href="/practice">
+              <Link className="text-link" href="/workflow">
                 View our workflow
               </Link>
             </div>

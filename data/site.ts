@@ -1,5 +1,6 @@
 export const SITE_URL = "https://nodewise.cc";
 export const CONTACT_EMAIL = "contact@nodewise.cc";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/nodewise-cc";
 export const STUDIO_NAME = "Nodewise";
 
 export const studioDescription =

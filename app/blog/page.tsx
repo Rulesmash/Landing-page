@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/footer";
+import { FoldText } from "@/components/fold-text";
 import { PageFrame } from "@/components/site-sidebar";
 import { JsonLd } from "@/components/json-ld";
 import { formatPostDate, getPosts } from "@/data/posts";
@@ -50,7 +51,9 @@ export default function BlogPage() {
       <PageFrame>
       <section className="page-block" aria-labelledby="blog-heading">
         <div className="shell">
-          <h1 id="blog-heading">Blog</h1>
+          <h1 id="blog-heading">
+            <FoldText trigger="mount">Blog</FoldText>
+          </h1>
           <p className="page-note">
             Studio notes on engineering hardware for manufacture. Further notes are
             published when the work can be described in public.
@@ -71,7 +74,7 @@ export default function BlogPage() {
             next unit the same way.
           </p>
           <p className="essay-links">
-            <Link className="text-link" href="/practice">
+            <Link className="text-link" href="/workflow">
               View our workflow
             </Link>
           </p>

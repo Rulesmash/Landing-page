@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -10,9 +11,8 @@ export type NavLink = {
 };
 
 export const footerLinks: NavLink[] = [
-  { href: "/practice", label: "Our workflow" },
-  { href: "/services", label: "Services" },
   { href: "/workflow", label: "Workflow" },
+  { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
@@ -21,15 +21,15 @@ export const footerLinks: NavLink[] = [
 
 export const headerLinks: NavLink[] = [
   {
-    href: "/practice",
-    label: "Our workflow",
+    href: "/workflow",
+    label: "Workflow",
     items: [
       { href: "/workflow", label: "Engineering workflow" },
-      { href: "/practice#circuit-research", label: "Circuit research" },
-      { href: "/practice#schematic-design", label: "Schematic design" },
-      { href: "/practice#pcb-design", label: "PCB design" },
-      { href: "/practice#enclosure-prototypes", label: "Enclosure prototypes" },
-      { href: "/practice#firmware", label: "Firmware" },
+      { href: "/workflow#circuit-research", label: "Circuit research" },
+      { href: "/workflow#schematic-design", label: "Schematic design" },
+      { href: "/workflow#pcb-design", label: "PCB design" },
+      { href: "/workflow#enclosure-prototypes", label: "Enclosure prototypes" },
+      { href: "/workflow#firmware", label: "Firmware" },
     ],
   },
   {
@@ -69,6 +69,7 @@ export function SiteNav({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const [openSection, setOpenSection] = useState<string | null>(null);
   const menus = className === "header-nav";
   const rail = className === "site-sidebar";
   const links = menus || rail ? headerLinks : footerLinks;
@@ -77,7 +78,7 @@ export function SiteNav({
     return (
       pathname === href ||
       pathname.startsWith(`${href}/`) ||
-      (href === "/practice" && pathname === "/workflow")
+      (href === "/workflow" && pathname === "/practice")
     );
   }
 
@@ -86,12 +87,35 @@ export function SiteNav({
       {links.map((link) => {
         const current = isCurrent(link.href);
         if (rail) {
+          const expanded = openSection === link.href;
           return (
             <div key={link.href} className="side-block">
-              <Link href={link.href} aria-current={current ? "page" : undefined} onClick={onNavigate}>
-                {link.label}
-              </Link>
-              {link.items ? (
+              <div className="side-block-head">
+                <Link href={link.href} aria-current={current ? "page" : undefined} onClick={onNavigate}>
+                  {link.label}
+                </Link>
+                {link.items ? (
+                  <button
+                    type="button"
+                    className="side-toggle"
+                    aria-expanded={expanded}
+                    aria-label={`${expanded ? "Collapse" : "Expand"} ${link.label} menu`}
+                    onClick={() => setOpenSection(expanded ? null : link.href)}
+                  >
+                    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                      <path
+                        d="M5.5 7.5 10 12l4.5-4.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                ) : null}
+              </div>
+              {link.items && expanded ? (
                 <div className="side-sub" role="group" aria-label={link.label}>
                   {link.items.map((item) => (
                     <Link key={item.href} href={item.href} onClick={onNavigate}>

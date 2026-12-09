@@ -50,9 +50,18 @@ export function SiteMenu() {
         type="button"
         aria-expanded={open}
         aria-controls={drawerId}
+        aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((value) => !value)}
       >
-        Menu
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+          />
+        </svg>
       </button>
       <button
         className={open ? "side-scrim is-open" : "side-scrim"}

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { CONTACT_EMAIL, SITE_URL, STUDIO_NAME } from "@/data/site";
 import { formatPostDate, postUrl, type Post } from "@/data/posts";
 import { stages } from "@/data/content";
-import { SegmentPair } from "./segment-pair";
 import { JsonLd } from "./json-ld";
 
 export function PostArticle({ post }: { post: Post }) {
@@ -80,7 +79,7 @@ function WorkflowBody() {
           {stages.map((stage) => (
             <li key={stage.sheet}>
               <a href={`#stage-${stage.sheet}`}>
-                <SegmentPair value={stage.sheet} size="row" lit={stage.sheet === "01"} />
+                <span className="essay-num">{stage.sheet}</span>
                 {stage.title}
               </a>
             </li>
@@ -96,7 +95,7 @@ function WorkflowBody() {
             aria-labelledby={`stage-heading-${stage.sheet}`}
           >
             <h2 id={`stage-heading-${stage.sheet}`}>
-              <SegmentPair value={stage.sheet} size="row" lit={stage.sheet === "01"} />
+              <span className="essay-num">{stage.sheet}</span>
               {stage.title}
             </h2>
             {stage.essay.map((paragraph) => (
