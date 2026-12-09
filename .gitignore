@@ -5,3 +5,5 @@ out
 
 .vercel
 Parts/
+.env*
+!.env.example
