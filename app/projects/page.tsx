@@ -6,7 +6,7 @@ import { PageFrame } from "@/components/site-sidebar";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Portfolio of Nodewise hardware. Surya Suresh keeps the studio on retainer for research and development at Exotic Innovations. Product details stay unpublished.",
+    "Nodewise hardware and firmware portfolio: Solar BMS Smart IoT Tracker, Solar BMS Mini-SCADA React Native App, Industrial Dryer Controller Board, and Exotic Innovations R&D.",
   alternates: { canonical: "/projects" },
 };
 

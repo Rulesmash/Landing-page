@@ -4412,3 +4412,673 @@ h1, h2, h3, .folio-open h1, .folio-copy h2, .page-block h1,
     grid-column: auto;
   }
 }
+
+/* ── Compact project list & pop-in 3D / carousel modal ── */
+
+.folio-list-wrap {
+  margin-top: 2rem;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.folio-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.folio-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.folio-row-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3.4rem 9.5rem minmax(0, 1fr) auto;
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+  padding: 1.35rem 0.75rem;
+  margin: 0 -0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folio-row-btn:hover,
+.folio-row-btn:focus-visible {
+  background: var(--surface);
+  outline: none;
+}
+
+.folio-row-btn:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--led);
+}
+
+.folio-row-index {
+  display: flex;
+  align-items: center;
+}
+
+.folio-row-thumb {
+  position: relative;
+  height: 5.5rem;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  background: #121418;
+  border: 1px solid var(--line);
+}
+
+.folio-thumb-pcb,
+.folio-thumb-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.folio-thumb-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.folio-thumb-snapshot {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 0.2rem;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folio-row-btn:hover .folio-thumb-snapshot {
+  transform: scale(1.06);
+}
+
+.folio-thumb-board {
+  width: 78%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.35rem;
+  background:
+    linear-gradient(155deg, rgba(244, 245, 246, 0.16), transparent 45%),
+    var(--mask, #1d6b45);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.38);
+  position: relative;
+  transform: perspective(360px) rotateX(10deg) rotateY(-14deg);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folio-row-btn:hover .folio-thumb-board {
+  transform: perspective(360px) rotateX(6deg) rotateY(-6deg) scale(1.04);
+}
+
+.folio-thumb-copper {
+  position: absolute;
+  inset: 10%;
+  width: 80%;
+  height: 80%;
+  fill: none;
+  stroke: rgba(244, 245, 246, 0.72);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.folio-thumb-badge {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.35rem;
+  padding: 0.16rem 0.42rem;
+  border-radius: 0.25rem;
+  background: rgba(18, 20, 24, 0.86);
+  color: #f4f5f6;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.folio-row-main {
+  min-width: 0;
+}
+
+.folio-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+}
+
+.folio-row-head h2 {
+  margin: 0;
+  font-size: clamp(1.18rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folio-row-btn:hover .folio-row-head h2 {
+  color: var(--led);
+}
+
+.folio-row-sub {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--subtle);
+}
+
+.folio-row-pitch {
+  margin: 0.38rem 0 0;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 44rem;
+}
+
+.folio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}
+
+.folio-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  background: var(--well);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.folio-row-cta {
+  display: flex;
+  align-items: center;
+}
+
+.folio-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folio-row-btn:hover .folio-cta-pill {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+/* ── Pop-in Modal ── */
+
+.folio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: rgba(23, 25, 30, 0.62);
+  backdrop-filter: blur(6px);
+  animation: folio-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folio-modal {
+  width: min(100%, 72rem);
+  max-height: min(92vh, 56rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 1rem;
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  animation: folio-pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folio-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.35rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.folio-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.folio-modal-title-group h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.folio-modal-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--subtle);
+}
+
+.folio-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.folio-modal-step,
+.folio-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.folio-modal-step:hover,
+.folio-modal-close:hover {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.folio-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: 1.35rem;
+  overflow-y: auto;
+}
+
+.folio-modal-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.folio-modal-stage {
+  position: relative;
+  height: clamp(18rem, 44vh, 26rem);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background:
+    radial-gradient(28rem 16rem at var(--spot-x, 50%) var(--spot-y, 40%), rgba(142, 182, 255, 0.22), transparent 60%),
+    #111318;
+  border: 1px solid rgba(34, 42, 54, 0.22);
+}
+
+.folio-modal-tags {
+  margin-top: 0;
+}
+
+.folio-modal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.folio-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--led);
+}
+
+.folio-modal-pitch {
+  padding: 0.95rem 1.05rem;
+  border-radius: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--led);
+}
+
+.folio-modal-pitch p {
+  margin: 0.35rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.folio-modal-section h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.folio-modal-section p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.folio-modal-section ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.folio-modal-section li {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.folio-modal-outcome {
+  padding: 0.9rem 1.05rem;
+  border-radius: 0.6rem;
+  background: var(--well);
+  border: 1px solid var(--line);
+}
+
+.folio-modal-outcome p {
+  margin: 0.3rem 0 0;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.folio-modal-footer {
+  padding-top: 0.25rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ── 3D GLB Viewer ── */
+
+.glb-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+}
+
+.glb-stage:active {
+  cursor: grabbing;
+}
+
+.glb-bg-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.glb-bg-logo {
+  width: min(64%, 17rem);
+  height: auto;
+  opacity: 0.16;
+  filter: saturate(0.85);
+}
+
+.glb-canvas-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.glb-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: rgba(17, 19, 24, 0.85);
+  color: #f4f5f6;
+  font-size: 0.88rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.glb-spinner {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  border: 2px solid rgba(244, 245, 246, 0.22);
+  border-top-color: var(--led-hero);
+  animation: glb-spin 0.8s linear infinite;
+}
+
+.glb-controls {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.glb-hint {
+  font-size: 0.7rem;
+  color: rgba(244, 245, 246, 0.56);
+  background: rgba(17, 19, 24, 0.42);
+  backdrop-filter: blur(6px);
+  padding: 0.22rem 0.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glb-actions {
+  display: flex;
+  gap: 0.3rem;
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.glb-btn {
+  padding: 0.24rem 0.55rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(17, 19, 24, 0.48);
+  backdrop-filter: blur(6px);
+  color: rgba(244, 245, 246, 0.76);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.glb-btn:hover {
+  background: rgba(17, 19, 24, 0.82);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+
+.glb-btn.is-on {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f4f5f6;
+}
+
+/* ── Modal Image Carousel ── */
+
+.folio-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
+.folio-carousel-figure {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #0e1015;
+}
+
+.folio-carousel-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.folio-carousel-caption {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: 0.25rem;
+  background: rgba(17, 19, 24, 0.82);
+  color: #f4f5f6;
+  font-size: 0.74rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.folio-carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  background: #161920;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.folio-carousel-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.folio-carousel-dots button {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(244, 245, 246, 0.35);
+  cursor: pointer;
+}
+
+.folio-carousel-dots button.is-on {
+  background: var(--led-hero);
+}
+
+.folio-carousel-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.folio-carousel-count {
+  font-size: 0.76rem;
+  color: rgba(244, 245, 246, 0.78);
+  min-width: 2.5rem;
+  text-align: center;
+}
+
+@keyframes glb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes folio-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes folio-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 860px) {
+  .folio-row-btn {
+    grid-template-columns: 3.1rem 6.5rem minmax(0, 1fr);
+    gap: 0.85rem 1rem;
+  }
+
+  .folio-row-cta {
+    grid-column: 3;
+    justify-self: start;
+  }
+
+  .folio-modal-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .folio-row-btn {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .folio-row-thumb {
+    height: 7.5rem;
+  }
+
+  .folio-row-cta {
+    grid-column: auto;
+  }
+}
