@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { folioLead, folioProjects, type FolioProject } from "@/data/projects";
+import { EnclosureViewer } from "./enclosure-viewer";
 import { GlbSnapshot } from "./glb-snapshot";
 import { GlbViewer } from "./glb-viewer";
 import { SegmentPair } from "./segment-pair";
@@ -23,7 +24,15 @@ function MiniBoardPreview({ mask }: { mask: string }) {
   );
 }
 
-function ModalStage({ project }: { project: FolioProject }) {
+function ModalStage({
+  project,
+  viewMode,
+  onChangeMode,
+}: {
+  project: FolioProject;
+  viewMode: "pcb" | "enclosure";
+  onChangeMode: (mode: "pcb" | "enclosure") => void;
+}) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState(0);
   const [tilt, setTilt] = useState({ x: 8, y: -18 });
@@ -52,9 +61,38 @@ function ModalStage({ project }: { project: FolioProject }) {
   }
 
   if (project.stage === "glb" && project.glbSrc) {
+    const hasEnclosure = Boolean(project.enclosureGlbSrc);
+    const showEnclosure = hasEnclosure && viewMode === "enclosure";
+
     return (
       <div className="folio-modal-stage">
-        <GlbViewer src={project.glbSrc} title={project.title} />
+        {hasEnclosure ? (
+          <div className="folio-stage-tabs" role="tablist" aria-label="3D model view">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!showEnclosure}
+              className={`glb-btn ${!showEnclosure ? "is-on" : ""}`}
+              onClick={() => onChangeMode("pcb")}
+            >
+              Bare PCB
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={showEnclosure}
+              className={`glb-btn ${showEnclosure ? "is-on" : ""}`}
+              onClick={() => onChangeMode("enclosure")}
+            >
+              With Enclosure
+            </button>
+          </div>
+        ) : null}
+        {showEnclosure && project.enclosureGlbSrc ? (
+          <EnclosureViewer src={project.enclosureGlbSrc} title={project.title} />
+        ) : (
+          <GlbViewer src={project.glbSrc} title={project.title} />
+        )}
       </div>
     );
   }
@@ -139,6 +177,7 @@ function ModalStage({ project }: { project: FolioProject }) {
 
 export function Portfolio() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<"pcb" | "enclosure">("pcb");
   const selectedIndex = selectedSlug
     ? folioProjects.findIndex((p) => p.slug === selectedSlug)
     : -1;
@@ -161,13 +200,15 @@ export function Portfolio() {
     };
   }, [selectedProject]);
 
-  function openProject(slug: string) {
+  function openProject(slug: string, mode: "pcb" | "enclosure" = "pcb") {
+    setViewMode(mode);
     setSelectedSlug(slug);
   }
 
   function stepProject(delta: number) {
     if (selectedIndex < 0) return;
     const nextIdx = (selectedIndex + delta + folioProjects.length) % folioProjects.length;
+    setViewMode("pcb");
     setSelectedSlug(folioProjects[nextIdx].slug);
   }
 
@@ -195,12 +236,9 @@ export function Portfolio() {
                 id={project.slug}
                 className="folio-row"
               >
-                <button
-                  type="button"
+                <div
                   className="folio-row-btn"
-                  onClick={() => openProject(project.slug)}
-                  aria-label={`Open ${project.title} details`}
-                  data-cursor-label={`${actionLabel}: ${project.title}`}
+                  onClick={() => openProject(project.slug, "pcb")}
                 >
                   <div className="folio-row-index">
                     <SegmentPair value={num} size="row" lit={!project.placeholder} />
@@ -245,11 +283,32 @@ export function Portfolio() {
                   </div>
 
                   <div className="folio-row-cta">
-                    <span className="folio-cta-pill">
+                    {project.enclosureGlbSrc ? (
+                      <button
+                        type="button"
+                        className="folio-cta-pill folio-cta-enclosure"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openProject(project.slug, "enclosure");
+                        }}
+                        aria-label={`View ${project.title} with enclosure`}
+                      >
+                        View Enclosure <span aria-hidden="true">→</span>
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      className="folio-cta-pill"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openProject(project.slug, "pcb");
+                      }}
+                      aria-label={`Open ${project.title} details`}
+                    >
                       {actionLabel} <span aria-hidden="true">→</span>
-                    </span>
+                    </button>
                   </div>
-                </button>
+                </div>
               </article>
             );
           })}
@@ -312,7 +371,11 @@ export function Portfolio() {
 
             <div className="folio-modal-body">
               <div className="folio-modal-visual">
-                <ModalStage project={selectedProject} />
+                <ModalStage
+                  project={selectedProject}
+                  viewMode={viewMode}
+                  onChangeMode={setViewMode}
+                />
                 <div className="folio-tags folio-modal-tags">
                   {selectedProject.tags.map((tag) => (
                     <span key={tag} className="folio-tag">

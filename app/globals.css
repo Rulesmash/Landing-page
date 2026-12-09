@@ -4677,7 +4677,10 @@ h1, h2, h3, .folio-open h1, .folio-copy h2, .page-block h1,
 
 .folio-row-cta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
 }
 
 .folio-cta-pill {
@@ -4689,16 +4692,52 @@ h1, h2, h3, .folio-open h1, .folio-copy h2, .page-block h1,
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink);
+  font: inherit;
   font-size: 0.86rem;
   font-weight: 500;
   white-space: nowrap;
+  cursor: pointer;
   transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.folio-row-btn:hover .folio-cta-pill {
+.folio-cta-pill:hover,
+.folio-cta-pill:focus-visible {
   background: var(--ink);
   color: var(--surface);
   border-color: var(--ink);
+  outline: none;
+}
+
+.folio-cta-enclosure {
+  border-color: rgba(198, 40, 32, 0.45);
+  color: var(--led);
+}
+
+.folio-cta-enclosure:hover,
+.folio-cta-enclosure:focus-visible {
+  background: var(--led);
+  color: #ffffff;
+  border-color: var(--led);
+}
+
+.folio-stage-tabs {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  z-index: 4;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.glb-btn-explode {
+  border-color: rgba(255, 77, 66, 0.55);
+  color: #ffffff;
+}
+
+.glb-btn-explode.is-on {
+  background: var(--led);
+  border-color: var(--led);
+  color: #ffffff;
 }
 
 /* ── Pop-in Modal ── */

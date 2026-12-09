@@ -25,6 +25,7 @@ export type FolioProject = {
   stage: "glb" | "slides" | "board";
   mask: string;
   glbSrc?: string;
+  enclosureGlbSrc?: string;
   frames?: FolioFrame[];
   sections?: FolioSection[];
   outcome?: string;
@@ -47,6 +48,7 @@ export const folioProjects: FolioProject[] = [
     stage: "glb",
     mask: "#1d6b45",
     glbSrc: "/projects/solar-bms-tracker.glb",
+    enclosureGlbSrc: "/models/Enclosure_Assembly_draco.glb",
     sections: [
       {
         heading: "Key Technical Decisions",
