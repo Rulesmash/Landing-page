@@ -11,6 +11,7 @@ import "./globals.css";
 import { Intro } from "@/components/intro";
 import { SiteEffects } from "@/components/site-effects";
 import { TargetCursor } from "@/components/target-cursor";
+import { ContactBubble } from "@/components/contact-bubble";
 import { CursorGrid } from "@/components/cursor-grid";
 import { GradualBlur } from "@/components/gradual-blur";
 import { JsonLd } from "@/components/json-ld";
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CursorGrid />
         <SiteEffects />
         <TargetCursor hideDefaultCursor hoverDuration={0.18} />
+        <ContactBubble />
         <div id="page-root">
           <a className="skip" href="#content">
             Skip to content

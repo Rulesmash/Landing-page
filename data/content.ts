@@ -179,6 +179,7 @@ export const services = [
     detail: "Component selection, architecture trade-offs, and electrical validation before layout begins.",
     image: "/capabilities/circuit-research.jpg",
     imageAlt: "Microcontroller IC, precision SMD components, and oscilloscope probe for circuit research",
+    href: "/services#product-testing",
   },
   {
     id: "schematic-design",
@@ -186,6 +187,7 @@ export const services = [
     detail: "Complete circuit schematics with verified part values, power budgets, and clear interface documentation.",
     image: "/capabilities/schematic-design.jpg",
     imageAlt: "Clean electronic schematic diagram with IC pinouts and routing traces",
+    href: "/services#schematic-development",
   },
   {
     id: "pcb-design",
@@ -193,6 +195,7 @@ export const services = [
     detail: "Multi-layer board layout optimized for signal integrity, thermal performance, and clean fabrication.",
     image: "/capabilities/pcb-design.jpg",
     imageAlt: "Isometric multi-layer printed circuit board with royal blue solder mask and copper planes",
+    href: "/services#pcb-design",
   },
   {
     id: "enclosure-prototypes",
@@ -200,6 +203,7 @@ export const services = [
     detail: "3D-printed and CNC-ready enclosures designed for exact PCB fit, fasteners, and real-world durability.",
     image: "/capabilities/enclosure-prototypes.jpg",
     imageAlt: "Exploded two-part machined hardware enclosure prototype with fasteners",
+    href: "/services#end-to-end-product-design",
   },
   {
     id: "firmware",
@@ -207,6 +211,7 @@ export const services = [
     detail: "Embedded software written for your exact hardware pinout, peripherals, and production test needs.",
     image: "/capabilities/firmware.jpg",
     imageAlt: "Microcontroller chip with glowing royal-blue and cyan data lines",
+    href: "/services#firmware-development",
   },
 ];
 
@@ -220,31 +225,91 @@ export const offerings = [
     id: "pcb-design",
     title: "PCB design",
     detail: "Multi-layer board layout, stackup, and fabrication files ready for assembly.",
+    image: "/capabilities/pcb-design.jpg",
+    imageAlt: "Multi-layer PCB layout and routed copper traces",
+    elaborated:
+      "Controlled-impedance multi-layer layouts, high-voltage isolation boundaries, thermal copper pours, and clean component placement built around your target fab house tolerances (JLCPCB, LionCircuits, PCB Power, or European/US fabs).",
+    deliverables: [
+      "2-layer to 8+ layer PCB layout with DRC clearance verification",
+      "Gerber X2 / ODB++ fabrication files and drill maps",
+      "Pick-and-place (CPL) and assembly drawings",
+      "Cleaned BOM with domestic and global alternate parts",
+    ],
   },
   {
     id: "schematic-development",
     title: "Schematic development",
     detail: "Verified circuit schematics, component selection, and power architecture.",
+    image: "/capabilities/schematic-design.jpg",
+    imageAlt: "Circuit schematic engineering and component selection",
+    elaborated:
+      "Full electrical architecture from block diagram to production schematic. Every power rail, analog front-end, protection stage, and bus pull-up is sized for real component tolerances, availability, and thermal margins.",
+    deliverables: [
+      "Hierarchical, ERC-verified circuit schematics",
+      "Power budget, regulator sizing, and protection circuits",
+      "Component sourcing and lifecycle verification",
+      "Netlists and pinout documentation for firmware teams",
+    ],
   },
   {
     id: "end-to-end-product-design",
     title: "End to end product design",
     detail: "Complete hardware development from initial circuit concept to a factory-ready product.",
+    image: "/capabilities/enclosure-prototypes.jpg",
+    imageAlt: "Custom hardware enclosure and assembled product prototype",
+    elaborated:
+      "Single-team ownership from early proof-of-concept through schematic capture, PCB layout, custom 3D-printable or injection-mold-ready enclosures, embedded firmware, and pilot assembly handoff.",
+    deliverables: [
+      "Complete electrical + mechanical CAD package (STEP / STL)",
+      "Working bench prototypes and enclosure fit validation",
+      "Embedded firmware and bring-up software",
+      "Factory-ready manufacturing and assembly documentation",
+    ],
   },
   {
     id: "product-testing",
     title: "Product testing",
     detail: "Bench validation, power-on bring-up, and functional test procedures against your requirements.",
+    image: "/capabilities/circuit-research.jpg",
+    imageAlt: "Oscilloscope probe and bench hardware validation setup",
+    elaborated:
+      "Structured power-on bring-up, rail ripple and thermal profiling, communication bus verification, and repeatable production test fixtures so every assembled unit is checked before shipping.",
+    deliverables: [
+      "Initial board bring-up and rail/thermal test report",
+      "Protocol, sensor, and load stress verification",
+      "Bug diagnosis and hardware revision patch notes",
+      "Repeatable pass/fail test procedure for assembly lines",
+    ],
   },
   {
     id: "firmware-development",
     title: "Firmware development",
     detail: "Reliable embedded firmware tailored to your microcontroller, sensors, and interfaces.",
+    image: "/capabilities/firmware.jpg",
+    imageAlt: "Embedded microcontroller firmware development and debugging",
+    elaborated:
+      "Bare-metal C/C++, FreeRTOS, ESP-IDF, STM32, and AVR firmware engineered for deterministic timing, low-power sleep budgets, field OTA updates, and local/cloud telemetry over UART, I2C, SPI, BLE, Wi-Fi, or WebSockets.",
+    deliverables: [
+      "Production microcontroller firmware and driver layer",
+      "Board bring-up utilities and hardware self-tests",
+      "Telemetry, WebSocket, or BLE/MQTT control interfaces",
+      "Flashing guide and maintainable source repository",
+    ],
   },
   {
     id: "nda",
     title: "NDA",
-    detail: "Strict confidentiality from day one—all projects and IP can be protected under a mutual NDA.",
+    detail: "Strict confidentiality from day one. All projects and IP can be protected under a mutual NDA.",
+    image: "/capabilities/nda.jpg",
+    imageAlt: "Confidential hardware documentation and sealed prototype under NDA",
+    elaborated:
+      "We work under mutual non-disclosure agreements from the very first call. Your schematics, BOMs, firmware repositories, and unreleased product roadmaps stay strictly confidential and remain 100% your intellectual property.",
+    deliverables: [
+      "Mutual NDA executed prior to sharing technical files",
+      "Isolated project repositories and restricted asset handling",
+      "Full IP and source-file ownership upon handover",
+      "Option to keep client name and hardware unpublished",
+    ],
   },
 ];
 

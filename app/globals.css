@@ -2173,6 +2173,13 @@ main, .work, .voices, .page-block {
   filter: none;
 }
 
+@media (hover: none), (pointer: coarse) {
+  .tool-logo-color {
+    opacity: 1;
+    filter: none;
+  }
+}
+
 .logo-loop {
   overflow: hidden;
   width: 100%;
@@ -3379,6 +3386,7 @@ main, .work, .voices, .page-block {
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: 0 10px 24px rgba(23, 25, 30, 0.08);
   transition: border-color 180ms ease, box-shadow 180ms ease;
   will-change: transform, opacity;
@@ -4738,6 +4746,251 @@ h1, h2, h3, .folio-open h1, .folio-copy h2, .page-block h1,
   background: var(--led);
   border-color: var(--led);
   color: #ffffff;
+}
+
+/* ── Services Cards ── */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  scroll-margin-top: calc(var(--header) + 1.5rem);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbit-center-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--led);
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.orbit-center-link:hover,
+.orbit-center-link:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.service-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 36px rgba(23, 25, 30, 0.06);
+}
+
+.service-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #14161b;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.service-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card:hover .service-card-media img {
+  transform: scale(1.03);
+}
+
+.service-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 1.35rem 1.4rem 1.45rem;
+}
+
+.service-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.service-card-head h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.service-card-summary {
+  margin: 0.7rem 0 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.service-card-elaborated {
+  margin: 0.55rem 0 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.service-card-deliverables {
+  margin: 0.95rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.service-card-deliverables li {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--subtle);
+}
+
+.service-card-actions {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.service-card-btn {
+  width: 100%;
+}
+
+@media (max-width: 820px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Floating Contact CTA Bubble ── */
+
+.contact-bubble-wrap {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.contact-bubble-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--ink);
+  color: #f4f5f6;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(23, 25, 30, 0.22);
+  transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+
+.contact-bubble-trigger:hover,
+.contact-bubble-trigger:focus-visible,
+.contact-bubble-trigger.is-open {
+  background: var(--led);
+  border-color: var(--led);
+  color: #ffffff;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.contact-bubble-panel {
+  width: min(18.5rem, calc(100vw - 2rem));
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  box-shadow: 0 18px 40px rgba(23, 25, 30, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  animation: folio-pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-bubble-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.contact-bubble-item:hover,
+.contact-bubble-item:focus-visible {
+  border-color: var(--ink);
+  background: var(--well);
+  outline: none;
+}
+
+.contact-bubble-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.4rem;
+  background: var(--well);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.contact-bubble-item.is-whatsapp .contact-bubble-icon {
+  background: rgba(37, 211, 102, 0.14);
+  color: #15803d;
+}
+
+.contact-bubble-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-bubble-meta strong {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.contact-bubble-role {
+  font-weight: 400;
+  color: var(--subtle);
+  font-size: 0.76rem;
+}
+
+.contact-bubble-meta > span {
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ── Pop-in Modal ── */

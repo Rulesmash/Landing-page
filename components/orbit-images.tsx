@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import gsap from "gsap";
 
 export type OrbitItem = {
   id: string;
@@ -8,6 +11,7 @@ export type OrbitItem = {
   detail: string;
   image: string;
   imageAlt: string;
+  href?: string;
 };
 
 export type OrbitImagesProps = {
@@ -37,6 +41,7 @@ export function OrbitImages({
   showPath = true,
   className = "",
 }: OrbitImagesProps) {
+  const router = useRouter();
   const count = items.length;
   const [activeIndex, setActiveIndex] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -49,6 +54,10 @@ export function OrbitImages({
   const angleRef = useRef(0);
   const targetSnapRef = useRef<number | null>(null);
   const lastActiveRef = useRef(0);
+  const redirectingRef = useRef(false);
+  const zoomingIndexRef = useRef<number | null>(null);
+  const zoomPopRef = useRef({ boost: 0, fade: 1 });
+  const lastTapRef = useRef<{ index: number; time: number }>({ index: -1, time: 0 });
 
   const selectItem = useCallback(
     (index: number) => {
@@ -61,6 +70,37 @@ export function OrbitImages({
       lastActiveRef.current = index;
     },
     [count],
+  );
+
+  const navigateWithZoom = useCallback(
+    (href?: string, index?: number) => {
+      if (!href || redirectingRef.current) return;
+      redirectingRef.current = true;
+      const targetIndex = typeof index === "number" ? index : activeIndex;
+      selectItem(targetIndex);
+
+      const reduce =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduce) {
+        router.push(href);
+        return;
+      }
+
+      zoomingIndexRef.current = targetIndex;
+      zoomPopRef.current = { boost: 0, fade: 1 };
+      gsap.to(zoomPopRef.current, {
+        boost: 0.28,
+        fade: 0.25,
+        duration: 0.22,
+        ease: "power2.out",
+        onComplete: () => {
+          router.push(href);
+        },
+      });
+    },
+    [activeIndex, router, selectItem],
   );
 
   useEffect(() => {
@@ -110,9 +150,10 @@ export function OrbitImages({
         const depth = Math.sin(theta); // -1 (back) to +1 (front)
         const x = cx + rx * Math.cos(theta);
         const y = cy + ry * depth;
-        const scale = 0.72 + ((depth + 1) / 2) * 0.38;
-        const opacity = 0.52 + ((depth + 1) / 2) * 0.48;
-        const zIndex = Math.round((depth + 1) * 20) + 5;
+        const isZooming = zoomingIndexRef.current === index;
+        const scale = 0.72 + ((depth + 1) / 2) * 0.38 + (isZooming ? zoomPopRef.current.boost : 0);
+        const opacity = (0.52 + ((depth + 1) / 2) * 0.48) * (isZooming ? zoomPopRef.current.fade : 1);
+        const zIndex = isZooming ? 99 : Math.round((depth + 1) * 20) + 5;
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
@@ -199,6 +240,18 @@ export function OrbitImages({
           </span>
           <h2 className="orbit-center-title">{activeItem.title}</h2>
           <p className="orbit-center-detail">{activeItem.detail}</p>
+          {activeItem.href ? (
+            <Link
+              className="orbit-center-link"
+              href={activeItem.href}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateWithZoom(activeItem.href, activeIndex);
+              }}
+            >
+              View service →
+            </Link>
+          ) : null}
         </div>
 
         {items.map((item, index) => {
@@ -213,7 +266,19 @@ export function OrbitImages({
               className={isActive ? "orbit-node is-active" : "orbit-node"}
               aria-label={`${item.title}: ${item.detail}`}
               aria-pressed={isActive}
-              onClick={() => selectItem(index)}
+              onClick={() => {
+                const now = performance.now();
+                const isDoubleTap =
+                  lastTapRef.current.index === index &&
+                  now - lastTapRef.current.time < 360;
+                if (isDoubleTap) {
+                  lastTapRef.current = { index: -1, time: 0 };
+                  navigateWithZoom(item.href, index);
+                  return;
+                }
+                lastTapRef.current = { index, time: now };
+                selectItem(index);
+              }}
             >
               <img src={item.image} alt={item.imageAlt} width={84} height={84} />
               <span className="orbit-node-label">{item.title}</span>

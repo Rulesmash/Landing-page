@@ -188,6 +188,13 @@
   opacity: 1;
 }
 
+@media (hover: none), (pointer: coarse) {
+  .logoloop[data-muted] .logoloop__content {
+    filter: none;
+    opacity: 1;
+  }
+}
+
 .logoloop__item[data-color]:hover .logoloop__content,
 .logoloop__item[data-color]:focus-within .logoloop__content,
 .logoloop__item[data-color][data-active] .logoloop__content {
