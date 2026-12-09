@@ -1,6 +1,0 @@
-{
-  "id": "comp-register",
-  "approved": false,
-  "prompt": "Mobile-first Nodewise landing as a 2x3 7-segment stage register with one amber active cell, instrument panel copy, mode-button footer.",
-  "world": "signals-instruments-seven-segment-alarm-clock"
-}

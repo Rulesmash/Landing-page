@@ -74,15 +74,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const contract = `<!--
-THESIS: Architectural hardware studio in warm stone light grey (#F0EFEC). Locked hero plates lead into a cohesive light-stone system for process, services, projects, blog, and direct FormSubmit inquiry.
-OWN-WORLD: Warm stone #F0EFEC, elevated stone #F7F6F3, deep ink #17191E, muted slate #4B525D, signal crimson #C62820, deep bronze #9A5B00. DSEG14 wordmark, CSS seven-segment digits, Fira Sans body, borderless header nav.
-STORY: A founder understands Nodewise engineers custom hardware so a manufacturer can build the next unit the same way, explores services, and sends project or custom requirements via /contact.
-FIRST VIEWPORT: Existing hero plates and light-stone tools marquee. Minimal borderless header with dropdowns and Contact link; phones use a Menu drawer.
-FORM: Warm-stone hardware studio with dedicated /contact FormSubmit inquiry page.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
--->`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
@@ -90,7 +81,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" as="image" href="/process/pcb-poster.jpg" fetchPriority="high" />
       </head>
       <body>
-        <template dangerouslySetInnerHTML={{ __html: contract }} />
         <noscript>
           <style>{`.intro{display:none!important}.brand-mark,.wordmark{opacity:1!important}html{overflow:auto!important}`}</style>
         </noscript>
