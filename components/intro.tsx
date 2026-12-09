@@ -276,9 +276,6 @@ export function Intro() {
   return (
     <div className="intro">
       <div className="intro-backdrop" ref={backdropRef}>
-        <button type="button" className="skip-intro" onClick={() => flyRef.current()}>
-          Skip introduction
-        </button>
         <div className="intro-stage">
           <canvas ref={canvasRef} aria-hidden="true" />
           <div ref={wordRef} className="intro-wordmark" aria-hidden="true">
