@@ -80,7 +80,7 @@ export default function Page() {
                 </Link>
               </div>
               <div className="home-overview-quote">
-                <Link className="text-link home-quote-btn" href="/contact">
+                <Link className="text-link home-quote-btn" href="/contact?quote=1">
                   Request instant quote
                 </Link>
               </div>
