@@ -8,6 +8,8 @@ import { CONTACT_EMAIL } from "@/data/site";
 import { SegmentPair } from "./segment-pair";
 
 const CUSTOM_OPTION_ID = "custom-requirements";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 
 type ServiceOption = {
   id: string;
@@ -156,37 +158,53 @@ export function ContactForm() {
     if (status.kind === "submitting") return;
     setStatus({ kind: "submitting" });
 
+    if (!WEB3FORMS_KEY) {
+      const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+        payloadData.subjectVal,
+      )}&body=${encodeURIComponent(
+        `Name: ${payloadData.nameVal}\nEmail: ${payloadData.emailVal}\nCompany/Project: ${payloadData.companyVal}\nServices: ${payloadData.servicesVal}\n\n${payloadData.messageVal}`,
+      )}`;
+      window.location.href = mailtoHref;
+      setQuoteOpen(false);
+      setStatus({
+        kind: "success",
+        message: `Your inquiry has been prepared for ${CONTACT_EMAIL}.`,
+      });
+      return;
+    }
+
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: payloadData.subjectVal,
+          from_name: payloadData.nameVal,
           name: payloadData.nameVal,
           email: payloadData.emailVal,
+          replyto: payloadData.emailVal,
           company: payloadData.companyVal || "Not provided",
           services: payloadData.servicesVal || "Not specified",
           custom_requirements: payloadData.customVal,
           message: payloadData.messageVal,
-          _subject: payloadData.subjectVal,
-          _template: "table",
-          _honey: honey,
+          botcheck: honey,
         }),
       });
 
       const payload = (await response.json().catch(() => null)) as
-        | { success?: boolean | string; message?: string }
+        | { success?: boolean }
         | null;
-      const ok =
-        response.ok && (payload?.success === true || payload?.success === "true");
+      const ok = response.ok && payload?.success === true;
 
       if (ok) {
         setQuoteOpen(false);
         setStatus({
           kind: "success",
-          message: `Your inquiry has been auto-filled and sent to ${CONTACT_EMAIL}.`,
+          message: `Your inquiry has been sent to ${CONTACT_EMAIL}.`,
         });
         return;
       }
@@ -363,15 +381,11 @@ export function ContactForm() {
 
       <form
         className="contact-form"
-        action={`https://formsubmit.co/${CONTACT_EMAIL}`}
-        method="POST"
         onSubmit={handleSubmit}
       >
-        <input type="hidden" name="_subject" value={subject} />
-        <input type="hidden" name="_template" value="table" />
         <input
           type="text"
-          name="_honey"
+          name="botcheck"
           value={honey}
           onChange={(event) => setHoney(event.target.value)}
           className="visually-hidden"
