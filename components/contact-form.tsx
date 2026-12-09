@@ -193,14 +193,12 @@ export function ContactForm() {
 
       setStatus({
         kind: "error",
-        message:
-          payload?.message ||
-          `Unable to send through FormSubmit right now. Write directly to ${CONTACT_EMAIL}.`,
+        message: `Unable to send right now. Please write directly to ${CONTACT_EMAIL} or reach out via WhatsApp.`,
       });
     } catch {
       setStatus({
         kind: "error",
-        message: `Network error while sending. Write directly to ${CONTACT_EMAIL}.`,
+        message: `Unable to send right now. Please write directly to ${CONTACT_EMAIL} or reach out via WhatsApp.`,
       });
     }
   }
