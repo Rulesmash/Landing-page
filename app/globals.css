@@ -3275,6 +3275,16 @@ main, .work, .voices, .page-block {
   margin-top: 0;
 }
 
+.home-overview-quote {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+.home-quote-btn {
+  margin-top: 0;
+}
+
 .home-capabilities {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));

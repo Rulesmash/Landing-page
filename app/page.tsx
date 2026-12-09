@@ -79,6 +79,11 @@ export default function Page() {
                   Explore our workflow
                 </Link>
               </div>
+              <div className="home-overview-quote">
+                <Link className="text-link home-quote-btn" href="/contact">
+                  Request instant quote
+                </Link>
+              </div>
             </div>
             <OrbitImages items={services} />
           </div>
