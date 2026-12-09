@@ -159,16 +159,9 @@ export function ContactForm() {
     setStatus({ kind: "submitting" });
 
     if (!WEB3FORMS_KEY) {
-      const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        payloadData.subjectVal,
-      )}&body=${encodeURIComponent(
-        `Name: ${payloadData.nameVal}\nEmail: ${payloadData.emailVal}\nCompany/Project: ${payloadData.companyVal}\nServices: ${payloadData.servicesVal}\n\n${payloadData.messageVal}`,
-      )}`;
-      window.location.href = mailtoHref;
-      setQuoteOpen(false);
       setStatus({
-        kind: "success",
-        message: `Your inquiry has been prepared for ${CONTACT_EMAIL}.`,
+        kind: "error",
+        message: `Direct form delivery is not configured on this deployment yet. Please write to ${CONTACT_EMAIL} or message us on WhatsApp.`,
       });
       return;
     }
