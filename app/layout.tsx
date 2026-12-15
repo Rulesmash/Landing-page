@@ -87,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Intro />
         <CursorGrid />
         <SiteEffects />
-        <TargetCursor hideDefaultCursor hoverDuration={0.18} />
+        <TargetCursor hoverDuration={0.16} />
         <ContactBubble />
         <div id="page-root">
           <a className="skip" href="#content">

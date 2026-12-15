@@ -5768,14 +5768,7 @@ h1, h2, h3, .folio-open h1, .folio-copy h2, .page-block h1,
   }
 }
 
-/* ── Global Target Cursor (React Bits style) ── */
-
-@media (hover: hover) and (pointer: fine) {
-  html.has-target-cursor,
-  html.has-target-cursor * {
-    cursor: none !important;
-  }
-}
+/* ── Hover Bounding Box (Desktop Only) ── */
 
 @media (hover: none), (pointer: coarse) {
   .target-cursor-wrapper {
@@ -5792,18 +5785,7 @@ h1, h2, h3, .folio-open h1, .folio-copy h2, .page-block h1,
   pointer-events: none;
   z-index: 9999;
   mix-blend-mode: difference;
-  will-change: transform;
-}
-
-.target-cursor-dot {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ffffff;
-  transform: translate(-50%, -50%);
+  will-change: opacity;
 }
 
 .target-cursor-corner {
