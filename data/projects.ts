@@ -11,8 +11,11 @@ export type FolioSection = {
   items: string[];
 };
 
+export type ProjectStudio = "hardware" | "software" | "hybrid";
+
 export type FolioProject = {
   slug: string;
+  studio: ProjectStudio;
   title: string;
   subtitle: string;
   summary: string;
@@ -32,11 +35,15 @@ export type FolioProject = {
 };
 
 export const folioLead =
-  "Hardware designs, embedded firmware, and industrial control boards built for local manufacturing and field reliability.";
+  "Hardware designs, embedded firmware, business software systems, and industrial control platforms built for reliability and clean ownership.";
+
+export const softwareFolioLead =
+  "Connected IoT control apps, custom ERP & CRM platforms, and AI workflow automation built for real operational use.";
 
 export const folioProjects: FolioProject[] = [
   {
     slug: "solar-bms-iot-tracker",
+    studio: "hardware",
     title: "Solar BMS Smart IoT Tracker",
     subtitle: "Kerala IoT / BMS Board (V3 / PCB2)",
     summary: "2-Layer Fab-Ready PCB, TI BQ7693003 + ESP32-WROOM-32E-N4",
@@ -76,6 +83,7 @@ export const folioProjects: FolioProject[] = [
   },
   {
     slug: "solar-bms-iot-firmware",
+    studio: "hybrid",
     title: "Solar BMS IoT (Firmware & Mini SCADA)",
     subtitle: "React Native Control App, WebSocket Telemetry",
     summary: "React Native (started in Kotlin), Live WebSocket SCADA",
@@ -127,6 +135,7 @@ export const folioProjects: FolioProject[] = [
   },
   {
     slug: "industrial-dryer-controller",
+    studio: "hardware",
     title: "Industrial Dryer Controller Board",
     subtitle: "Commercial Food Dryer: Hardware Architecture & PCB",
     summary: "ATmega328P-PU (DIP-28), 230V AC Isolated, 100% Through-Hole",
@@ -154,6 +163,7 @@ export const folioProjects: FolioProject[] = [
   },
   {
     slug: "exotic-innovations",
+    studio: "hardware",
     title: "Exotic Innovations",
     subtitle: "Retainer: Surya Suresh",
     summary: "Ongoing R&D Retainer, Confidential Hardware",
@@ -174,5 +184,138 @@ export const folioProjects: FolioProject[] = [
       },
     ],
     outcome: "Ongoing hardware architecture, schematic capture, and prototype testing under NDA.",
+  },
+  {
+    slug: "custom-erp-operations-platform",
+    studio: "software",
+    title: "Custom ERP & Operations Platform",
+    subtitle: "Architecture Reference: Inventory, Production & Order Control",
+    summary: "Next.js, PostgreSQL, Role-Based Ops & Automated Ledger",
+    pitch:
+      "Unified operational system replacing fragmented spreadsheets across warehouse stock, production batches, and vendor purchase orders.",
+    body: "Representative business software architecture engineered to centralize inventory, BOM allocation, purchase orders, and dispatch checks into one role-scoped web platform with full database and source ownership.",
+    tags: ["Next.js", "PostgreSQL", "ERP Architecture", "Role Access"],
+    badge: "ERP Preview",
+    placeholder: true,
+    stage: "slides",
+    mask: "#1a3f8a",
+    frames: [
+      {
+        src: "/software/projects/erp-operations-ui.svg",
+        poster: null,
+        kind: "image",
+        alt: "Custom ERP operations platform architecture preview showing inventory, batch tracking, and order ledger",
+        caption: "Representative ERP architecture preview (drop live screenshots to replace)",
+      },
+    ],
+    sections: [
+      {
+        heading: "System Scope & Capabilities",
+        items: [
+          "Single-source inventory ledger tracking raw materials, reserved stock, and finished assemblies across stages.",
+          "Automated low-stock alerts, purchase order generation, and supplier delivery reconciliation.",
+          "Granular operator, supervisor, and finance permissions with immutable audit trails.",
+          "Clean CSV/Excel legacy data import and automated accounting exports.",
+        ],
+      },
+      {
+        heading: "Deliverables",
+        items: [
+          "Normalized PostgreSQL schema and typed API layer.",
+          "Responsive operations console and admin reporting views.",
+          "Deployment configuration, backups, and full source code handoff.",
+        ],
+      },
+    ],
+    outcome:
+      "Eliminates manual spreadsheet reconciliation and gives operations teams real-time stock and margin visibility.",
+  },
+  {
+    slug: "crm-customer-pipeline-system",
+    studio: "software",
+    title: "CRM & Customer Pipeline Platform",
+    subtitle: "Architecture Reference: Sales, Support & SLA Visibility",
+    summary: "Custom Pipelines, Email/Messaging Sync & Reporting",
+    pitch:
+      "Bespoke CRM and customer lifecycle workspace connecting inbound inquiries, quotes, support tickets, and follow-up automations.",
+    body: "Representative customer platform built so sales and support teams work from one shared timeline — syncing emails, messaging notifications, quote status, and account ownership without off-the-shelf seat bloat.",
+    tags: ["React", "Supabase", "Webhooks", "Pipeline CRM"],
+    badge: "CRM Preview",
+    placeholder: true,
+    stage: "slides",
+    mask: "#2558f5",
+    frames: [
+      {
+        src: "/software/projects/crm-pipeline-ui.svg",
+        poster: null,
+        kind: "image",
+        alt: "CRM customer pipeline architecture preview showing deal stages, SLA timers, and account health",
+        caption: "Representative CRM architecture preview",
+      },
+    ],
+    sections: [
+      {
+        heading: "System Scope & Capabilities",
+        items: [
+          "Custom pipeline stages mapped to actual quoting, scoping, and delivery milestones.",
+          "Two-way email and messaging triggers for follow-ups, quote reminders, and ticket escalations.",
+          "Executive conversion, response-time, and account revenue dashboards.",
+        ],
+      },
+      {
+        heading: "Deliverables",
+        items: [
+          "Custom CRM web application with role-based team workspaces.",
+          "Automated webhook integrations for inbound forms and billing events.",
+          "Full repository handover and administrator guide.",
+        ],
+      },
+    ],
+    outcome:
+      "Shorter response cycles and clear visibility across every active lead and customer account.",
+  },
+  {
+    slug: "ai-document-workflow-engine",
+    studio: "software",
+    title: "AI Document & Workflow Engine",
+    subtitle: "Architecture Reference: Extraction, Classification & Automation",
+    summary: "Gemini / Mistral Pipelines, Structured JSON & Human Review",
+    pitch:
+      "Automated intake pipeline that parses invoices, technical specs, and support threads directly into ERP and CRM records.",
+    body: "Representative AI integration and business automation architecture combining schema-validated LLM extraction, grounded internal retrieval, and deterministic workflow routing with human approval gates for low-confidence items.",
+    tags: ["Gemini", "Mistral", "RAG", "n8n / Workers"],
+    badge: "AI Preview",
+    placeholder: true,
+    stage: "slides",
+    mask: "#15adfa",
+    frames: [
+      {
+        src: "/software/projects/ai-workflow-ui.svg",
+        poster: null,
+        kind: "image",
+        alt: "AI document extraction and workflow automation architecture diagram",
+        caption: "Representative AI workflow architecture preview",
+      },
+    ],
+    sections: [
+      {
+        heading: "System Scope & Capabilities",
+        items: [
+          "Extracts line items, quantities, vendor codes, and dates from incoming PDFs into validated JSON.",
+          "Routes high-confidence records straight to ERP/CRM and queues exceptions for one-click review.",
+          "Includes evaluation benchmarks, token cost caps, and full retry/error logging.",
+        ],
+      },
+      {
+        heading: "Deliverables",
+        items: [
+          "Extraction and retrieval backend integrated with internal APIs.",
+          "Human review queue and evaluation test suite.",
+          "Monitoring dashboard and documented source repository.",
+        ],
+      },
+    ],
+    outcome:
+      "Removes hours of repetitive data entry while keeping human control over edge cases.",
   },
 ];

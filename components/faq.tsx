@@ -2,10 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { faqs } from "@/data/content";
+import { faqs as defaultFaqs, type FaqItem } from "@/data/content";
 import { FoldText } from "./fold-text";
 
-export function FaqSection() {
+export function FaqSection({
+  items: faqs = defaultFaqs,
+  lead = "Common questions about scope, prototyping, IP, revisions, and support.",
+  contactHref = "/contact",
+}: {
+  items?: FaqItem[];
+  lead?: string;
+  contactHref?: string;
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -15,9 +23,7 @@ export function FaqSection() {
           <h2 id="faq-heading">
             <FoldText>Frequently asked questions</FoldText>
           </h2>
-          <p className="faq-lead">
-            Common questions about scope, prototyping, IP, revisions, and support.
-          </p>
+          <p className="faq-lead">{lead}</p>
         </div>
         <div className="faq-list">
           {faqs.map((item, index) => {
@@ -54,7 +60,7 @@ export function FaqSection() {
           })}
         </div>
         <div className="faq-foot">
-          <Link className="text-link" href="/contact">
+          <Link className="text-link" href={contactHref}>
             Still have a question? Contact the studio
           </Link>
         </div>

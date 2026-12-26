@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#366afd" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#15adfa" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#181c24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3340"/>
+      <stop offset="55%" stop-color="#1f2530"/>
+      <stop offset="100%" stop-color="#161a22"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g opacity="0.55">
+    <path d="M72 88h32M72 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 88h-32M1528 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M72 520h32M72 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 520h-32M1528 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+  </g>
+  <text x="120" y="116" fill="#c7d2e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3">SW-04 // SAAS &amp; MICROSAAS</text>
+  
+      <g transform="translate(270, 145)">
+        <rect x="0" y="0" width="1060" height="322" rx="16" fill="#1d2330" stroke="#46536d"/>
+        <rect x="36" y="32" width="308" height="258" rx="12" fill="#232b3b" stroke="#4f86ff" stroke-width="1.5"/>
+        <text x="64" y="68" fill="#a8c4ff" font-family="monospace" font-size="14">TENANT &amp; AUTH</text>
+        <rect x="64" y="88" width="252" height="46" rx="8" fill="#19202d" stroke="#4b5a78"/>
+        <text x="82" y="116" fill="#ffffff" font-family="sans-serif" font-size="15">Org Workspaces + RBAC</text>
+        <rect x="64" y="146" width="252" height="46" rx="8" fill="#19202d" stroke="#4b5a78"/>
+        <text x="82" y="174" fill="#ffffff" font-family="sans-serif" font-size="15">SSO &amp; API Key Scoping</text>
+        <rect x="64" y="204" width="252" height="46" rx="8" fill="#19202d" stroke="#4b5a78"/>
+        <text x="82" y="232" fill="#ffffff" font-family="sans-serif" font-size="15">Row-Level Isolation</text>
+        <rect x="376" y="32" width="308" height="258" rx="12" fill="#232b3b" stroke="#15adfa" stroke-width="1.5"/>
+        <text x="404" y="68" fill="#4cc3ff" font-family="monospace" font-size="14">BILLING &amp; METERING</text>
+        <rect x="404" y="88" width="252" height="46" rx="8" fill="#19202d" stroke="#4b5a78"/>
+        <text x="422" y="116" fill="#ffffff" font-family="sans-serif" font-size="15">Subscriptions &amp; Seats</text>
+        <rect x="404" y="146" width="252" height="46" rx="8" fill="#19202d" stroke="#4b5a78"/>
+        <text x="422" y="174" fill="#ffffff" font-family="sans-serif" font-size="15">Webhook State Sync</text>
+        <rect x="404" y="204" width="252" height="46" rx="8" fill="#19202d" stroke="#4b5a78"/>
+        <text x="422" y="232" fill="#ffffff" font-family="sans-serif" font-size="15">Invoices &amp; Tax Rules</text>
+        <rect x="716" y="32" width="308" height="258" rx="12" fill="#232b3b" stroke="#25c16f" stroke-width="1.5"/>
+        <text x="744" y="68" fill="#7ff0b2" font-family="monospace" font-size="14">SHIP &amp; HANDOFF</text>
+        <rect x="744" y="88" width="252" height="46" rx="8" fill="#19202d" stroke="#4b5a78"/>
+        <text x="762" y="116" fill="#ffffff" font-family="sans-serif" font-size="15">CI/CD + Migrations</text>
+        <rect x="744" y="146" width="252" height="46" rx="8" fill="#19202d" stroke="#4b5a78"/>
+        <text x="762" y="174" fill="#ffffff" font-family="sans-serif" font-size="15">Admin Ops Console</text>
+        <rect x="744" y="204" width="252" height="46" rx="8" fill="#19202d" stroke="#25c16f"/>
+        <text x="762" y="232" fill="#7ff0b2" font-family="sans-serif" font-size="15">100% Source Ownership</text>
+      </g>
+</svg>

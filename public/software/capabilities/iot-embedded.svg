@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="g" cx="78%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#2558f5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#14161b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#14161b"/>
+  <rect width="1280" height="720" fill="url(#p)"/>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <rect x="84" y="84" width="1112" height="552" rx="18" fill="#181c23" fill-opacity="0.72" stroke="#2c3342" stroke-width="1.5"/>
+  <line x1="84" y1="164" x2="1196" y2="164" stroke="#2c3342"/>
+  <text x="128" y="133" fill="#2558f5" font-family="ui-monospace, Menlo, monospace" font-size="18" letter-spacing="3">NODEWISE SOFTWARE // 07</text>
+  <text x="128" y="290" fill="#f4f5f6" font-family="system-ui, sans-serif" font-size="52" font-weight="600" letter-spacing="-1">Hardware, IoT &amp; Embedded</text>
+  <text x="128" y="346" fill="#9aa4b4" font-family="ui-monospace, Menlo, monospace" font-size="22">Firmware • MQTT • WebSockets • Mobile SCADA</text>
+  <g transform="translate(128, 420)">
+    <rect x="0" y="0" width="240" height="140" rx="12" fill="#12151b" stroke="#2e3646"/>
+    <rect x="26" y="28" width="84" height="10" rx="5" fill="#2558f5"/>
+    <rect x="26" y="56" width="176" height="12" rx="6" fill="#2a3140"/>
+    <rect x="26" y="84" width="136" height="12" rx="6" fill="#232936"/>
+    <rect x="280" y="0" width="240" height="140" rx="12" fill="#12151b" stroke="#2558f5"/>
+    <rect x="306" y="28" width="96" height="10" rx="5" fill="#15adfa"/>
+    <rect x="306" y="56" width="182" height="12" rx="6" fill="#323b4e"/>
+    <rect x="306" y="84" width="144" height="12" rx="6" fill="#272e3d"/>
+    <rect x="560" y="0" width="464" height="140" rx="12" fill="#12151b" stroke="#2e3646"/>
+    <path d="M598 96 L668 58 L738 78 L818 38 L898 54 L984 26" stroke="#2558f5" stroke-width="3" fill="none"/>
+    <circle cx="818" cy="38" r="5" fill="#15adfa"/>
+    <circle cx="984" cy="26" r="5" fill="#6de3a1"/>
+  </g>
+</svg>

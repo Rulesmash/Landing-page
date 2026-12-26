@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#366afd" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#15adfa" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#181c24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3340"/>
+      <stop offset="55%" stop-color="#1f2530"/>
+      <stop offset="100%" stop-color="#161a22"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g opacity="0.55">
+    <path d="M72 88h32M72 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 88h-32M1528 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M72 520h32M72 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 520h-32M1528 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+  </g>
+  <text x="120" y="116" fill="#c7d2e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3">SW-03 // CRM &amp; CUSTOMER TOOLS</text>
+  
+      <g transform="translate(230, 154)">
+        <g>
+          <rect x="0" y="0" width="264" height="320" rx="14" fill="#1e2432" stroke="#46536d"/>
+          <text x="22" y="38" fill="#c7d2e4" font-family="monospace" font-size="14">01 // QUALIFIED</text>
+          <rect x="20" y="60" width="224" height="96" rx="10" fill="#252c3d" stroke="#53627e"/>
+          <text x="36" y="92" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="600">Industrial Fleet ERP</text>
+          <text x="36" y="122" fill="#4cc3ff" font-family="monospace" font-size="13">OWNER: OPS TEAM</text>
+          <rect x="20" y="174" width="224" height="96" rx="10" fill="#252c3d" stroke="#53627e"/>
+          <text x="36" y="206" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="600">Distributor Portal</text>
+          <text x="36" y="236" fill="#c7d2e4" font-family="monospace" font-size="13">SLA: 4H RESPONSE</text>
+        </g>
+        <g transform="translate(292, 0)">
+          <rect x="0" y="0" width="264" height="320" rx="14" fill="#1e2432" stroke="#4f86ff"/>
+          <text x="22" y="38" fill="#a8c4ff" font-family="monospace" font-size="14">02 // SCOPING</text>
+          <rect x="20" y="60" width="224" height="108" rx="10" fill="#23304d" stroke="#4f86ff"/>
+          <text x="36" y="92" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="600">Multi-Site CRM</text>
+          <text x="36" y="120" fill="#e2e8f4" font-family="sans-serif" font-size="13">Email + WhatsApp sync</text>
+          <text x="36" y="148" fill="#4cc3ff" font-family="monospace" font-size="13">NEXT: ARCHITECTURE</text>
+          <rect x="20" y="186" width="224" height="96" rx="10" fill="#252c3d" stroke="#53627e"/>
+          <text x="36" y="218" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="600">Automated Quotes</text>
+          <text x="36" y="248" fill="#c7d2e4" font-family="monospace" font-size="13">STAGE: PROPOSAL</text>
+        </g>
+        <g transform="translate(584, 0)">
+          <rect x="0" y="0" width="264" height="320" rx="14" fill="#1e2432" stroke="#46536d"/>
+          <text x="22" y="38" fill="#c7d2e4" font-family="monospace" font-size="14">03 // ACTIVE BUILD</text>
+          <rect x="20" y="60" width="224" height="108" rx="10" fill="#252c3d" stroke="#15adfa"/>
+          <text x="36" y="94" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="600">Support Desk AI</text>
+          <text x="36" y="126" fill="#4cc3ff" font-family="monospace" font-size="13">98% TICKETS ROUTED</text>
+        </g>
+        <g transform="translate(876, 0)">
+          <rect x="0" y="0" width="264" height="320" rx="14" fill="#1e2432" stroke="#25c16f"/>
+          <text x="22" y="38" fill="#7ff0b2" font-family="monospace" font-size="14">04 // DEPLOYED</text>
+          <rect x="20" y="60" width="224" height="122" rx="10" fill="#1f312e" stroke="#25c16f"/>
+          <text x="36" y="96" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="600">Account Health</text>
+          <text x="36" y="132" fill="#7ff0b2" font-family="sans-serif" font-size="28" font-weight="600">+34% Faster</text>
+          <text x="36" y="160" fill="#c7d2e4" font-family="monospace" font-size="12">RESPONSE CYCLE</text>
+        </g>
+      </g>
+</svg>

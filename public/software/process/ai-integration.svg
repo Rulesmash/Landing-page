@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#366afd" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#15adfa" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#181c24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3340"/>
+      <stop offset="55%" stop-color="#1f2530"/>
+      <stop offset="100%" stop-color="#161a22"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g opacity="0.55">
+    <path d="M72 88h32M72 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 88h-32M1528 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M72 520h32M72 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 520h-32M1528 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+  </g>
+  <text x="120" y="116" fill="#c7d2e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3">SW-05 // AI INTEGRATION</text>
+  
+      <g transform="translate(240, 145)">
+        <rect x="0" y="38" width="234" height="246" rx="12" fill="#202634" stroke="#4f5f7d"/>
+        <text x="26" y="74" fill="#c7d2e4" font-family="monospace" font-size="13">INPUT SOURCES</text>
+        <rect x="26" y="96" width="182" height="38" rx="6" fill="#181d27" stroke="#46536d"/>
+        <text x="42" y="120" fill="#ffffff" font-family="sans-serif" font-size="15">Invoices &amp; PDFs</text>
+        <rect x="26" y="146" width="182" height="38" rx="6" fill="#181d27" stroke="#46536d"/>
+        <text x="42" y="170" fill="#ffffff" font-family="sans-serif" font-size="15">Support Threads</text>
+        <rect x="26" y="196" width="182" height="38" rx="6" fill="#181d27" stroke="#46536d"/>
+        <text x="42" y="220" fill="#ffffff" font-family="sans-serif" font-size="15">SOP Knowledge Base</text>
+        <path d="M234 162 H346 M694 162 H806" stroke="#4cc3ff" stroke-width="2.5"/>
+        <rect x="346" y="6" width="348" height="308" rx="14" fill="#212d45" stroke="#4f86ff" stroke-width="2"/>
+        <text x="376" y="44" fill="#a8c4ff" font-family="monospace" font-size="14">EXTRACTION + RAG ENGINE</text>
+        <rect x="376" y="66" width="288" height="62" rx="8" fill="#182032" stroke="#4b5e85"/>
+        <text x="396" y="92" fill="#4cc3ff" font-family="monospace" font-size="12">SCHEMA VALIDATED</text>
+        <text x="396" y="114" fill="#ffffff" font-family="sans-serif" font-size="16">Strict JSON Output</text>
+        <rect x="376" y="142" width="288" height="62" rx="8" fill="#182032" stroke="#4b5e85"/>
+        <text x="396" y="168" fill="#4cc3ff" font-family="monospace" font-size="12">GROUNDED CITATIONS</text>
+        <text x="396" y="190" fill="#ffffff" font-family="sans-serif" font-size="16">Company Index Only</text>
+        <rect x="376" y="218" width="288" height="62" rx="8" fill="#182032" stroke="#25c16f"/>
+        <text x="396" y="244" fill="#7ff0b2" font-family="monospace" font-size="12">EVALUATION GATE</text>
+        <text x="396" y="266" fill="#ffffff" font-family="sans-serif" font-size="16">Confidence &amp; Human Check</text>
+        <rect x="806" y="38" width="314" height="246" rx="12" fill="#202634" stroke="#15adfa"/>
+        <text x="834" y="74" fill="#4cc3ff" font-family="monospace" font-size="13">VERIFIED ACTIONS</text>
+        <text x="834" y="122" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="600">→ Post to ERP / CRM</text>
+        <text x="834" y="166" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="600">→ Route Exceptions</text>
+        <text x="834" y="210" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="600">→ Log Cost &amp; Accuracy</text>
+      </g>
+</svg>

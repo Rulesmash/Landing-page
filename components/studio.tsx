@@ -3,18 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { stages } from "@/data/content";
+import { stages as defaultStages, type Stage } from "@/data/content";
 import { ContactSection } from "./contact-section";
 import { SegmentPair } from "./segment-pair";
 
-const LAST = stages.length - 1;
 const STEP = 0.28;
 
-export function Studio({ showCta = true }: { showCta?: boolean }) {
+export function Studio({
+  showCta = true,
+  stages = defaultStages,
+}: {
+  showCta?: boolean;
+  stages?: Stage[];
+}) {
+  const lastIndex = Math.max(1, stages.length - 1);
   const pinRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
-  const stage = stages[active];
+  const stage = stages[active] ?? stages[0];
 
   useEffect(() => {
     const root = pinRef.current;
@@ -44,21 +50,21 @@ export function Studio({ showCta = true }: { showCta?: boolean }) {
           id: "totem",
           trigger: pinRef.current,
           start: () => `top ${applyHeader()}px`,
-          end: () => `+=${LAST * window.innerHeight * STEP}`,
+          end: () => `+=${lastIndex * window.innerHeight * STEP}`,
           pin: true,
           pinSpacing: true,
           scrub: 0.2,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           snap: {
-            snapTo: 1 / LAST,
+            snapTo: 1 / lastIndex,
             duration: 0.22,
             delay: 0,
             directional: true,
             ease: "power2.out",
           },
           onUpdate: (self) => {
-            const next = Math.round(self.progress * LAST);
+            const next = Math.round(self.progress * lastIndex);
             setActive((current) => (current === next ? current : next));
           },
         });
@@ -95,7 +101,7 @@ export function Studio({ showCta = true }: { showCta?: boolean }) {
       ctx?.revert();
       document.documentElement.style.removeProperty("--header-stack");
     };
-  }, []);
+  }, [lastIndex]);
 
   function showStage(index: number) {
     const trigger = triggerRef.current;
@@ -103,7 +109,7 @@ export function Studio({ showCta = true }: { showCta?: boolean }) {
       setActive(index);
       return;
     }
-    const top = trigger.start + (index / LAST) * (trigger.end - trigger.start);
+    const top = trigger.start + (index / lastIndex) * (trigger.end - trigger.start);
     trigger.scroll(top);
   }
 

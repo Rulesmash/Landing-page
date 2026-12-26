@@ -42,6 +42,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/software`,
+      lastModified: "2026-12-26",
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${SITE_URL}/software/services`,
+      lastModified: "2026-12-26",
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/software/workflow`,
+      lastModified: "2026-12-26",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/software/projects`,
+      lastModified: "2026-12-26",
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
       url: `${SITE_URL}/blog`,
       lastModified: "2026-12-09",
       changeFrequency: "weekly",

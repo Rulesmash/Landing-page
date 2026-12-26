@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#366afd" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#15adfa" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#181c24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3340"/>
+      <stop offset="55%" stop-color="#1f2530"/>
+      <stop offset="100%" stop-color="#161a22"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g opacity="0.55">
+    <path d="M72 88h32M72 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 88h-32M1528 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M72 520h32M72 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 520h-32M1528 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+  </g>
+  <text x="120" y="116" fill="#c7d2e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3">SW-02 // ERP &amp; OPERATIONS</text>
+  
+      <g transform="translate(230, 154)">
+        <rect x="0" y="0" width="1140" height="332" rx="16" fill="#1d2330" stroke="#46536d" stroke-width="1.5"/>
+        <rect x="0" y="0" width="220" height="332" rx="16" fill="#242b3b"/>
+        <rect x="200" y="0" width="20" height="332" fill="#242b3b"/>
+        <line x1="220" y1="0" x2="220" y2="332" stroke="#46536d"/>
+        <circle cx="38" cy="30" r="6" fill="#ff4d42"/>
+        <circle cx="60" cy="30" r="6" fill="#f5b825"/>
+        <circle cx="82" cy="30" r="6" fill="#25c16f"/>
+        <rect x="24" y="64" width="172" height="34" rx="8" fill="#366afd" fill-opacity="0.28" stroke="#4f86ff"/>
+        <text x="40" y="86" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="600">Inventory &amp; BOM</text>
+        <text x="40" y="132" fill="#c7d2e4" font-family="sans-serif" font-size="15">Work Orders</text>
+        <text x="40" y="172" fill="#c7d2e4" font-family="sans-serif" font-size="15">Procurement</text>
+        <text x="40" y="212" fill="#c7d2e4" font-family="sans-serif" font-size="15">Dispatch &amp; QA</text>
+        <text x="40" y="252" fill="#c7d2e4" font-family="sans-serif" font-size="15">Unit Margins</text>
+        <rect x="252" y="24" width="268" height="78" rx="10" fill="#242b3b" stroke="#46536d"/>
+        <text x="274" y="52" fill="#b4c0d4" font-family="monospace" font-size="12">ACTIVE PRODUCTION</text>
+        <text x="274" y="84" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="600">142 Batches</text>
+        <rect x="544" y="24" width="268" height="78" rx="10" fill="#242b3b" stroke="#46536d"/>
+        <text x="566" y="52" fill="#b4c0d4" font-family="monospace" font-size="12">STOCK ACCURACY</text>
+        <text x="566" y="84" fill="#4cc3ff" font-family="sans-serif" font-size="26" font-weight="600">99.8%</text>
+        <rect x="836" y="24" width="268" height="78" rx="10" fill="#242b3b" stroke="#4f86ff"/>
+        <text x="858" y="52" fill="#b4c0d4" font-family="monospace" font-size="12">OPEN PO VALUE</text>
+        <text x="858" y="84" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="600">Synced Live</text>
+        <rect x="252" y="122" width="852" height="186" rx="10" fill="#212837" stroke="#46536d"/>
+        <line x1="252" y1="164" x2="1104" y2="164" stroke="#46536d"/>
+        <line x1="252" y1="212" x2="1104" y2="212" stroke="#343d52"/>
+        <line x1="252" y1="260" x2="1104" y2="260" stroke="#343d52"/>
+        <text x="278" y="148" fill="#b4c0d4" font-family="monospace" font-size="13">SKU / LOT</text>
+        <text x="500" y="148" fill="#b4c0d4" font-family="monospace" font-size="13">STAGE</text>
+        <text x="740" y="148" fill="#b4c0d4" font-family="monospace" font-size="13">RESERVED</text>
+        <text x="940" y="148" fill="#b4c0d4" font-family="monospace" font-size="13">STATUS</text>
+        <text x="278" y="194" fill="#ffffff" font-family="monospace" font-size="15">NW-ASM-408</text>
+        <text x="500" y="194" fill="#e2e8f4" font-family="sans-serif" font-size="15">Final QC</text>
+        <text x="740" y="194" fill="#e2e8f4" font-family="monospace" font-size="15">320 / 320</text>
+        <rect x="940" y="176" width="116" height="26" rx="6" fill="#366afd" fill-opacity="0.3"/>
+        <text x="958" y="194" fill="#a8c4ff" font-family="monospace" font-size="13">READY</text>
+        <text x="278" y="242" fill="#ffffff" font-family="monospace" font-size="15">NW-CTL-119</text>
+        <text x="500" y="242" fill="#e2e8f4" font-family="sans-serif" font-size="15">Assembly</text>
+        <text x="740" y="242" fill="#e2e8f4" font-family="monospace" font-size="15">180 / 200</text>
+        <rect x="940" y="224" width="116" height="26" rx="6" fill="#15adfa" fill-opacity="0.24"/>
+        <text x="954" y="242" fill="#4cc3ff" font-family="monospace" font-size="13">IN RUN</text>
+        <text x="278" y="290" fill="#ffffff" font-family="monospace" font-size="15">NW-PWR-072</text>
+        <text x="500" y="290" fill="#e2e8f4" font-family="sans-serif" font-size="15">Receiving</text>
+        <text x="740" y="290" fill="#e2e8f4" font-family="monospace" font-size="15">500 / 500</text>
+        <rect x="940" y="272" width="116" height="26" rx="6" fill="#25c16f" fill-opacity="0.24"/>
+        <text x="954" y="290" fill="#7ff0b2" font-family="monospace" font-size="13">VERIFIED</text>
+      </g>
+</svg>

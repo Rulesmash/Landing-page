@@ -11,6 +11,7 @@ export type NavLink = {
 };
 
 export const footerLinks: NavLink[] = [
+  { href: "/software", label: "Software" },
   { href: "/workflow", label: "Workflow" },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
@@ -19,7 +20,27 @@ export const footerLinks: NavLink[] = [
   { href: "/contact", label: "Contact" },
 ];
 
+export const softwareFooterLinks: NavLink[] = [
+  { href: "/", label: "Hardware" },
+  { href: "/software/workflow", label: "Workflow" },
+  { href: "/software/services", label: "Services" },
+  { href: "/software/projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
+  { href: "/contact?studio=software", label: "Contact" },
+];
+
 export const headerLinks: NavLink[] = [
+  {
+    href: "/software",
+    label: "Software",
+    items: [
+      { href: "/software", label: "Software studio" },
+      { href: "/software/services", label: "Software services" },
+      { href: "/software/workflow", label: "Software workflow" },
+      { href: "/software/projects", label: "Software projects" },
+    ],
+  },
   {
     href: "/workflow",
     label: "Workflow",
@@ -59,6 +80,59 @@ export const headerLinks: NavLink[] = [
   { href: "/contact", label: "Contact" },
 ];
 
+export const softwareHeaderLinks: NavLink[] = [
+  {
+    href: "/",
+    label: "Hardware",
+    items: [
+      { href: "/", label: "Hardware studio" },
+      { href: "/workflow", label: "Hardware workflow" },
+      { href: "/services", label: "Hardware services" },
+      { href: "/projects", label: "Hardware projects" },
+    ],
+  },
+  {
+    href: "/software/workflow",
+    label: "Workflow",
+    items: [
+      { href: "/software/workflow", label: "Software workflow" },
+      { href: "/software/workflow#business-automation", label: "Business automation" },
+      { href: "/software/workflow#custom-erp", label: "Custom ERP & ops" },
+      { href: "/software/workflow#crm-platforms", label: "CRM & customer tools" },
+      { href: "/software/workflow#saas-microsaas", label: "SaaS & microSaaS" },
+      { href: "/software/workflow#ai-integration", label: "AI integration" },
+      { href: "/software/workflow#custom-software-tools", label: "Custom internal tools" },
+      { href: "/software/workflow#iot-embedded-software", label: "IoT & embedded software" },
+    ],
+  },
+  {
+    href: "/software/services",
+    label: "Services",
+    items: [
+      { href: "/software/services#business-automation", label: "Business automation" },
+      { href: "/software/services#custom-erp", label: "Custom ERP & ops" },
+      { href: "/software/services#crm-platforms", label: "CRM & customer tools" },
+      { href: "/software/services#saas-microsaas", label: "SaaS & microSaaS" },
+      { href: "/software/services#ai-integration", label: "AI integration" },
+      { href: "/software/services#custom-software-tools", label: "Custom business tools" },
+      { href: "/software/services#iot-embedded-software", label: "IoT & embedded software" },
+    ],
+  },
+  { href: "/software/projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
+  {
+    href: "/about",
+    label: "About",
+    items: [
+      { href: "/about#studio", label: "The studio" },
+      { href: "/about#team", label: "Team" },
+      { href: "/about#engagements", label: "Engagements" },
+      { href: "/about#contact", label: "Contact" },
+    ],
+  },
+  { href: "/contact?studio=software", label: "Contact" },
+];
+
 export function SiteNav({
   className,
   label,
@@ -72,13 +146,23 @@ export function SiteNav({
   const [openSection, setOpenSection] = useState<string | null>(null);
   const menus = className === "header-nav";
   const rail = className === "site-sidebar";
-  const links = menus || rail ? headerLinks : footerLinks;
+  const isSoftware = pathname === "/software" || pathname.startsWith("/software/");
+  const links =
+    menus || rail
+      ? isSoftware
+        ? softwareHeaderLinks
+        : headerLinks
+      : isSoftware
+        ? softwareFooterLinks
+        : footerLinks;
 
   function isCurrent(href: string) {
+    const clean = href.split("?")[0];
+    if (clean === "/") return pathname === "/";
     return (
-      pathname === href ||
-      pathname.startsWith(`${href}/`) ||
-      (href === "/workflow" && pathname === "/practice")
+      pathname === clean ||
+      pathname.startsWith(`${clean}/`) ||
+      (clean === "/workflow" && pathname === "/practice")
     );
   }
 

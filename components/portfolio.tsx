@@ -1,12 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { folioLead, folioProjects, type FolioProject } from "@/data/projects";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  folioLead,
+  folioProjects,
+  softwareFolioLead,
+  type FolioProject,
+} from "@/data/projects";
 import { EnclosureViewer } from "./enclosure-viewer";
 import { GlbSnapshot } from "./glb-snapshot";
 import { GlbViewer } from "./glb-viewer";
 import { SegmentPair } from "./segment-pair";
+
+export type StudioFilter = "all" | "hardware" | "software";
 
 function MiniBoardPreview({ mask }: { mask: string }) {
   return (
@@ -175,13 +182,41 @@ function ModalStage({
   );
 }
 
-export function Portfolio() {
+export function Portfolio({
+  initialStudio = "all",
+  heading = "Projects",
+  lead,
+}: {
+  initialStudio?: StudioFilter;
+  heading?: string;
+  lead?: string;
+}) {
+  const [studioFilter, setStudioFilter] = useState<StudioFilter>(initialStudio);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"pcb" | "enclosure">("pcb");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get("studio");
+    if (param === "hardware" || param === "software" || param === "all") {
+      setStudioFilter(param);
+    }
+  }, []);
+
+  const visibleProjects = useMemo(() => {
+    if (studioFilter === "all") return folioProjects;
+    return folioProjects.filter(
+      (p) => p.studio === studioFilter || p.studio === "hybrid",
+    );
+  }, [studioFilter]);
+
   const selectedIndex = selectedSlug
-    ? folioProjects.findIndex((p) => p.slug === selectedSlug)
+    ? visibleProjects.findIndex((p) => p.slug === selectedSlug)
     : -1;
-  const selectedProject = selectedIndex >= 0 ? folioProjects[selectedIndex] : null;
+  const selectedProject =
+    selectedIndex >= 0
+      ? visibleProjects[selectedIndex]
+      : folioProjects.find((p) => p.slug === selectedSlug) ?? null;
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -206,28 +241,54 @@ export function Portfolio() {
   }
 
   function stepProject(delta: number) {
-    if (selectedIndex < 0) return;
-    const nextIdx = (selectedIndex + delta + folioProjects.length) % folioProjects.length;
+    if (selectedIndex < 0 || visibleProjects.length === 0) return;
+    const nextIdx =
+      (selectedIndex + delta + visibleProjects.length) % visibleProjects.length;
     setViewMode("pcb");
-    setSelectedSlug(folioProjects[nextIdx].slug);
+    setSelectedSlug(visibleProjects[nextIdx].slug);
   }
+
+  const activeLead =
+    lead ?? (studioFilter === "software" ? softwareFolioLead : folioLead);
 
   return (
     <div className="folio">
       <header className="folio-open shell">
-        <h1 id="project-heading">Projects</h1>
-        <p>{folioLead}</p>
+        <h1 id="project-heading">{heading}</h1>
+        <p>{activeLead}</p>
+        <div className="folio-filter-bar" role="tablist" aria-label="Filter projects by studio">
+          {(
+            [
+              ["all", "All work"],
+              ["hardware", "Hardware"],
+              ["software", "Software & IoT"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={studioFilter === key}
+              className={`folio-filter-btn ${studioFilter === key ? "is-on" : ""}`}
+              onClick={() => setStudioFilter(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </header>
 
       <section className="folio-list-wrap shell" aria-label="Project list">
         <div className="folio-list">
-          {folioProjects.map((project, index) => {
+          {visibleProjects.map((project, index) => {
             const num = String(index + 1).padStart(2, "0");
             const actionLabel =
               project.stage === "glb"
                 ? "Inspect 3D & brief"
                 : project.stage === "slides"
-                  ? "View app & brief"
+                  ? project.studio === "software"
+                    ? "Inspect architecture & brief"
+                    : "View app & brief"
                   : "Open brief";
 
             return (
@@ -271,6 +332,9 @@ export function Portfolio() {
                     <div className="folio-row-head">
                       <h2>{project.title}</h2>
                       <span className="folio-row-sub">{project.subtitle}</span>
+                      {project.placeholder ? (
+                        <span className="folio-tag folio-tag-preview">Reference Scope</span>
+                      ) : null}
                     </div>
                     <p className="folio-row-pitch">{project.pitch}</p>
                     <div className="folio-tags">
@@ -329,7 +393,7 @@ export function Portfolio() {
             <header className="folio-modal-header">
               <div className="folio-modal-title-group">
                 <SegmentPair
-                  value={String(selectedIndex + 1).padStart(2, "0")}
+                  value={String((selectedIndex >= 0 ? selectedIndex : 0) + 1).padStart(2, "0")}
                   size="row"
                   lit
                 />
@@ -415,7 +479,14 @@ export function Portfolio() {
                 ) : null}
 
                 <div className="folio-modal-footer">
-                  <Link href="/contact" className="text-link text-link-primary">
+                  <Link
+                    href={
+                      studioFilter === "software" || selectedProject.studio === "software"
+                        ? "/contact?studio=software"
+                        : "/contact"
+                    }
+                    className="text-link text-link-primary"
+                  >
                     Discuss a project →
                   </Link>
                 </div>

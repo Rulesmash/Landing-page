@@ -64,7 +64,14 @@ export const slides: Slide[] = [
   },
 ];
 
-export const stages = [
+export type Stage = {
+  sheet: string;
+  title: string;
+  record: string;
+  essay: string[];
+};
+
+export const stages: Stage[] = [
   {
     sheet: "01",
     title: "Define",
@@ -121,7 +128,13 @@ export const stages = [
   },
 ];
 
-export const tools = [
+export type ToolItem = {
+  name: string;
+  src: string;
+  fit: string;
+};
+
+export const tools: ToolItem[] = [
   { name: "Arduino IDE", src: "/tools/arduino.webp", fit: "mark" },
   { name: "PlatformIO", src: "/tools/platformio.webp", fit: "mark" },
   { name: "MATLAB", src: "/tools/matlab.webp", fit: "mark" },
@@ -172,7 +185,16 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export const services = [
+export type ServiceOverviewItem = {
+  id: string;
+  title: string;
+  detail: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+};
+
+export const services: ServiceOverviewItem[] = [
   {
     id: "circuit-research",
     title: "Circuit research",
@@ -220,7 +242,17 @@ export const practiceLead = "From initial circuit research to a complete, factor
 export const offeringsLead =
   "We take your hardware product from early concept through every engineering file a manufacturer needs to build it at scale.";
 
-export const offerings = [
+export type OfferingItem = {
+  id: string;
+  title: string;
+  detail: string;
+  image: string;
+  imageAlt: string;
+  elaborated: string;
+  deliverables: string[];
+};
+
+export const offerings: OfferingItem[] = [
   {
     id: "pcb-design",
     title: "PCB design",
@@ -313,7 +345,12 @@ export const offerings = [
   },
 ];
 
-export const practiceFacts = [
+export type PracticeFact = {
+  title: string;
+  detail: string;
+};
+
+export const practiceFacts: PracticeFact[] = [
   {
     title: "Revisions",
     detail:

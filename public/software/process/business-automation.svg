@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#366afd" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#15adfa" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#181c24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3340"/>
+      <stop offset="55%" stop-color="#1f2530"/>
+      <stop offset="100%" stop-color="#161a22"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g opacity="0.55">
+    <path d="M72 88h32M72 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 88h-32M1528 88v32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M72 520h32M72 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+    <path d="M1528 520h-32M1528 520v-32" stroke="#f4f5f6" stroke-width="1.5"/>
+  </g>
+  <text x="120" y="116" fill="#c7d2e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3">SW-01 // BUSINESS AUTOMATION</text>
+  
+      <g transform="translate(220, 145)">
+        <path d="M240 82 H410 M610 82 H790 M510 132 V215 M510 215 H360 M510 215 H790 M1010 82 H1065 V245 H1010" stroke="#4f86ff" stroke-width="2.5" stroke-dasharray="8 6"/>
+        <circle cx="410" cy="82" r="5" fill="#15adfa"/>
+        <circle cx="790" cy="82" r="5" fill="#15adfa"/>
+        <circle cx="360" cy="215" r="5" fill="#15adfa"/>
+        <circle cx="790" cy="215" r="5" fill="#15adfa"/>
+        <rect x="20" y="28" width="220" height="104" rx="12" fill="#202736" stroke="#53627e" stroke-width="1.5"/>
+        <text x="46" y="68" fill="#4cc3ff" font-family="monospace" font-size="13">TRIGGER // WEBHOOK</text>
+        <text x="46" y="102" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="600">Inbound Order</text>
+        <rect x="410" y="28" width="200" height="104" rx="12" fill="#23304d" stroke="#4f86ff" stroke-width="2"/>
+        <text x="436" y="68" fill="#a8c4ff" font-family="monospace" font-size="13">ORCHESTRATOR</text>
+        <text x="436" y="102" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="600">Validate &amp; Map</text>
+        <rect x="790" y="28" width="220" height="104" rx="12" fill="#202736" stroke="#53627e" stroke-width="1.5"/>
+        <text x="816" y="68" fill="#4cc3ff" font-family="monospace" font-size="13">ERP LEDGER SYNC</text>
+        <text x="816" y="102" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="600">Reserve Stock</text>
+        <rect x="130" y="182" width="250" height="96" rx="12" fill="#202736" stroke="#53627e" stroke-width="1.5"/>
+        <text x="156" y="220" fill="#c7d2e4" font-family="monospace" font-size="13">CRM &amp; MESSAGING</text>
+        <text x="156" y="252" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="600">Notify Account Owner</text>
+        <rect x="750" y="182" width="260" height="96" rx="12" fill="#202736" stroke="#15adfa" stroke-width="1.5"/>
+        <text x="776" y="220" fill="#4cc3ff" font-family="monospace" font-size="13">RETRY + AUDIT TRAIL</text>
+        <text x="776" y="252" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="600">Zero Silent Failures</text>
+      </g>
+</svg>

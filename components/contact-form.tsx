@@ -1,28 +1,44 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { offerings } from "@/data/content";
 import { CONTACT_EMAIL } from "@/data/site";
+import { softwareOfferings } from "@/data/software";
 import { SegmentPair } from "./segment-pair";
 
 const CUSTOM_OPTION_ID = "custom-requirements";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 
+type StudioGroup = "all" | "hardware" | "software";
+
 type ServiceOption = {
   id: string;
   title: string;
   detail: string;
+  studio: "hardware" | "software" | "both";
 };
 
 const serviceOptions: ServiceOption[] = [
-  ...offerings,
+  ...offerings.map((item) => ({
+    id: item.id,
+    title: item.title,
+    detail: item.detail,
+    studio: "hardware" as const,
+  })),
+  ...softwareOfferings.map((item) => ({
+    id: item.id,
+    title: item.title,
+    detail: item.detail,
+    studio: "software" as const,
+  })),
   {
     id: CUSTOM_OPTION_ID,
     title: "Custom requirements",
-    detail: "Custom scope, specialized R&D, or mixed hardware requirements.",
+    detail: "Custom scope, specialized R&D, or combined hardware and software builds.",
+    studio: "both" as const,
   },
 ];
 
@@ -37,6 +53,7 @@ type QuoteStep = 1 | 2 | 3 | 4;
 export function ContactForm() {
   const searchParams = useSearchParams();
   const [selected, setSelected] = useState<string[]>([]);
+  const [studioGroup, setStudioGroup] = useState<StudioGroup>("all");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -77,11 +94,21 @@ export function ContactForm() {
   }, [dropdownOpen]);
 
   useEffect(() => {
+    const requestedStudio = searchParams.get("studio");
+    if (requestedStudio === "software" || requestedStudio === "hardware") {
+      setStudioGroup(requestedStudio);
+    }
     const requested = searchParams.get("service");
-    if (requested && serviceOptions.some((item) => item.id === requested)) {
-      setSelected((current) =>
-        current.includes(requested) ? current : [...current, requested],
-      );
+    if (requested) {
+      const matched = serviceOptions.find((item) => item.id === requested);
+      if (matched) {
+        if (matched.studio === "software" || matched.studio === "hardware") {
+          setStudioGroup(matched.studio);
+        }
+        setSelected((current) =>
+          current.includes(requested) ? current : [...current, requested],
+        );
+      }
     }
     if (searchParams.get("quote") === "1") {
       setQuoteOpen(true);
@@ -89,6 +116,13 @@ export function ContactForm() {
       setQuoteError("");
     }
   }, [searchParams]);
+
+  const visibleServiceOptions = useMemo(() => {
+    if (studioGroup === "all") return serviceOptions;
+    return serviceOptions.filter(
+      (item) => item.studio === studioGroup || item.studio === "both",
+    );
+  }, [studioGroup]);
 
   useEffect(() => {
     if (!quoteOpen) return;
@@ -434,7 +468,29 @@ export function ContactForm() {
         <fieldset className="field-group">
           <div className="field-group-head">
             <legend>Services needed</legend>
-            <Link className="field-group-link" href="/services">
+            <div className="studio-switch-inline" role="group" aria-label="Filter services by studio">
+              {(
+                [
+                  ["all", "All"],
+                  ["hardware", "Hardware"],
+                  ["software", "Software"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={studioGroup === key ? "is-on" : undefined}
+                  aria-pressed={studioGroup === key}
+                  onClick={() => setStudioGroup(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <Link
+              className="field-group-link"
+              href={studioGroup === "software" ? "/software/services" : "/services"}
+            >
               Service scope
             </Link>
           </div>
@@ -461,7 +517,7 @@ export function ContactForm() {
             </button>
             {dropdownOpen && (
               <div className="service-dropdown-panel">
-                {serviceOptions.map((option) => {
+                {visibleServiceOptions.map((option) => {
                   const checked = selected.includes(option.id);
                   return (
                     <label
@@ -490,7 +546,7 @@ export function ContactForm() {
             )}
           </div>
           <div className="service-options">
-            {serviceOptions.map((option) => {
+            {visibleServiceOptions.map((option) => {
               const checked = selected.includes(option.id);
               return (
                 <label
@@ -615,10 +671,33 @@ export function ContactForm() {
             <form className="quote-modal-body" onSubmit={handleQuoteSubmit} noValidate>
               {quoteStep === 1 ? (
                 <div className="quote-step">
-                  <h3>What service do you need?</h3>
-                  <p className="quote-step-hint">Select one or more capabilities for your build.</p>
+                  <div className="quote-step-top">
+                    <div>
+                      <h3>What service do you need?</h3>
+                      <p className="quote-step-hint">Select one or more capabilities for your build.</p>
+                    </div>
+                    <div className="studio-switch-inline" role="group" aria-label="Filter quote services by studio">
+                      {(
+                        [
+                          ["all", "All"],
+                          ["hardware", "Hardware"],
+                          ["software", "Software"],
+                        ] as const
+                      ).map(([key, label]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          className={studioGroup === key ? "is-on" : undefined}
+                          aria-pressed={studioGroup === key}
+                          onClick={() => setStudioGroup(key)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                   <div className="quote-options-grid">
-                    {serviceOptions.map((option) => {
+                    {visibleServiceOptions.map((option) => {
                       const checked = selected.includes(option.id);
                       return (
                         <button

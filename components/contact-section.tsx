@@ -16,8 +16,8 @@ export function ContactSection({ headingAs = "h1" }: { headingAs?: "h1" | "h2" }
           <FoldText trigger={headingAs === "h1" ? "mount" : "scroll"}>Contact</FoldText>
         </Heading>
         <p className="page-note">
-          Select the services that fit your hardware unit, or specify custom
-          requirements. Inquiries route directly to {CONTACT_EMAIL}.
+          Select the hardware or software services that fit your build, or specify
+          custom requirements. Inquiries route directly to {CONTACT_EMAIL}.
         </p>
         <div className="contact-layout">
           <div className="contact-panel">

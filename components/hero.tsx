@@ -1,22 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { slides, type Slide } from "@/data/content";
+import { slides as defaultSlides, type Slide } from "@/data/content";
 import { useIntroGate } from "./intro-gate";
 import { PlateMark } from "./plate-mark";
-
-const kinds = {
-  pcb: "pcb",
-  enclosure: "enclosure",
-  dfm: "dfm",
-  prototype: "prototype",
-} as const;
 
 const DWELL_MS = 8000;
 const FIRST_DWELL_MS = DWELL_MS - 1000;
 const SLIDE_MS = 700;
 
-export function Hero() {
+export function Hero({
+  slides = defaultSlides,
+  ariaLabel = "Studio work",
+}: {
+  slides?: Slide[];
+  ariaLabel?: string;
+}) {
   const [position, setPosition] = useState(0);
   const [motion, setMotion] = useState(true);
   const [userPaused, setUserPaused] = useState(false);
@@ -193,7 +192,7 @@ export function Hero() {
     <section
       className="hero"
       aria-roledescription="carousel"
-      aria-label="Studio work"
+      aria-label={ariaLabel}
       onKeyDown={onKeyDown}
       onPointerDown={(event) => {
         if (event.pointerType === "mouse" || (event.target as HTMLElement).closest("button")) return;
@@ -242,8 +241,10 @@ export function Hero() {
                     isActive={isActive}
                     panRunning={panRunning}
                     registerVideo={registerVideo}
-                    broken={Boolean(broken[item.id])}
-                    onBroken={markBroken}
+                    videoBroken={Boolean(broken[`${item.id}:video`])}
+                    imageBroken={Boolean(broken[`${item.id}:image`])}
+                    onVideoBroken={(id) => markBroken(`${id}:video`)}
+                    onImageBroken={(id) => markBroken(`${id}:image`)}
                   />
                 );
               })}
@@ -305,8 +306,10 @@ function SlidePlate({
   isActive,
   panRunning,
   registerVideo,
-  broken,
-  onBroken,
+  videoBroken,
+  imageBroken,
+  onVideoBroken,
+  onImageBroken,
 }: {
   slide: Slide;
   plateIndex: number;
@@ -316,19 +319,28 @@ function SlidePlate({
   isActive: boolean;
   panRunning: boolean;
   registerVideo: (plateIndex: number, node: HTMLVideoElement | null) => void;
-  broken: boolean;
-  onBroken: (id: string) => void;
+  videoBroken: boolean;
+  imageBroken: boolean;
+  onVideoBroken: (id: string) => void;
+  onImageBroken: (id: string) => void;
 }) {
-  const showVideo = Boolean(slide.video) && loadVideo && !broken;
-  const showPoster = Boolean(slide.poster) && !broken;
-  const showImage = Boolean(slide.image) && !showPoster && !broken;
+  const showVideo = Boolean(slide.video) && loadVideo && !videoBroken;
+  const showPoster = Boolean(slide.poster) && !videoBroken && !imageBroken;
+  const showImage = Boolean(slide.image) && !showPoster && !imageBroken;
   const pending = !showVideo && !showPoster && !showImage;
 
   const videoRef = useCallback(
     (node: HTMLVideoElement | null) => registerVideo(plateIndex, node),
     [registerVideo, plateIndex],
   );
-  const handleError = useCallback(() => onBroken(slide.id), [onBroken, slide.id]);
+  const handleVideoError = useCallback(
+    () => onVideoBroken(slide.id),
+    [onVideoBroken, slide.id],
+  );
+  const handleImageError = useCallback(
+    () => onImageBroken(slide.id),
+    [onImageBroken, slide.id],
+  );
 
   return (
     <div className="plate">
@@ -341,7 +353,7 @@ function SlidePlate({
           loading={eagerPoster ? "eager" : "lazy"}
           decoding="async"
           aria-hidden={showVideo || undefined}
-          onError={handleError}
+          onError={handleImageError}
         />
       ) : null}
       {showVideo ? (
@@ -360,7 +372,7 @@ function SlidePlate({
               event.currentTarget.play().catch(() => {});
             }
           }}
-          onError={handleError}
+          onError={handleVideoError}
         />
       ) : null}
       {showImage ? (
@@ -374,7 +386,7 @@ function SlidePlate({
                   alt={slide.imageAlt}
                   loading={eagerPoster ? "eager" : "lazy"}
                   decoding="async"
-                  onError={handleError}
+                  onError={handleImageError}
                 />
               </div>
             </div>
@@ -386,14 +398,14 @@ function SlidePlate({
             alt={slide.imageAlt}
             loading={eagerPoster ? "eager" : "lazy"}
             decoding="async"
-            onError={handleError}
+            onError={handleImageError}
           />
         )
       ) : null}
       {pending ? (
         <>
-          <PlateMark kind={kinds[slide.id as keyof typeof kinds]} />
-          <p className="pending">Photograph to follow</p>
+          <PlateMark kind={slide.id} />
+          <p className="pending">Visual plate to follow</p>
         </>
       ) : null}
     </div>

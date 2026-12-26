@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { testimonials } from "@/data/content";
+import { testimonials as defaultTestimonials, type Testimonial } from "@/data/content";
 import { FoldText } from "./fold-text";
 
 const VISIBLE_RADIUS = 2;
@@ -10,7 +10,11 @@ function wrapIndex(index: number, length: number) {
   return ((index % length) + length) % length;
 }
 
-export function Voices() {
+export function Voices({
+  items: testimonials = defaultTestimonials,
+}: {
+  items?: Testimonial[];
+}) {
   const count = testimonials.length;
   const [step, setStep] = useState(0);
   const dragStart = useRef<{ x: number; y: number } | null>(null);
