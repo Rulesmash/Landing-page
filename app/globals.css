@@ -3408,10 +3408,6 @@ main, .work, .voices, .page-block {
   pointer-events: none;
 }
 
-.orbit-center.is-elevated {
-  z-index: 60;
-}
-
 .orbit-center-kicker {
   display: inline-block;
   color: var(--led);

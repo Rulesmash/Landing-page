@@ -157,7 +157,7 @@ export function OrbitImages({
       const w = stage?.clientWidth ?? 640;
       const h = stage?.clientHeight ?? 340;
       const rx = Math.max(115, w * 0.37);
-      const ry = directNavigate ? Math.max(76, h * 0.34) : Math.max(68, h * 0.29);
+      const ry = Math.max(68, h * 0.29);
       const cx = w / 2;
       const cy = h / 2;
 
@@ -175,11 +175,7 @@ export function OrbitImages({
         const isZooming = zoomingIndexRef.current === index;
         const scale = 0.72 + ((depth + 1) / 2) * 0.38 + (isZooming ? zoomPopRef.current.boost : 0);
         const opacity = (0.52 + ((depth + 1) / 2) * 0.48) * (isZooming ? zoomPopRef.current.fade : 1);
-        const zIndex = isZooming
-          ? 99
-          : directNavigate && depth < 0.25
-            ? Math.round((depth + 1) * 10) + 2
-            : Math.round((depth + 1) * 20) + 5;
+        const zIndex = isZooming ? 99 : Math.round((depth + 1) * 20) + 5;
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
@@ -264,10 +260,7 @@ export function OrbitImages({
           </svg>
         )}
 
-        <div
-          className={directNavigate ? "orbit-center is-elevated" : "orbit-center"}
-          aria-live="polite"
-        >
+        <div className="orbit-center" aria-live="polite">
           <span className="orbit-center-kicker">
             {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </span>

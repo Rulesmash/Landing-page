@@ -163,18 +163,18 @@ export const softwareStages: Stage[] = [
 ];
 
 export const softwareTools: ToolItem[] = [
-  { name: "Next.js", src: "/software/tools/nextjs.svg", fit: "word" },
+  { name: "Next.js", src: "/software/tools/nextjs.svg", fit: "mark" },
   { name: "React", src: "/software/tools/react.svg", fit: "mark" },
-  { name: "Node.js", src: "/software/tools/nodejs.svg", fit: "word" },
+  { name: "Node.js", src: "/software/tools/nodejs.svg", fit: "mark" },
   { name: "PostgreSQL", src: "/software/tools/postgresql.svg", fit: "mark" },
-  { name: "Supabase", src: "/software/tools/supabase.svg", fit: "word" },
-  { name: "React Native", src: "/software/tools/react-native.svg", fit: "mark" },
   { name: "Flutter", src: "/software/tools/flutter.svg", fit: "mark" },
-  { name: "MQTT", src: "/software/tools/mqtt.svg", fit: "word" },
-  { name: "WebSockets", src: "/software/tools/websockets.svg", fit: "word" },
-  { name: "Gemini", src: "/software/tools/gemini.svg", fit: "word" },
-  { name: "Mistral", src: "/software/tools/mistral.svg", fit: "word" },
-  { name: "n8n", src: "/software/tools/n8n.svg", fit: "word" },
+  { name: "MQTT", src: "/software/tools/mqtt.svg", fit: "mark" },
+  { name: "JWT", src: "/software/tools/jwt.svg", fit: "mark" },
+  { name: "Gemini", src: "/software/tools/gemini.svg", fit: "mark" },
+  { name: "Mistral", src: "/software/tools/mistral.svg", fit: "mark" },
+  { name: "OpenAI", src: "/software/tools/openai.svg", fit: "mark" },
+  { name: "n8n", src: "/software/tools/n8n.png", fit: "word" },
+  { name: "Zapier", src: "/software/tools/zapier.png", fit: "word" },
 ];
 
 export const softwareServices: ServiceOverviewItem[] = [
