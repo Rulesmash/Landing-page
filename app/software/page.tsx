@@ -100,7 +100,7 @@ export default function SoftwareHomePage() {
                 <Link href="/">Visit Nodewise Hardware Studio →</Link>
               </p>
             </div>
-            <OrbitImages items={softwareServices} />
+            <OrbitImages items={softwareServices} hoverSpeed={0} directNavigate />
           </div>
         </section>
         <Voices items={softwareTestimonials} />

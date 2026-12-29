@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function SoftwareWorkflowPage() {
   return (
     <main id="content" tabIndex={-1}>
-      <Studio showCta={false} stages={softwareStages} />
+      <Studio showCta={false} stages={softwareStages} instantScroll />
       <PageFrame>
         <section className="page-block" aria-labelledby="software-workflow-heading">
           <div className="shell">

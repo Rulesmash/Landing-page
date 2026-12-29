@@ -234,7 +234,16 @@ export function SiteNav({
             {top}
             <div className="nav-menu" role="group" aria-label={link.label}>
               {link.items.map((item) => (
-                <Link key={item.href} href={item.href} onClick={onNavigate}>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => {
+                    if (isSoftware) {
+                      (e.currentTarget as HTMLElement).blur();
+                    }
+                    onNavigate?.();
+                  }}
+                >
                   {item.label}
                 </Link>
               ))}

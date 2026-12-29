@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 
 export type TargetCursorProps = {
@@ -25,6 +26,8 @@ export function TargetCursor({
   targetSelector = DEFAULT_SELECTOR,
   hoverDuration = 0.16,
 }: TargetCursorProps) {
+  const pathname = usePathname();
+  const isSoftware = pathname === "/software" || pathname.startsWith("/software/");
   const boxRef = useRef<HTMLDivElement>(null);
   const activeTargetRef = useRef<HTMLElement | null>(null);
   const mousePos = useRef({ x: 0, y: 0 });
@@ -52,6 +55,10 @@ export function TargetCursor({
       box.querySelectorAll<HTMLDivElement>(".target-cursor-corner"),
     );
 
+    let cachedTarget: HTMLElement | null = null;
+    let cachedRadii: [number, number, number, number] = [0, 0, 0, 0];
+    let lastKey = "";
+
     blendState.current.t = 0;
     gsap.set(box, { opacity: 0 });
 
@@ -60,7 +67,10 @@ export function TargetCursor({
       const target = activeTargetRef.current;
 
       if (!target || !document.contains(target) || t <= 0.001) {
-        gsap.set(box, { opacity: 0 });
+        if (lastKey !== "hidden") {
+          lastKey = "hidden";
+          box.style.opacity = "0";
+        }
         return;
       }
 
@@ -77,6 +87,42 @@ export function TargetCursor({
         { x: right + insetShift, y: bottom + insetShift },
         { x: left - insetShift, y: bottom + insetShift },
       ];
+
+      if (isSoftware) {
+        if (cachedTarget !== target) {
+          cachedTarget = target;
+          const cs = getComputedStyle(target);
+          const halfMin = Math.min(rect.width, rect.height) / 2;
+          cachedRadii = [
+            parseRadius(cs.borderTopLeftRadius, halfMin),
+            parseRadius(cs.borderTopRightRadius, halfMin),
+            parseRadius(cs.borderBottomRightRadius, halfMin),
+            parseRadius(cs.borderBottomLeftRadius, halfMin),
+          ];
+        }
+        const key = `${t.toFixed(3)}|${left.toFixed(1)}|${top.toFixed(1)}|${right.toFixed(1)}|${bottom.toFixed(1)}`;
+        if (key === lastKey) return;
+        lastKey = key;
+
+        box.style.opacity = String(t);
+        if (corners[0]) {
+          corners[0].style.transform = `translate3d(${coords[0].x}px, ${coords[0].y}px, 0)`;
+          corners[0].style.borderTopLeftRadius = `${cachedRadii[0]}px`;
+        }
+        if (corners[1]) {
+          corners[1].style.transform = `translate3d(${coords[1].x}px, ${coords[1].y}px, 0)`;
+          corners[1].style.borderTopRightRadius = `${cachedRadii[1]}px`;
+        }
+        if (corners[2]) {
+          corners[2].style.transform = `translate3d(${coords[2].x}px, ${coords[2].y}px, 0)`;
+          corners[2].style.borderBottomRightRadius = `${cachedRadii[2]}px`;
+        }
+        if (corners[3]) {
+          corners[3].style.transform = `translate3d(${coords[3].x}px, ${coords[3].y}px, 0)`;
+          corners[3].style.borderBottomLeftRadius = `${cachedRadii[3]}px`;
+        }
+        return;
+      }
 
       const cs = getComputedStyle(target);
       const halfMin = Math.min(rect.width, rect.height) / 2;
@@ -183,7 +229,7 @@ export function TargetCursor({
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("mouseleave", onDocumentLeave);
     };
-  }, [enabled, hoverDuration, targetSelector]);
+  }, [enabled, hoverDuration, isSoftware, targetSelector]);
 
   if (!enabled) return null;
 

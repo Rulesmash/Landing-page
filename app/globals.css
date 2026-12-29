@@ -3408,6 +3408,10 @@ main, .work, .voices, .page-block {
   pointer-events: none;
 }
 
+.orbit-center.is-elevated {
+  z-index: 60;
+}
+
 .orbit-center-kicker {
   display: inline-block;
   color: var(--led);
@@ -3444,6 +3448,7 @@ main, .work, .voices, .page-block {
   border-radius: 0.6rem;
   background: var(--surface);
   color: var(--ink);
+  text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
   box-shadow: 0 10px 24px rgba(23, 25, 30, 0.08);

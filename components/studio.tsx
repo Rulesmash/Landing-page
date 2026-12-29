@@ -12,9 +12,11 @@ const STEP = 0.28;
 export function Studio({
   showCta = true,
   stages = defaultStages,
+  instantScroll = false,
 }: {
   showCta?: boolean;
   stages?: Stage[];
+  instantScroll?: boolean;
 }) {
   const lastIndex = Math.max(1, stages.length - 1);
   const pinRef = useRef<HTMLElement>(null);
@@ -110,6 +112,11 @@ export function Studio({
       return;
     }
     const top = trigger.start + (index / lastIndex) * (trigger.end - trigger.start);
+    if (instantScroll) {
+      setActive(index);
+      window.scrollTo({ top, behavior: "auto" });
+      return;
+    }
     trigger.scroll(top);
   }
 

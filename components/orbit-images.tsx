@@ -20,6 +20,7 @@ export type OrbitImagesProps = {
   hoverSpeed?: number;
   showPath?: boolean;
   className?: string;
+  directNavigate?: boolean;
 };
 
 const FRONT_ANGLE = Math.PI / 2;
@@ -40,12 +41,13 @@ export function OrbitImages({
   hoverSpeed = 0.06,
   showPath = true,
   className = "",
+  directNavigate = false,
 }: OrbitImagesProps) {
   const router = useRouter();
   const count = items.length;
   const [activeIndex, setActiveIndex] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const hoveredRef = useRef(false);
   const draggingRef = useRef(false);
   const dragStartXRef = useRef(0);
@@ -75,6 +77,10 @@ export function OrbitImages({
   const navigateWithZoom = useCallback(
     (href?: string, index?: number) => {
       if (!href || redirectingRef.current) return;
+      if (directNavigate) {
+        router.push(href);
+        return;
+      }
       redirectingRef.current = true;
       const targetIndex = typeof index === "number" ? index : activeIndex;
       selectItem(targetIndex);
@@ -109,9 +115,25 @@ export function OrbitImages({
     let raf = 0;
     let lastTime = performance.now();
 
+    let didInitialLayout = false;
+
     const layout = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
+
+      const isPausedHover =
+        directNavigate &&
+        hoveredRef.current &&
+        !draggingRef.current &&
+        targetSnapRef.current === null &&
+        Math.abs(velocityRef.current) <= 0.01 &&
+        hoverSpeed === 0;
+
+      if (didInitialLayout && isPausedHover) {
+        raf = requestAnimationFrame(layout);
+        return;
+      }
+      didInitialLayout = true;
 
       if (!draggingRef.current) {
         if (targetSnapRef.current !== null) {
@@ -135,7 +157,7 @@ export function OrbitImages({
       const w = stage?.clientWidth ?? 640;
       const h = stage?.clientHeight ?? 340;
       const rx = Math.max(115, w * 0.37);
-      const ry = Math.max(68, h * 0.29);
+      const ry = directNavigate ? Math.max(76, h * 0.34) : Math.max(68, h * 0.29);
       const cx = w / 2;
       const cy = h / 2;
 
@@ -153,7 +175,11 @@ export function OrbitImages({
         const isZooming = zoomingIndexRef.current === index;
         const scale = 0.72 + ((depth + 1) / 2) * 0.38 + (isZooming ? zoomPopRef.current.boost : 0);
         const opacity = (0.52 + ((depth + 1) / 2) * 0.48) * (isZooming ? zoomPopRef.current.fade : 1);
-        const zIndex = isZooming ? 99 : Math.round((depth + 1) * 20) + 5;
+        const zIndex = isZooming
+          ? 99
+          : directNavigate && depth < 0.25
+            ? Math.round((depth + 1) * 10) + 2
+            : Math.round((depth + 1) * 20) + 5;
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
@@ -165,7 +191,11 @@ export function OrbitImages({
         }
       });
 
-      if (targetSnapRef.current === null && closestIndex !== lastActiveRef.current) {
+      if (
+        targetSnapRef.current === null &&
+        !(directNavigate && hoveredRef.current) &&
+        closestIndex !== lastActiveRef.current
+      ) {
         lastActiveRef.current = closestIndex;
         setActiveIndex(closestIndex);
       }
@@ -175,10 +205,10 @@ export function OrbitImages({
 
     raf = requestAnimationFrame(layout);
     return () => cancelAnimationFrame(raf);
-  }, [count, hoverSpeed, items, speed]);
+  }, [count, directNavigate, hoverSpeed, items, speed]);
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest("button")) return;
+    if ((event.target as HTMLElement).closest("button, a")) return;
     draggingRef.current = true;
     targetSnapRef.current = null;
     dragStartXRef.current = event.clientX;
@@ -234,7 +264,10 @@ export function OrbitImages({
           </svg>
         )}
 
-        <div className="orbit-center" aria-live="polite">
+        <div
+          className={directNavigate ? "orbit-center is-elevated" : "orbit-center"}
+          aria-live="polite"
+        >
           <span className="orbit-center-kicker">
             {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </span>
@@ -245,6 +278,7 @@ export function OrbitImages({
               className="orbit-center-link"
               href={activeItem.href}
               onClick={(e) => {
+                if (directNavigate) return;
                 e.preventDefault();
                 navigateWithZoom(activeItem.href, activeIndex);
               }}
@@ -256,6 +290,41 @@ export function OrbitImages({
 
         {items.map((item, index) => {
           const isActive = index === activeIndex;
+          const nodeClass = isActive ? "orbit-node is-active" : "orbit-node";
+          const content = (
+            <>
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                width={84}
+                height={84}
+                draggable={false}
+              />
+              <span className="orbit-node-label">{item.title}</span>
+            </>
+          );
+
+          if (directNavigate && item.href) {
+            return (
+              <Link
+                key={item.id}
+                ref={(el) => {
+                  itemRefs.current[index] = el;
+                }}
+                href={item.href}
+                draggable={false}
+                className={nodeClass}
+                aria-label={`${item.title}: ${item.detail}`}
+                onMouseEnter={() => {
+                  setActiveIndex(index);
+                  lastActiveRef.current = index;
+                }}
+              >
+                {content}
+              </Link>
+            );
+          }
+
           return (
             <button
               key={item.id}
@@ -263,7 +332,7 @@ export function OrbitImages({
                 itemRefs.current[index] = el;
               }}
               type="button"
-              className={isActive ? "orbit-node is-active" : "orbit-node"}
+              className={nodeClass}
               aria-label={`${item.title}: ${item.detail}`}
               aria-pressed={isActive}
               onClick={() => {
@@ -280,8 +349,7 @@ export function OrbitImages({
                 selectItem(index);
               }}
             >
-              <img src={item.image} alt={item.imageAlt} width={84} height={84} />
-              <span className="orbit-node-label">{item.title}</span>
+              {content}
             </button>
           );
         })}

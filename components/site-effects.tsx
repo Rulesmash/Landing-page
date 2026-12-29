@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function SiteEffects() {
+  const pathname = usePathname();
+  const isSoftware = pathname === "/software" || pathname.startsWith("/software/");
+
   useEffect(() => {
+    if (isSoftware) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
@@ -31,7 +36,7 @@ export function SiteEffects() {
       document.removeEventListener("pointerenter", onEnter, true);
       document.removeEventListener("pointerleave", onLeave, true);
     };
-  }, []);
+  }, [isSoftware]);
 
   return null;
 }

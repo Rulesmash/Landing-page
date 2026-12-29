@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 export type CursorGridProps = {
   cellSize?: number;
@@ -37,6 +38,8 @@ export function CursorGrid({
   pulseColor = [107, 86, 252],
   className = "",
 }: CursorGridProps) {
+  const pathname = usePathname();
+  const isSoftware = pathname === "/software" || pathname.startsWith("/software/");
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -168,6 +171,23 @@ export function CursorGrid({
       }
 
       if (!reducedMotion) {
+        if (isSoftware) {
+          const stillSmoothing =
+            pointer.active &&
+            (Math.abs(pointer.x - smooth.x) > 0.6 || Math.abs(pointer.y - smooth.y) > 0.6);
+          if (stillSmoothing || pulses.length > 0) {
+            raf = requestAnimationFrame(render);
+          } else {
+            raf = 0;
+          }
+        } else {
+          raf = requestAnimationFrame(render);
+        }
+      }
+    };
+
+    const scheduleRender = () => {
+      if (isSoftware && !raf && !reducedMotion) {
         raf = requestAnimationFrame(render);
       }
     };
@@ -176,19 +196,29 @@ export function CursorGrid({
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
+      scheduleRender();
     };
 
     const onPointerDown = (event: PointerEvent) => {
       if (!clickPulse || reducedMotion) return;
       pulses.push({ x: event.clientX, y: event.clientY, start: performance.now() });
+      scheduleRender();
     };
 
     const onPointerLeave = () => {
       pointer.active = false;
+      scheduleRender();
+    };
+
+    const onResize = () => {
+      resize();
+      if (isSoftware) {
+        render(performance.now());
+      }
     };
 
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("mouseleave", onPointerLeave);
@@ -196,7 +226,7 @@ export function CursorGrid({
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("mouseleave", onPointerLeave);
@@ -208,6 +238,7 @@ export function CursorGrid({
     cellSize,
     clickPulse,
     edgeFade,
+    isSoftware,
     lightMode,
     lineColor,
     pulseColor,
