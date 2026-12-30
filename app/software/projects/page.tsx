@@ -9,7 +9,7 @@ import { SITE_URL, STUDIO_NAME } from "@/data/site";
 export const metadata: Metadata = {
   title: "Software Projects",
   description:
-    "Nodewise software and connected IoT projects: Solar BMS Mini SCADA React Native app, custom ERP & operations platforms, CRM pipelines, and AI workflow automation.",
+    "Nodewise software and connected IoT projects: Solar BMS Mini SCADA React Native app, Whitebull equity research desk, Rupee Rise Ventures, and Titan Residences 3D showcase.",
   alternates: { canonical: "/software/projects" },
   openGraph: {
     title: "Software Projects | Nodewise",

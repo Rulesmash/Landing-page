@@ -23,6 +23,7 @@ export type FolioProject = {
   body: string;
   tags: string[];
   badge?: string;
+  liveUrl?: string;
   /** Released work uses real media. Placeholders are labeled in the UI. */
   placeholder: boolean;
   stage: "glb" | "slides" | "board";
@@ -35,10 +36,10 @@ export type FolioProject = {
 };
 
 export const folioLead =
-  "Hardware designs, embedded firmware, business software systems, and industrial control platforms built for reliability and clean ownership.";
+  "Hardware designs, embedded firmware, and live software platforms engineered for reliability and clean ownership.";
 
 export const softwareFolioLead =
-  "Connected IoT control apps, custom ERP & CRM platforms, and AI workflow automation built for real operational use.";
+  "Embedded IoT control apps, financial research terminals, multi-business platforms, and 3D interactive web builds.";
 
 export const folioProjects: FolioProject[] = [
   {
@@ -186,136 +187,174 @@ export const folioProjects: FolioProject[] = [
     outcome: "Ongoing hardware architecture, schematic capture, and prototype testing under NDA.",
   },
   {
-    slug: "custom-erp-operations-platform",
+    slug: "whitebull",
     studio: "software",
-    title: "Custom ERP & Operations Platform",
-    subtitle: "Architecture Reference: Inventory, Production & Order Control",
-    summary: "Next.js, PostgreSQL, Role-Based Ops & Automated Ledger",
+    title: "Whitebull",
+    subtitle: "Indian Equity Research Desk & AI Analysis Showcase",
+    summary: "React 19, Vite, TypeScript, Tailwind CSS v4, ECharts & FastAPI/Mistral Origin",
     pitch:
-      "Unified operational system replacing fragmented spreadsheets across warehouse stock, production batches, and vendor purchase orders.",
-    body: "Representative business software architecture engineered to centralize inventory, BOM allocation, purchase orders, and dispatch checks into one role-scoped web platform with full database and source ownership.",
-    tags: ["Next.js", "PostgreSQL", "ERP Architecture", "Role Access"],
-    badge: "ERP Preview",
-    placeholder: true,
+      "Equity research terminal uniting Nifty 50 and Bank Nifty indicators, headline feeds, and horizon-aware AI analysis in one surface.",
+    body: "Full-stack equity research desk built to bridge chart terminals and financial news portals without manual context-switching. Combines live-density index KPIs, multi-year price history, technical indicator stacks, and structured AI market reasoning tailored by horizon and risk preference, preserved as an interactive showcase.",
+    tags: ["React 19", "TypeScript", "ECharts", "Tailwind CSS v4", "FastAPI / Mistral"],
+    badge: "Research Desk",
+    liveUrl: "https://whitebull.nodewise.cc",
+    placeholder: false,
     stage: "slides",
-    mask: "#1a3f8a",
+    mask: "#0f766e",
     frames: [
       {
-        src: "/software/projects/erp-operations-ui.svg",
+        src: "/software/projects/whitebull-terminal.png",
         poster: null,
         kind: "image",
-        alt: "Custom ERP operations platform architecture preview showing inventory, batch tracking, and order ledger",
-        caption: "Representative ERP architecture preview (drop live screenshots to replace)",
+        alt: "Whitebull interactive Nifty 50 equity research terminal showing company sparklines, technical indicators, and trend levels",
+        caption: "Interactive Nifty 50 desk with sparklines, technical indicators & trend levels",
+      },
+      {
+        src: "/software/projects/whitebull-hero.png",
+        poster: null,
+        kind: "image",
+        alt: "Whitebull case study landing surface and product positioning",
+        caption: "Whitebull case study & interactive demo entry",
+      },
+      {
+        src: "/software/projects/whitebull-capabilities.png",
+        poster: null,
+        kind: "image",
+        alt: "Whitebull four research modules: Nifty 50 desk, Bank Nifty twin, AI market analysis, and Stock predictor",
+        caption: "Four research modules: Nifty 50, Bank Nifty, AI Market Analysis & Stock Predictor",
       },
     ],
     sections: [
       {
-        heading: "System Scope & Capabilities",
+        heading: "Architecture & Capabilities",
         items: [
-          "Single-source inventory ledger tracking raw materials, reserved stock, and finished assemblies across stages.",
-          "Automated low-stock alerts, purchase order generation, and supplier delivery reconciliation.",
-          "Granular operator, supervisor, and finance permissions with immutable audit trails.",
-          "Clean CSV/Excel legacy data import and automated accounting exports.",
+          "Nifty 50 & Bank Nifty Twin Desks: Index KPI strips, multi-year price history with 20/50 DMA, RSI (14D), MACD, and expandable top-company sparkline rows.",
+          "Horizon & Risk Conditioning: Adjusts bias tags, support/resistance ranges, and structured reasoning across Intraday, Swing, 1–3 weeks, and Long-term modes.",
+          "AI Market Analysis & Stock Predictor: Structured digest, sectoral rotation chips, news grid, and single-stock entry, stop-loss, and target layouts.",
+          "Frontend built with React 19, Vite, TypeScript, Tailwind CSS v4, ECharts, and React Router 7; original production backend engineered with FastAPI, yfinance, and Mistral structured JSON.",
         ],
       },
       {
         heading: "Deliverables",
         items: [
-          "Normalized PostgreSQL schema and typed API layer.",
-          "Responsive operations console and admin reporting views.",
-          "Deployment configuration, backups, and full source code handoff.",
+          "Interactive multi-surface web terminal (/app, /app/banknifty, /app/analysis, /app/predictor).",
+          "Structured JSON analysis schema and client-derived trend level calculations.",
+          "Preserved static showcase with typed demo data packs.",
         ],
       },
     ],
     outcome:
-      "Eliminates manual spreadsheet reconciliation and gives operations teams real-time stock and margin visibility.",
+      "Traders and equity researchers inspect charts, technical indicators, headlines, and structured scenario levels in a single workspace.",
   },
   {
-    slug: "crm-customer-pipeline-system",
+    slug: "rupee-rise-ventures",
     studio: "software",
-    title: "CRM & Customer Pipeline Platform",
-    subtitle: "Architecture Reference: Sales, Support & SLA Visibility",
-    summary: "Custom Pipelines, Email/Messaging Sync & Reporting",
+    title: "Rupee Rise Ventures",
+    subtitle: "Multi-Business Venture Ecosystem Platform",
+    summary: "Next.js App Router, Ambient Video Hero & Multi-Vertical Routing",
     pitch:
-      "Bespoke CRM and customer lifecycle workspace connecting inbound inquiries, quotes, support tickets, and follow-up automations.",
-    body: "Representative customer platform built so sales and support teams work from one shared timeline — syncing emails, messaging notifications, quote status, and account ownership without off-the-shelf seat bloat.",
-    tags: ["React", "Supabase", "Webhooks", "Pipeline CRM"],
-    badge: "CRM Preview",
-    placeholder: true,
+      "Multi-vertical corporate platform connecting Capitals, India & Dubai Real Estate, Portfolio Management, and Learning under one brand.",
+    body: "Multi-page venture ecosystem engineered for Rupee Rise Ventures across finance, real estate, investment management, and financial education. Pairs ambient video hero plates and editorial typography with structured vertical routing, five-stage methodology, and regional contact paths.",
+    tags: ["Next.js", "App Router", "Multi-Vertical Web", "Ambient Video"],
+    badge: "Venture Web",
+    liveUrl: "https://rupeerise.nodewise.cc/",
+    placeholder: false,
     stage: "slides",
-    mask: "#2558f5",
+    mask: "#786232",
     frames: [
       {
-        src: "/software/projects/crm-pipeline-ui.svg",
+        src: "/software/projects/rupeerise-hero.png",
         poster: null,
         kind: "image",
-        alt: "CRM customer pipeline architecture preview showing deal stages, SLA timers, and account health",
-        caption: "Representative CRM architecture preview",
+        alt: "Rupee Rise Ventures dark editorial hero with ambient skyline backdrop",
+        caption: "Flagship hero & multi-vertical venture positioning",
+      },
+      {
+        src: "/software/projects/rupeerise-ventures.png",
+        poster: null,
+        kind: "image",
+        alt: "Rupee Rise Ventures four verticals: Capitals, Real Estate, Investors & Portfolio, and Learning",
+        caption: "Four connected verticals: Capitals, Real Estate, Investors & Learning",
       },
     ],
     sections: [
       {
-        heading: "System Scope & Capabilities",
+        heading: "Architecture & Engineering",
         items: [
-          "Custom pipeline stages mapped to actual quoting, scoping, and delivery milestones.",
-          "Two-way email and messaging triggers for follow-ups, quote reminders, and ticket escalations.",
-          "Executive conversion, response-time, and account revenue dashboards.",
+          "Multi-Page App Router Architecture: Dedicated routes for About Us, Capitals, Real Estate (India & Dubai), Investors, Learning, and Contact.",
+          "Editorial Visual System: High-contrast dark hero with looping ambient video plates transitioning into warm light content bands and self-hosted typography.",
+          "Structured Venture Flow: Five-stage methodology (Identify → Assess → Strategize → Execute → Grow), ecosystem figures, testimonials, and interactive FAQ accordion.",
         ],
       },
       {
         heading: "Deliverables",
         items: [
-          "Custom CRM web application with role-based team workspaces.",
-          "Automated webhook integrations for inbound forms and billing events.",
-          "Full repository handover and administrator guide.",
+          "Production Next.js App Router website across 7 primary routes.",
+          "Vertical-specific landing pages and regional contact routing (Kochi, Trivandrum, Hyderabad, Bangalore).",
+          "Optimized static/video media pipeline and SEO metadata.",
         ],
       },
     ],
     outcome:
-      "Shorter response cycles and clear visibility across every active lead and customer account.",
+      "Routes founders, investors, real estate buyers, and learners into specialized verticals from a cohesive flagship site.",
   },
   {
-    slug: "ai-document-workflow-engine",
+    slug: "titan-residences",
     studio: "software",
-    title: "AI Document & Workflow Engine",
-    subtitle: "Architecture Reference: Extraction, Classification & Automation",
-    summary: "Gemini / Mistral Pipelines, Structured JSON & Human Review",
+    title: "Titan Residences",
+    subtitle: "3D Interactive Real Estate Showcase",
+    summary: "Next.js, WebGL 3D Tower & Interactive Floorplan Blueprints",
     pitch:
-      "Automated intake pipeline that parses invoices, technical specs, and support threads directly into ERP and CRM records.",
-    body: "Representative AI integration and business automation architecture combining schema-validated LLM extraction, grounded internal retrieval, and deterministic workflow routing with human approval gates for low-confidence items.",
-    tags: ["Gemini", "Mistral", "RAG", "n8n / Workers"],
-    badge: "AI Preview",
-    placeholder: true,
+      "Scroll-choreographed 24-story 3D WebGL tower experience with interactive room showrooms and rotatable 3D wall-division blueprints.",
+    body: "Immersive 3D real estate platform presenting a 24-story luxury residential tower through scroll-driven WebGL camera choreography, tier-by-tier collection switching, interior room directories, and an interactive 3D blueprint inspector with clickable room hotspots.",
+    tags: ["Next.js", "WebGL 3D", "Interactive Blueprint", "Real Estate"],
+    badge: "3D WebGL",
+    liveUrl: "https://titan-bigs.vercel.app",
+    placeholder: false,
     stage: "slides",
-    mask: "#15adfa",
+    mask: "#8a6d29",
     frames: [
       {
-        src: "/software/projects/ai-workflow-ui.svg",
+        src: "/software/projects/titan-hero.png",
         poster: null,
         kind: "image",
-        alt: "AI document extraction and workflow automation architecture diagram",
-        caption: "Representative AI workflow architecture preview",
+        alt: "Titan Residences scroll-driven 3D WebGL 24-story architectural tower hero",
+        caption: "Scroll-choreographed 24-story WebGL 3D architectural tower",
+      },
+      {
+        src: "/software/projects/titan-residences.png",
+        poster: null,
+        kind: "image",
+        alt: "Titan Residences Sky Mansions collection and interactive room directory",
+        caption: "Residential collections switcher & room directory",
+      },
+      {
+        src: "/software/projects/titan-blueprint-3d.png",
+        poster: null,
+        kind: "image",
+        alt: "Titan Residences interactive 3D wall-division blueprint modal with clickable room hotspots",
+        caption: "Rotatable 3D wall-division floorplan blueprint with room hotspots",
       },
     ],
     sections: [
       {
-        heading: "System Scope & Capabilities",
+        heading: "Architecture & 3D Features",
         items: [
-          "Extracts line items, quantities, vendor codes, and dates from incoming PDFs into validated JSON.",
-          "Routes high-confidence records straight to ERP/CRM and queues exceptions for one-click review.",
-          "Includes evaluation benchmarks, token cost caps, and full retry/error logging.",
+          "Scroll-Driven WebGL Tower Scene: Real-time 3D architectural tower with obsidian sky, reflective bronze/glass framing, animated metrics, and scroll-linked ascent.",
+          "Interactive 3D Blueprint Modal: Orbitable and zoomable 3D wall-division floorplan synced with clickable room hotspots (01–04).",
+          "Collection & Room Showroom: Live tier tabs (Sky Mansions, Duplex Penthouses, The Titan Crown), amenity showcases, Web Audio atmosphere toggle, and private viewing request form.",
         ],
       },
       {
         heading: "Deliverables",
         items: [
-          "Extraction and retrieval backend integrated with internal APIs.",
-          "Human review queue and evaluation test suite.",
-          "Monitoring dashboard and documented source repository.",
+          "Next.js web application with integrated WebGL 3D tower and interactive floorplan inspector.",
+          "Multi-collection room directory and private viewing reservation workflow.",
+          "Responsive asset optimization and ambient audio controls.",
         ],
       },
     ],
     outcome:
-      "Removes hours of repetitive data entry while keeping human control over edge cases.",
+      "Prospective buyers explore the 3D tower architecture, switch residential tiers, and inspect rotatable floorplan blueprints before booking a private viewing.",
   },
 ];

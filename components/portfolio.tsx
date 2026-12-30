@@ -489,6 +489,16 @@ export function Portfolio({
                   >
                     Discuss a project →
                   </Link>
+                  {selectedProject.liveUrl ? (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      Visit live site ↗
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </div>
