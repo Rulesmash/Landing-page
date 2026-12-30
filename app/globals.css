@@ -6027,10 +6027,6 @@ h1, h2, h3, .folio-open h1, .folio-copy h2, .page-block h1,
     border-bottom: 0;
     border-right: 1px solid var(--line);
   }
-
-  .service-card-wide .service-card-media img {
-    object-fit: contain;
-  }
 }
 
 @media (max-width: 780px) {

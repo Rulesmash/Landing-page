@@ -182,7 +182,7 @@ export const softwareServices: ServiceOverviewItem[] = [
     id: "business-automation",
     title: "Business automation",
     detail: "Workflow automation across email, spreadsheets, CRMs, ERPs, and messaging systems.",
-    image: "/software/capabilities/business-automation.svg",
+    image: "/software/capabilities/business-automation.png",
     imageAlt: "Automated multi-step workflow nodes linking email, CRM, and ERP pipelines",
     href: "/software/services#business-automation",
   },
@@ -190,7 +190,7 @@ export const softwareServices: ServiceOverviewItem[] = [
     id: "custom-erp",
     title: "Custom ERP & ops",
     detail: "Inventory, production, order, and operations platforms tailored to your workflow.",
-    image: "/software/capabilities/custom-erp.svg",
+    image: "/software/capabilities/custom-erp.jpg",
     imageAlt: "Custom ERP inventory and order operations system schematic",
     href: "/software/services#custom-erp",
   },
@@ -198,7 +198,7 @@ export const softwareServices: ServiceOverviewItem[] = [
     id: "crm-platforms",
     title: "CRM & customer tools",
     detail: "Sales, support, and lifecycle platforms with custom pipelines and clear reporting.",
-    image: "/software/capabilities/crm-platforms.svg",
+    image: "/software/capabilities/crm-platforms.jpg",
     imageAlt: "Customer pipeline stages and lifecycle reporting dashboard plate",
     href: "/software/services#crm-platforms",
   },
@@ -206,7 +206,7 @@ export const softwareServices: ServiceOverviewItem[] = [
     id: "saas-microsaas",
     title: "SaaS & microSaaS",
     detail: "Multi-tenant products with auth, subscription billing, admin views, and clean deployment.",
-    image: "/software/capabilities/saas-microsaas.svg",
+    image: "/software/capabilities/saas-microsaas.jpg",
     imageAlt: "Multi-tenant SaaS application architecture with auth and billing layers",
     href: "/software/services#saas-microsaas",
   },
@@ -214,7 +214,7 @@ export const softwareServices: ServiceOverviewItem[] = [
     id: "ai-integration",
     title: "AI integration",
     detail: "Document processing, RAG, classification, and decision-support flows inside real tools.",
-    image: "/software/capabilities/ai-integration.svg",
+    image: "/software/capabilities/ai-integration.jpg",
     imageAlt: "Structured AI document parsing, RAG retrieval, and evaluation workflow",
     href: "/software/services#ai-integration",
   },
@@ -222,7 +222,7 @@ export const softwareServices: ServiceOverviewItem[] = [
     id: "custom-software-tools",
     title: "Custom internal tools",
     detail: "Dashboards, portals, and data pipelines that replace manual spreadsheet work.",
-    image: "/software/capabilities/custom-tools.svg",
+    image: "/software/capabilities/custom-tools.jpg",
     imageAlt: "Custom operational dashboard and data pipeline interface",
     href: "/software/services#custom-software-tools",
   },
@@ -230,7 +230,7 @@ export const softwareServices: ServiceOverviewItem[] = [
     id: "iot-embedded-software",
     title: "IoT & embedded software",
     detail: "Firmware, MQTT/WebSocket telemetry, and mobile control apps tied directly to hardware.",
-    image: "/software/capabilities/iot-embedded.svg",
+    image: "/software/capabilities/iot-embedded.jpg",
     imageAlt: "Embedded telemetry bridge between hardware devices and operator mobile apps",
     href: "/software/services#iot-embedded-software",
   },
@@ -255,7 +255,7 @@ export const softwareOfferings: SoftwareOfferingItem[] = [
     title: "Business Automation & Workflow Systems",
     detail:
       "Workflow automation across email, spreadsheets, CRMs, ERPs, messaging, and internal systems.",
-    image: "/software/capabilities/business-automation.svg",
+    image: "/software/capabilities/business-automation.png",
     imageAlt: "Workflow automation connecting email, spreadsheets, CRMs, and internal APIs",
     elaborated:
       "We map repetitive manual handoffs across departments and replace them with deterministic automations, webhook pipelines, and scheduled syncs — complete with retry logic, dead-letter alerts, and audit logs so operations keep moving without silent failures.",
@@ -272,7 +272,7 @@ export const softwareOfferings: SoftwareOfferingItem[] = [
     title: "Custom ERP & Operations Platforms",
     detail:
       "Inventory, production, order, and operations systems tailored to the business — not generic off-the-shelf workarounds.",
-    image: "/software/capabilities/custom-erp.svg",
+    image: "/software/capabilities/custom-erp.jpg",
     imageAlt: "Custom ERP platform managing inventory, production batches, and orders",
     elaborated:
       "Purpose-built operational platforms designed around your exact bill of materials, warehouse stages, vendor purchase orders, and margin tracking. Replaces fragmented spreadsheets with one single source of truth that reflects how your floor and office actually run.",
@@ -289,7 +289,7 @@ export const softwareOfferings: SoftwareOfferingItem[] = [
     title: "CRM & Customer Platforms",
     detail:
       "Sales, support, and customer lifecycle tools with custom fields, pipelines, and reporting.",
-    image: "/software/capabilities/crm-platforms.svg",
+    image: "/software/capabilities/crm-platforms.jpg",
     imageAlt: "CRM sales pipeline and customer lifecycle dashboard",
     elaborated:
       "Whether building a bespoke client portal and CRM from scratch or extending an existing stack with custom pipelines, automated follow-ups, and SLA tracking, we give sales and support teams immediate visibility into every account.",
@@ -306,7 +306,7 @@ export const softwareOfferings: SoftwareOfferingItem[] = [
     title: "SaaS & MicroSaaS Products",
     detail:
       "Full multi-tenant product builds with subscription billing or focused microSaaS tools ready to launch.",
-    image: "/software/capabilities/saas-microsaas.svg",
+    image: "/software/capabilities/saas-microsaas.jpg",
     imageAlt: "Multi-tenant SaaS product architecture with authentication and billing",
     elaborated:
       "End-to-end product engineering from data model and interface design through multi-tenant workspace isolation, subscription billing, transactional email, and production deployment — architected cleanly so your team can iterate fast after launch.",
@@ -323,7 +323,7 @@ export const softwareOfferings: SoftwareOfferingItem[] = [
     title: "AI Integration & Intelligent Automation",
     detail:
       "AI features inside existing tools or new workflows for document processing, classification, RAG, and decision support.",
-    image: "/software/capabilities/ai-integration.svg",
+    image: "/software/capabilities/ai-integration.jpg",
     imageAlt: "AI document extraction, retrieval-augmented generation, and evaluation pipeline",
     elaborated:
       "Practical AI engineering focused on measurable time savings and reliable outputs: structured invoice and PDF parsing, internal knowledge search (RAG), ticket routing, and human-in-the-loop agent workflows backed by validation schemas and cost controls.",
@@ -340,7 +340,7 @@ export const softwareOfferings: SoftwareOfferingItem[] = [
     title: "Custom Business Tools & Dashboards",
     detail:
       "Dashboards, portals, reporting tools, internal apps, and data pipelines that replace manual work.",
-    image: "/software/capabilities/custom-tools.svg",
+    image: "/software/capabilities/custom-tools.jpg",
     imageAlt: "Custom executive dashboard, reporting portal, and automated data pipeline",
     elaborated:
       "Focused internal utilities and partner portals built to eliminate recurring CSV exports, manual reconciliation, and status chasing. Designed for speed, clear numbers, and zero bloat.",
@@ -357,7 +357,7 @@ export const softwareOfferings: SoftwareOfferingItem[] = [
     title: "Hardware, IoT & Embedded Software",
     detail:
       "Firmware, telemetry protocols, and mobile/web control apps written to the exact hardware so the product works in the field.",
-    image: "/software/capabilities/iot-embedded.svg",
+    image: "/software/capabilities/iot-embedded.jpg",
     imageAlt: "Hardware-connected IoT firmware, WebSocket telemetry, and mobile SCADA app",
     elaborated:
       "Software engineered alongside the electronics: deterministic microcontroller firmware (ESP-IDF, FreeRTOS, STM32, AVR), MQTT and WebSocket telemetry links, and React Native or Flutter operator apps — proven in field-deployed systems like our Solar BMS Mini SCADA platform.",
