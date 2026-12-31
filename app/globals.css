@@ -552,6 +552,10 @@ main {
   object-position: center 46%;
 }
 
+.hero-software .plate-photo {
+  object-position: center 10%;
+}
+
 .plate-motion {
   z-index: 1;
   display: block;

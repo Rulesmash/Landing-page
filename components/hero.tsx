@@ -12,9 +12,11 @@ const SLIDE_MS = 700;
 export function Hero({
   slides = defaultSlides,
   ariaLabel = "Studio work",
+  fit = "default",
 }: {
   slides?: Slide[];
   ariaLabel?: string;
+  fit?: "default" | "software";
 }) {
   const [position, setPosition] = useState(0);
   const [motion, setMotion] = useState(true);
@@ -190,7 +192,7 @@ export function Hero({
 
   return (
     <section
-      className="hero"
+      className={fit === "software" ? "hero hero-software" : "hero"}
       aria-roledescription="carousel"
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}

@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 export default function SoftwareHomePage() {
   return (
     <main id="content" tabIndex={-1}>
-      <Hero slides={softwareSlides} ariaLabel="Software studio work" />
+      <Hero slides={softwareSlides} ariaLabel="Software studio work" fit="software" />
       <Marquee items={softwareTools} heading="Software tools and stack used" />
       <PageFrame>
         <section className="home-overview" aria-labelledby="software-overview-heading">

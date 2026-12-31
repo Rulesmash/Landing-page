@@ -28,11 +28,8 @@ export const softwareSlides: Slide[] = [
     title: "Business Automation",
     caption: "Automations that remove manual steps and keep the business moving.",
     image: "/software/process/business-automation.svg",
-    // Drop video at public/software/process/business-automation.mp4 and uncomment:
-    // video: "/software/process/business-automation.mp4",
-    // poster: "/software/process/business-automation-poster.jpg",
-    video: null,
-    poster: null,
+    video: "/software/process/business-automation.mp4",
+    poster: "/software/process/business-automation-poster.jpg",
     imageAlt:
       "Automated workflow pipeline connecting email, spreadsheets, CRM, and internal operational systems.",
   },
@@ -43,10 +40,8 @@ export const softwareSlides: Slide[] = [
     caption:
       "One system for inventory, orders, and operations — so nothing is tracked in spreadsheets.",
     image: "/software/process/erp-operations.svg",
-    // video: "/software/process/erp-operations.mp4",
-    // poster: "/software/process/erp-operations-poster.jpg",
-    video: null,
-    poster: null,
+    video: "/software/process/erp-operations.mp4",
+    poster: "/software/process/erp-operations-poster.jpg",
     imageAlt:
       "Unified ERP operations interface tracking inventory stock levels, production orders, and dispatch status.",
   },
@@ -56,10 +51,8 @@ export const softwareSlides: Slide[] = [
     title: "CRM & Customer Tools",
     caption: "Clear visibility into customers and sales so the team can act faster.",
     image: "/software/process/crm-platforms.svg",
-    // video: "/software/process/crm-platforms.mp4",
-    // poster: "/software/process/crm-platforms-poster.jpg",
-    video: null,
-    poster: null,
+    video: "/software/process/crm-platforms.mp4",
+    poster: "/software/process/crm-platforms-poster.jpg",
     imageAlt:
       "Customer relationship pipeline showing structured deal stages, support tickets, and lifecycle metrics.",
   },
@@ -69,10 +62,8 @@ export const softwareSlides: Slide[] = [
     title: "SaaS & MicroSaaS",
     caption: "Complete products with auth, billing, and clean architecture — ready to run.",
     image: "/software/process/saas-products.svg",
-    // video: "/software/process/saas-products.mp4",
-    // poster: "/software/process/saas-products-poster.jpg",
-    video: null,
-    poster: null,
+    video: "/software/process/saas-products.mp4",
+    poster: "/software/process/saas-products-poster.jpg",
     imageAlt:
       "Multi-tenant SaaS architecture plate showing organization isolation, subscription billing, and API gateway.",
   },
@@ -82,10 +73,8 @@ export const softwareSlides: Slide[] = [
     title: "AI Integration",
     caption: "AI that fits into real workflows and reduces manual work.",
     image: "/software/process/ai-integration.svg",
-    // video: "/software/process/ai-integration.mp4",
-    // poster: "/software/process/ai-integration-poster.jpg",
-    video: null,
-    poster: null,
+    video: "/software/process/ai-integration.mp4",
+    poster: "/software/process/ai-integration-poster.jpg",
     imageAlt:
       "Document extraction, classification, and retrieval pipeline integrated into operational tools.",
   },
@@ -96,10 +85,8 @@ export const softwareSlides: Slide[] = [
     caption:
       "Firmware and apps written to the exact hardware so the product works in the field.",
     image: "/software/process/iot-embedded.svg",
-    // video: "/software/process/iot-embedded.mp4",
-    // poster: "/software/process/iot-embedded-poster.jpg",
-    video: null,
-    poster: null,
+    video: "/software/process/iot-embedded.mp4",
+    poster: "/software/process/iot-embedded-poster.jpg",
     imageAlt:
       "Real-time WebSocket and MQTT telemetry link between embedded microcontroller hardware and mobile SCADA app.",
   },
