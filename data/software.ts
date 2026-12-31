@@ -153,6 +153,10 @@ export const softwareTools: ToolItem[] = [
   { name: "Next.js", src: "/software/tools/nextjs.svg", fit: "mark" },
   { name: "React", src: "/software/tools/react.svg", fit: "mark" },
   { name: "Node.js", src: "/software/tools/nodejs.svg", fit: "mark" },
+  { name: "Python", src: "/software/tools/python.png", fit: "mark" },
+  { name: "Java", src: "/software/tools/java.png", fit: "mark" },
+  { name: "JavaScript", src: "/software/tools/javascript.png", fit: "mark" },
+  { name: "C++", src: "/software/tools/cpp.png", fit: "mark" },
   { name: "PostgreSQL", src: "/software/tools/postgresql.svg", fit: "mark" },
   { name: "Flutter", src: "/software/tools/flutter.svg", fit: "mark" },
   { name: "MQTT", src: "/software/tools/mqtt.svg", fit: "mark" },
@@ -202,7 +206,7 @@ export const softwareServices: ServiceOverviewItem[] = [
     title: "AI integration",
     detail: "Document processing, RAG, classification, and decision-support flows inside real tools.",
     image: "/software/capabilities/ai-integration.jpg",
-    imageAlt: "Structured AI document parsing, RAG retrieval, and evaluation workflow",
+    imageAlt: "Data, Process, Decision, and AI orchestration diagram for Intelligent Automation",
     href: "/software/services#ai-integration",
   },
   {
@@ -311,7 +315,7 @@ export const softwareOfferings: SoftwareOfferingItem[] = [
     detail:
       "AI features inside existing tools or new workflows for document processing, classification, RAG, and decision support.",
     image: "/software/capabilities/ai-integration.jpg",
-    imageAlt: "AI document extraction, retrieval-augmented generation, and evaluation pipeline",
+    imageAlt: "Intelligent Automation pipeline linking Data, Process, Decision, and AI nodes",
     elaborated:
       "Practical AI engineering focused on measurable time savings and reliable outputs: structured invoice and PDF parsing, internal knowledge search (RAG), ticket routing, and human-in-the-loop agent workflows backed by validation schemas and cost controls.",
     deliverables: [
